@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1f6f5c" />
+    <meta
+      name="description"
+      content="TrueLingo is a free, local-first language-learning application."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./media/brand-mark.svg" type="image/svg+xml" />
+    <title>TrueLingo</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("truelingo.theme");
+          const dark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch {
+          // Storage can be blocked on file:// or in private browsing.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <main class="boot-screen" role="status" aria-live="polite">
+        <p class="boot-screen__brand">TrueLingo</p>
+        <p>Loading application…</p>
+      </main>
+    </div>
+    <noscript>
+      <p>TrueLingo requires JavaScript to run.</p>
+    </noscript>
+    <script type="module" src="/src/entries/web.ts"></script>
+  </body>
+</html>

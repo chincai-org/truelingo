@@ -1,0 +1,43 @@
+{
+  "name": "truelingo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-free, offline-capable language-learning application.",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "predev": "npm run build:synth",
+    "build:synth": "node scripts/build-synth.mjs",
+    "prebuild": "npm run build:synth",
+    "build": "npm run typecheck && vite build",
+    "prebuild:standalone": "npm run build:synth",
+    "build:standalone": "npm run typecheck && node scripts/build-standalone.mjs",
+    "build:all": "npm run build && npm run build:standalone",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && npm run build:standalone && playwright test",
+    "typecheck": "tsc --noEmit",
+    "validate:content": "node scripts/validate-content.mjs",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@spelling-creator/spellophone": "^0.2.1"
+  }
+}

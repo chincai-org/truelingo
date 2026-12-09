@@ -1,0 +1,18 @@
+{
+  "name": "TrueLingo",
+  "short_name": "TrueLingo",
+  "description": "A free, local-first language-learning application.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    {
+      "src": "./media/brand-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
