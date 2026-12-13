@@ -1,8 +1,9 @@
-import { isJsonValue } from "../../core/json";
+import { isJsonValue, type JsonValue } from "../../core/json";
 import {
   compressBlobForStorage,
   decompressStoredBlob,
 } from "../../storage/compression";
+import { pendingSyncMetadata } from "../../storage/sync";
 import type {
   CustomCollectionRecord,
   CustomItemRecord,
@@ -85,8 +86,34 @@ function itemFromRecord(item: CustomItemRecord): ContentItem {
       ? {}
       : { relatedItemIds: item.relatedItemIds }),
     ...(item.media === undefined ? {} : { media: item.media }),
-    data: item.data,
+    data: upgradeStoredData(item.data),
   } as ContentItem;
+}
+
+/**
+ * Releases before 0.2 stored example text under the Japanese-specific
+ * `japanese` key. Rename it while restoring so installed collections keep
+ * working without accepting that key in new imports.
+ */
+function upgradeStoredData(value: JsonValue): JsonValue {
+  if (Array.isArray(value)) {
+    return value.map(upgradeStoredData);
+  }
+  if (typeof value !== "object" || value === null) {
+    return value;
+  }
+
+  const upgraded: Record<string, JsonValue> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (key === "japanese") {
+      if (!("text" in value)) {
+        upgraded.text = upgradeStoredData(entry);
+      }
+      continue;
+    }
+    upgraded[key] = upgradeStoredData(entry);
+  }
+  return upgraded;
 }
 
 /**
@@ -202,6 +229,7 @@ export function collectionRecords(
     ...(metadata === undefined ? {} : { metadata }),
     ...(options.packId === undefined ? {} : { packId: options.packId }),
     enabled: options.enabled ?? true,
+    sync: pendingSyncMetadata(),
     createdAt: options.createdAt ?? options.now,
     updatedAt: options.now,
   };
@@ -231,6 +259,7 @@ export function collectionRecords(
       ...(item.media === undefined
         ? {}
         : { media: item.media.map((media) => ({ ...media })) }),
+      sync: pendingSyncMetadata(),
       createdAt: options.now,
       updatedAt: options.now,
     } satisfies CustomItemRecord;

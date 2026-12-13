@@ -24,7 +24,7 @@ describe("built-in content", () => {
     expect(result.registry.list()).toHaveLength(
       builtinContentManifest.collections.length,
     );
-    expect(result.registry.itemCount()).toBe(6218);
+    expect(result.registry.itemCount()).toBe(12148);
     // Per-language totals stay independent of one another.
     expect(
       result.registry
@@ -35,7 +35,7 @@ describe("built-in content", () => {
       result.registry
         .list({ languageId: "ru" })
         .flatMap((collection) => collection.items),
-    ).toHaveLength(209);
+    ).toHaveLength(6139);
     expect(result.registry.get("jlpt-n5")?.items).toHaveLength(218);
   });
 

@@ -1,5 +1,5 @@
 import type { AppContext } from "../../app-context";
-import { jlptLevelForCollectionId, jlptLevelMeta } from "../../content/levels";
+import { levelMeta } from "../../content/levels";
 import type { CourseSummary } from "../../courses/service";
 import {
   calculateStatistics,
@@ -28,7 +28,7 @@ function metric(label: string, value: string): HTMLElement {
 }
 
 interface LevelDeck {
-  readonly meta: NonNullable<ReturnType<typeof jlptLevelMeta>>;
+  readonly meta: NonNullable<ReturnType<typeof levelMeta>>;
   readonly collectionId: string;
   readonly collectionName: string;
   readonly itemCount: number;
@@ -39,8 +39,7 @@ function levelDecks(context: AppContext): HTMLElement | undefined {
   for (const collection of context.catalog.list({
     languageId: context.language.id,
   })) {
-    const level = jlptLevelForCollectionId(collection.id);
-    const meta = jlptLevelMeta(level);
+    const meta = levelMeta(collection.level);
     if (meta === undefined) {
       continue;
     }
@@ -96,6 +95,7 @@ function levelDecks(context: AppContext): HTMLElement | undefined {
     );
   }
 
+  const framework = decks[0]?.meta.framework;
   return el(
     "section",
     {
@@ -107,14 +107,17 @@ function levelDecks(context: AppContext): HTMLElement | undefined {
         el("h2", {
           className: "section-heading__title",
           text:
-            context.language.id === "ja"
+            framework === "JLPT"
               ? "JLPT reading decks"
-              : "Reading decks",
+              : "CEFR vocabulary decks",
           attributes: { id: "level-decks-title" },
         }),
         el("p", {
           className: "section-heading__text",
-          text: "Browse vocabulary by level.",
+          text:
+            framework === "JLPT"
+              ? "Browse vocabulary by JLPT level."
+              : "Browse vocabulary by CEFR level, from A1 to C2.",
         }),
       ]),
       grid,
@@ -358,7 +361,7 @@ function dashboardContent(
     (summary) => summary.completed,
   ).length;
 
-  const levels = context.language.id === "ja" ? levelDecks(context) : undefined;
+  const levels = levelDecks(context);
   return el("div", { className: "dashboard" }, [
     el(
       "section",

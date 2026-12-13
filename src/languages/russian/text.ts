@@ -1,11 +1,11 @@
 /**
  * Russian text handling for answer checking and display.
  *
- * eSpeak NG synthesizes Russian from its own rules; the bundled `ru_dict.gz`
- * (4.6 MB) does not change its output, so it is never shipped. Stress marks
- * matter far more: combining acute (U+0301) is not ignored by eSpeak, it moves
- * the stress and corrupts the word, so it is stripped before speech but kept
- * for display and answer checking.
+ * eSpeak NG needs its Russian dictionary (`ru_dict.gz`) before the `ru` voice
+ * can load, so `npm run build:synth` bundles it for offline pronunciation.
+ * Stress marks matter far more: combining acute (U+0301) is not ignored by
+ * eSpeak, it moves the stress and corrupts the word, so it is stripped before
+ * speech but kept for display and answer checking.
  */
 
 const COMBINING_ACUTE = /\u0301/gu;

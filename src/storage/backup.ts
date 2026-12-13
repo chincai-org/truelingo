@@ -1,5 +1,11 @@
 import { normalizeStudySettings } from "../study/settings";
 import {
+  LEGACY_DEVICE_ID,
+  LEGACY_SCHEDULING_ALGORITHM,
+  LEGACY_SCHEDULING_VERSION,
+  pendingSyncMetadata,
+} from "./sync";
+import {
   type AnyStoredRecord,
   type BookmarkRecord,
   type CourseProgressRecord,
@@ -18,6 +24,8 @@ import {
   type StoreName,
   type StoreRecordMap,
   type StudySetRecord,
+  type SyncRecordMetadata,
+  type SyncStateRecord,
 } from "./types";
 
 export const BACKUP_FORMAT = "truelingo-backup";
@@ -246,6 +254,37 @@ function optionalBoolean(
   return value;
 }
 
+function optionalSyncMetadata(
+  record: Record<string, unknown>,
+  context: string,
+): SyncRecordMetadata | undefined {
+  const value = record.sync;
+  if (value === undefined) {
+    return undefined;
+  }
+  const sync = asObject(value, `${context}.sync`);
+  const status = sync.status;
+  if (status !== "pending" && status !== "synced") {
+    return invalid(`${context}.sync.status must be "pending" or "synced".`);
+  }
+  const revision = requireInteger(sync, "revision", `${context}.sync`);
+  const remoteRevision = optionalString(
+    sync,
+    "remoteRevision",
+    `${context}.sync`,
+  );
+  const lastSyncedAt =
+    sync.lastSyncedAt === undefined
+      ? undefined
+      : requireDateString(sync, "lastSyncedAt", `${context}.sync`);
+  return {
+    status,
+    revision,
+    ...(remoteRevision === undefined ? {} : { remoteRevision }),
+    ...(lastSyncedAt === undefined ? {} : { lastSyncedAt }),
+  };
+}
+
 function optionalMedia(
   record: Record<string, unknown>,
   field: string,
@@ -308,6 +347,10 @@ function parseProgress(value: unknown, context: string): ProgressRecord {
   if (status !== "correct" && status !== "incorrect") {
     return invalid(`${context}.status must be "correct" or "incorrect".`);
   }
+  const releasedAt =
+    record.releasedAt === undefined
+      ? undefined
+      : requireDateString(record, "releasedAt", context);
   return {
     id: requireString(record, "id", context),
     studySetId: requireString(record, "studySetId", context),
@@ -320,6 +363,7 @@ function parseProgress(value: unknown, context: string): ProgressRecord {
     lapses: requireInteger(record, "lapses", context),
     deferredNextSession: record.deferredNextSession === true,
     lastReviewedAt: requireNullableDate(record, "lastReviewedAt", context),
+    ...(releasedAt === undefined ? {} : { releasedAt }),
     updatedAt: requireDateString(record, "updatedAt", context),
   };
 }
@@ -340,6 +384,17 @@ function parseReviewHistory(
     itemId: requireString(record, "itemId", context),
     reviewedAt: requireDateString(record, "reviewedAt", context),
     result,
+    deviceId: optionalString(record, "deviceId", context) ?? LEGACY_DEVICE_ID,
+    schedulingAlgorithm:
+      optionalString(record, "schedulingAlgorithm", context) ??
+      LEGACY_SCHEDULING_ALGORITHM,
+    schedulingVersion:
+      record.schedulingVersion === undefined
+        ? LEGACY_SCHEDULING_VERSION
+        : requireInteger(record, "schedulingVersion", context),
+    ...(record.settings === undefined
+      ? {}
+      : { settings: normalizeStudySettings(record.settings) }),
   };
 
   if (record.durationMs === undefined) {
@@ -363,6 +418,16 @@ function parseSetting(value: unknown, context: string): SettingRecord {
   return {
     id: requireString(record, "id", context),
     value: record.value,
+    updatedAt: requireDateString(record, "updatedAt", context),
+  };
+}
+
+function parseSyncState(value: unknown, context: string): SyncStateRecord {
+  const record = asObject(value, context);
+  return {
+    id: requireString(record, "id", context),
+    deviceId: requireString(record, "deviceId", context),
+    createdAt: requireDateString(record, "createdAt", context),
     updatedAt: requireDateString(record, "updatedAt", context),
   };
 }
@@ -589,6 +654,7 @@ const RECORD_VALIDATORS: {
   progress: parseProgress,
   reviewHistory: parseReviewHistory,
   settings: parseSetting,
+  syncState: parseSyncState,
   bookmarks: parseBookmark,
   notes: parseNote,
   courseProgress: parseCourseProgress,
@@ -622,7 +688,11 @@ function validateRecord<K extends StoreName>(
   value: unknown,
   context: string,
 ): StoreRecordMap[K] {
-  return RECORD_VALIDATORS[store](value, context) as StoreRecordMap[K];
+  const parsed = RECORD_VALIDATORS[store](value, context) as StoreRecordMap[K];
+  const sync = optionalSyncMetadata(asObject(value, context), context);
+  return (
+    sync === undefined ? parsed : { ...parsed, sync }
+  ) as StoreRecordMap[K];
 }
 
 function parseStoreRecords<K extends StoreName>(
@@ -782,6 +852,23 @@ export async function createBackup(
 }
 
 /**
+ * A restored backup can contain records that were already synchronized on the
+ * device that produced it. They must upload from this device as a new change,
+ * otherwise a peer copy would silently win on the next synchronization.
+ */
+function stageImportedRecord(record: AnyStoredRecord): AnyStoredRecord {
+  const sync = (record as { readonly sync?: SyncRecordMetadata }).sync;
+  if (sync?.status !== "synced") {
+    return record;
+  }
+  return { ...record, sync: pendingSyncMetadata(sync) };
+}
+
+function stagedRecords(records: readonly AnyStoredRecord[]): AnyStoredRecord[] {
+  return records.map(stageImportedRecord);
+}
+
+/**
  * Merge keeps local records whose IDs already exist. Replace clears the
  * personal-data stores first and therefore requires explicit confirmation.
  * Media assets are intentionally outside the JSON backup format.
@@ -802,7 +889,13 @@ export async function importBackup(
   const stores = {} as Record<BackupStoreName, BackupImportStoreSummary>;
 
   if (options.mode === "replace") {
-    await adapter.writeAll(backup.data, { replace: true });
+    const staged = Object.fromEntries(
+      BACKUP_STORE_NAMES.map((store) => [
+        store,
+        stagedRecords(backup.data[store]),
+      ]),
+    ) as unknown as BackupData;
+    await adapter.writeAll(staged, { replace: true });
     for (const store of BACKUP_STORE_NAMES) {
       stores[store] = {
         imported: backup.data[store].length,
@@ -846,7 +939,7 @@ export async function importBackup(
       };
 
       if (added.length > 0) {
-        writeEntries.push([store, [...added]]);
+        writeEntries.push([store, stagedRecords(added)]);
       }
     }
 

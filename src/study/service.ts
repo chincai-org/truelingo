@@ -1,6 +1,14 @@
 import type { ContentRegistry } from "../content/registry";
 import type { ContentItem } from "../content/types";
 import { createUniqueId } from "../core/id";
+import {
+  getOrCreateDeviceId,
+  pendingSyncMetadata,
+  recordSyncDeletion,
+  SCHEDULING_ALGORITHM_VERSION,
+  SIMPLE_SCHEDULING_ALGORITHM,
+  SRS_SCHEDULING_ALGORITHM,
+} from "../storage/sync";
 import type {
   ProgressRecord,
   StorageAdapter,
@@ -9,6 +17,7 @@ import type {
 import { selectExercise } from "./exercises/generate";
 import { createExerciseSource } from "./exercises/source";
 import type { ExerciseSource } from "./exercises/types";
+import { progressRecordId } from "./progress";
 import { createStudyPromptFromSource, type StudyPrompt } from "./prompt";
 import { selectStudyQueue } from "./queue";
 import { scheduleReview } from "./scheduling";
@@ -57,10 +66,6 @@ interface Candidate {
   readonly item: ContentItem;
   readonly prompt: StudyPrompt;
   readonly source: ExerciseSource;
-}
-
-function progressId(studySetId: string, itemId: string): string {
-  return `progress:${studySetId}:${itemId}`;
 }
 
 function validateName(name: unknown): string {
@@ -121,6 +126,11 @@ export function createStudyService(
   const now = options.now ?? Date.now;
   const random = options.random ?? Math.random;
   const createId = options.createId ?? createUniqueId;
+  let deviceId: Promise<string> | undefined;
+  const reviewDeviceId = (): Promise<string> => {
+    deviceId ??= getOrCreateDeviceId(storage);
+    return deviceId;
+  };
 
   async function requireStudySet(id: string): Promise<StudySetRecord> {
     const studySet = await storage.get("studySets", id);
@@ -191,6 +201,7 @@ export function createStudyService(
         name: validated.name,
         collectionIds: validated.collectionIds,
         settings: validated.settings,
+        sync: pendingSyncMetadata(),
         createdAt: timestamp,
         updatedAt: timestamp,
       };
@@ -206,6 +217,7 @@ export function createStudyService(
         name: validated.name,
         collectionIds: validated.collectionIds,
         settings: validated.settings,
+        sync: pendingSyncMetadata(existing.sync),
         updatedAt: new Date(now()).toISOString(),
       };
       await storage.put("studySets", studySet);
@@ -214,6 +226,13 @@ export function createStudyService(
 
     async remove(id) {
       await requireStudySet(id);
+      // Record the tombstone before deleting so a later synchronization cannot
+      // resurrect the study set and its progress on another device.
+      await recordSyncDeletion(storage, {
+        kind: "record",
+        store: "studySets",
+        targetId: id,
+      });
       await storage.delete("studySets", id);
       await deleteProgress(id, "progress");
       await deleteProgress(id, "reviewHistory");
@@ -221,6 +240,11 @@ export function createStudyService(
 
     async resetProgress(id) {
       await requireStudySet(id);
+      await recordSyncDeletion(storage, {
+        kind: "reset",
+        store: "progress",
+        targetId: id,
+      });
       await deleteProgress(id, "progress");
     },
 
@@ -238,6 +262,8 @@ export function createStudyService(
           ...record,
           dueAt: timestamp,
           deferredNextSession: false,
+          releasedAt: timestamp,
+          sync: pendingSyncMetadata(record.sync),
           updatedAt: timestamp,
         });
         released += 1;
@@ -294,6 +320,7 @@ export function createStudyService(
         cards.push({
           itemId: candidate.itemId,
           collectionId: candidate.collectionId,
+          languageId: candidate.item.languageId,
           prompt: candidate.prompt.prompt,
           answers: candidate.prompt.answers,
           meaning: candidate.prompt.meaning,
@@ -346,14 +373,10 @@ export function createStudyService(
 
       const timestamp = now();
       const isoTimestamp = new Date(timestamp).toISOString();
-      const idForProgress = progressId(studySet.id, itemId);
+      const idForProgress = progressRecordId(studySet.id, itemId);
       const existing = await storage.get("progress", idForProgress);
-      const scheduled = scheduleReview(
-        existing,
-        correct,
-        studySet.settings,
-        timestamp,
-      );
+      const settings = normalizeStudySettings(studySet.settings);
+      const scheduled = scheduleReview(existing, correct, settings, timestamp);
       const progress: ProgressRecord = {
         id: idForProgress,
         studySetId: studySet.id,
@@ -366,10 +389,15 @@ export function createStudyService(
         lapses: scheduled.lapses,
         deferredNextSession: scheduled.deferredNextSession,
         lastReviewedAt: isoTimestamp,
+        ...(existing?.releasedAt === undefined
+          ? {}
+          : { releasedAt: existing.releasedAt }),
+        sync: pendingSyncMetadata(existing?.sync),
         updatedAt: isoTimestamp,
       };
       // Keep the progress record and its history entry in one transaction so
       // a failed write cannot leave the two stores out of sync.
+      const deviceId = await reviewDeviceId();
       await storage.writeAll({
         progress: [progress],
         reviewHistory: [
@@ -379,6 +407,13 @@ export function createStudyService(
             itemId,
             reviewedAt: isoTimestamp,
             result: correct ? "correct" : "incorrect",
+            deviceId,
+            schedulingAlgorithm:
+              settings.reviewMode === "simple"
+                ? SIMPLE_SCHEDULING_ALGORITHM
+                : SRS_SCHEDULING_ALGORITHM,
+            schedulingVersion: SCHEDULING_ALGORITHM_VERSION,
+            settings,
           },
         ],
       });

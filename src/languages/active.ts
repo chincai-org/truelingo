@@ -1,3 +1,4 @@
+import { pendingSyncMetadata } from "../storage/sync";
 import type { StorageAdapter } from "../storage/types";
 
 /** Stored under the existing `settings` store, so no schema change is needed. */
@@ -19,9 +20,11 @@ export function createActiveLanguageStore(
       return typeof value === "string" && value.length > 0 ? value : undefined;
     },
     async set(languageId) {
+      const existing = await storage.get("settings", ACTIVE_LANGUAGE_KEY);
       await storage.put("settings", {
         id: ACTIVE_LANGUAGE_KEY,
         value: languageId,
+        sync: pendingSyncMetadata(existing?.sync),
         updatedAt: now().toISOString(),
       });
     },

@@ -10,7 +10,11 @@ import { resolve } from "node:path";
  * data would 404. Add a language with `SYNTH_LANGUAGES=ja,en,ko npm run build:synth`.
  */
 const PACKAGE_SEGMENTS = ["@spelling-creator", "spellophone"];
-const DEFAULT_LANGUAGES = "en,ja";
+// Keep this in step with the built-in languages in src/languages/registry.ts.
+// Russian ships a large (`ru_dict.gz`, ~4.7 MB) pronunciation dictionary, but
+// without it eSpeak NG cannot load the Russian voice at all, so Russian
+// pronunciation would fail offline.
+const DEFAULT_LANGUAGES = "en,ja,ru";
 
 const root = process.cwd();
 const sourceDir = resolve(root, "node_modules", ...PACKAGE_SEGMENTS);

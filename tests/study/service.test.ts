@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { russianVocabularyCollection } from "../../src/content/builtin/russian/vocabulary";
 import {
   type ContentRegistry,
   createContentRegistry,
@@ -11,7 +12,9 @@ import type {
   VocabularyLearningItem,
 } from "../../src/content/types";
 import { japaneseLanguage } from "../../src/languages/japanese";
+import { russianLanguage } from "../../src/languages/russian";
 import { createMemoryAdapter } from "../../src/storage/memory";
+import { getSyncDeletions } from "../../src/storage/sync";
 import type { StudySetRecord } from "../../src/storage/types";
 import { createStudyService } from "../../src/study/service";
 import {
@@ -206,6 +209,13 @@ describe("study set service", () => {
         (record) => record.studySetId,
       ),
     ).toEqual([other.id]);
+    expect(await getSyncDeletions(storage)).toEqual([
+      expect.objectContaining({
+        kind: "record",
+        store: "studySets",
+        targetId: studySet.id,
+      }),
+    ]);
   });
 
   it("resets progress without deleting the study set or its history", async () => {
@@ -218,6 +228,36 @@ describe("study set service", () => {
     expect(await service.get(studySet.id)).toBeDefined();
     expect(await storage.count("progress")).toBe(0);
     expect(await storage.count("reviewHistory")).toBe(1);
+    expect(await getSyncDeletions(storage)).toEqual([
+      expect.objectContaining({
+        kind: "reset",
+        store: "progress",
+        targetId: studySet.id,
+      }),
+    ]);
+  });
+
+  it("records a session release for deterministic replay", async () => {
+    let time = NOW;
+    const { storage, service } = setup({ now: () => time });
+    const studySet = await createDefaultSet(service, {
+      settings: {
+        ...DEFAULT_STUDY_SETTINGS,
+        reviewMode: "simple",
+        correctBehavior: "next_session",
+      },
+    });
+    await service.review(studySet.id, "n5_0001", true);
+    time += 60_000;
+
+    await service.startSession(studySet.id);
+
+    expect(
+      await storage.get("progress", `progress:${studySet.id}:n5_0001`),
+    ).toMatchObject({
+      deferredNextSession: false,
+      releasedAt: new Date(time).toISOString(),
+    });
   });
 
   it("refuses to update or delete a missing study set", async () => {
@@ -256,7 +296,7 @@ function mixedContent(): ContentRegistry {
     data: {
       pattern: "〜ている",
       meaning: "is doing",
-      examples: [{ japanese: "食べている", translation: "is eating" }],
+      examples: [{ text: "食べている", translation: "is eating" }],
     },
   };
   const sentence: SentenceLearningItem = {
@@ -535,6 +575,231 @@ describe("mixed content study engine", () => {
     expect(
       (await storage.getAll("progress")).map((record) => record.itemId),
     ).toEqual(["kana-1", "grammar-1", "sentence-1"]);
+  });
+});
+
+describe("Russian spaced-repetition integration", () => {
+  const MILK = "молоко́";
+  const CHILD = "ребёнок";
+
+  function itemIdFor(word: string): string {
+    const item = russianVocabularyCollection.items.find(
+      (candidate) => candidate.data.word === word,
+    );
+    if (item === undefined) {
+      throw new Error(`Missing Russian fixture: ${word}`);
+    }
+    return item.id;
+  }
+
+  function russianSetup() {
+    let time = NOW;
+    const storage = createMemoryAdapter();
+    const registry = createContentRegistry();
+    registry.register(russianVocabularyCollection);
+    const service = createStudyService(storage, registry, {
+      now: () => time,
+      random: () => 0,
+      createId: (() => {
+        let counter = 0;
+        return (prefix: string) => `${prefix}-ru-${++counter}`;
+      })(),
+    });
+    return {
+      storage,
+      service,
+      advance: (milliseconds: number) => {
+        time += milliseconds;
+      },
+      now: () => time,
+    };
+  }
+
+  async function queueCards(
+    service: ReturnType<typeof russianSetup>["service"],
+    studySetId: string,
+  ) {
+    const queue = await service.getQueue(studySetId, {
+      limit: russianVocabularyCollection.items.length,
+    });
+    return new Map(queue.cards.map((card) => [card.itemId, card]));
+  }
+
+  it("grades Russian answers and schedules progress through the service", async () => {
+    const { storage, service, advance, now } = russianSetup();
+    const studySet = await service.create({
+      name: "Russian core",
+      collectionIds: [russianVocabularyCollection.id],
+      settings: {
+        ...DEFAULT_STUDY_SETTINGS,
+        exerciseType: "writing",
+        collectRandomly: false,
+        shuffle: false,
+      },
+    });
+    const milkId = itemIdFor(MILK);
+    const childId = itemIdFor(CHILD);
+
+    const cards = await queueCards(service, studySet.id);
+    const milkCard = cards.get(milkId);
+    const childCard = cards.get(childId);
+    // The card carries its item language so the UI checks Russian answers
+    // with the Russian module even when another language is active.
+    expect(milkCard?.languageId).toBe("ru");
+    expect(milkCard?.exercise).toMatchObject({
+      type: "writing",
+      prompt: "milk",
+      answer: { kind: "text", accepted: [MILK] },
+    });
+    expect(childCard?.exercise).toMatchObject({
+      type: "writing",
+      prompt: "child",
+      answer: { kind: "text", accepted: [CHILD] },
+    });
+
+    // Uppercase Cyrillic and the unaccented spelling must both match. The
+    // Russian module, not the study engine, decides this.
+    let session = createStudySession({
+      id: "ru-session-1",
+      studySetId: studySet.id,
+      items: [milkCard, childCard].map((card) => {
+        if (card === undefined) {
+          throw new Error("Missing Russian review card.");
+        }
+        return { itemId: card.itemId, exercise: card.exercise };
+      }),
+      now: now(),
+    });
+    const milkAnswer = answerSession(
+      session,
+      { kind: "text", value: "МОЛОКО" },
+      russianLanguage,
+      now(),
+    );
+    advance(1_000);
+    session = advanceSession(milkAnswer.state, now());
+    const childAnswer = answerSession(
+      session,
+      { kind: "text", value: "ребенок" },
+      russianLanguage,
+      now(),
+    );
+    expect(milkAnswer.result.correct).toBe(true);
+    expect(childAnswer.result.correct).toBe(true);
+
+    const firstMilk = await service.review(
+      studySet.id,
+      milkAnswer.result.itemId,
+      milkAnswer.result.correct,
+    );
+    const firstChild = await service.review(
+      studySet.id,
+      childAnswer.result.itemId,
+      childAnswer.result.correct,
+    );
+    expect(firstMilk).toMatchObject({
+      status: "correct",
+      intervalDays: 1,
+      repetitions: 1,
+      lapses: 0,
+      dueAt: new Date(now() + 86_400_000).toISOString(),
+    });
+    expect(firstChild).toMatchObject({
+      status: "correct",
+      intervalDays: 1,
+      repetitions: 1,
+    });
+
+    // Next day: an unaccented answer is still correct for молоко́, while a
+    // different case form of ребёнок is not the headword and lapses.
+    advance(86_400_000);
+    const secondCards = await queueCards(service, studySet.id);
+    const secondMilk = secondCards.get(milkId);
+    const secondChild = secondCards.get(childId);
+    expect(secondMilk).toMatchObject({ seen: true, previousStatus: "correct" });
+
+    let secondSession = createStudySession({
+      id: "ru-session-2",
+      studySetId: studySet.id,
+      items: [secondMilk, secondChild].map((card) => {
+        if (card === undefined) {
+          throw new Error("Missing due Russian review card.");
+        }
+        return { itemId: card.itemId, exercise: card.exercise };
+      }),
+      now: now(),
+    });
+    const correctAgain = answerSession(
+      secondSession,
+      { kind: "text", value: "молоко" },
+      russianLanguage,
+      now(),
+    );
+    advance(1_000);
+    secondSession = advanceSession(correctAgain.state, now());
+    const wrongForm = answerSession(
+      secondSession,
+      { kind: "text", value: "ребёнка" },
+      russianLanguage,
+      now(),
+    );
+    expect(correctAgain.result.correct).toBe(true);
+    expect(wrongForm.result.correct).toBe(false);
+
+    const secondMilkProgress = await service.review(
+      studySet.id,
+      correctAgain.result.itemId,
+      correctAgain.result.correct,
+    );
+    const secondChildProgress = await service.review(
+      studySet.id,
+      wrongForm.result.itemId,
+      wrongForm.result.correct,
+    );
+    expect(secondMilkProgress).toMatchObject({
+      status: "correct",
+      intervalDays: 3,
+      repetitions: 2,
+      easeFactor: 2.5,
+    });
+    expect(secondChildProgress).toMatchObject({
+      status: "incorrect",
+      intervalDays: 0,
+      repetitions: 0,
+      lapses: 1,
+      dueAt: new Date(now() + 10 * 60_000).toISOString(),
+    });
+
+    const history = await storage.getAll("reviewHistory");
+    expect(history.map((entry) => entry.itemId)).toEqual([
+      milkId,
+      childId,
+      milkId,
+      childId,
+    ]);
+    expect(history.map((entry) => entry.result)).toEqual([
+      "correct",
+      "correct",
+      "correct",
+      "incorrect",
+    ]);
+    for (const entry of history) {
+      expect(entry).toMatchObject({
+        studySetId: studySet.id,
+        schedulingAlgorithm: "truelingo-srs",
+        schedulingVersion: 1,
+      });
+      expect(entry.settings?.exerciseType).toBe("writing");
+    }
+
+    // The lapsed card comes back after the retry delay, so a later queue can
+    // still select it. This proves Russian items use the shared scheduler.
+    advance(10 * 60_000);
+    const retryCards = await queueCards(service, studySet.id);
+    expect(retryCards.get(childId)).toMatchObject({
+      seen: true,
+      previousStatus: "incorrect",
+    });
   });
 });
 

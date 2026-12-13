@@ -127,57 +127,16 @@ describe("native JSON collections", () => {
   });
 });
 
-describe("legacy TrueKana decks", () => {
-  it("converts cards without losing alternate readings", () => {
-    const parsed = parseCollectionFile({
-      uniqueId: "JLPT N5",
-      name: "JLPT N5 Reading Quiz",
-      answerCompareStrategy: "CONVERT_KANA",
-      cards: [
-        {
-          question: "後",
-          answer: ["あと", "ご", "のち"],
-          meaning: "afterwards",
-        },
-        { question: "駅", answer: "えき", meaning: "station" },
-      ],
-    });
-
-    expect(parsed.category).toBe("vocabulary");
-    expect(parsed.source).toBe("imported");
-    expect(parsed.id).toMatch(/^truekana-/);
-    expect(parsed.metadata).toMatchObject({
-      answerCompareStrategy: "CONVERT_KANA",
-    });
-    expect(parsed.items).toHaveLength(2);
-    expect(parsed.items[0]?.level).toBe("N5");
-    expect(parsed.items[0]?.data).toMatchObject({
-      word: "後",
-      reading: "あと",
-      readings: ["あと", "ご", "のち"],
-      meanings: ["afterwards"],
-    });
-  });
-
-  it("produces stable IDs for the same deck", () => {
-    const deck = {
-      uniqueId: "JLPT N5",
-      name: "JLPT N5",
-      cards: [{ question: "駅", answer: ["えき"], meaning: "station" }],
-    };
-
-    const first = parseCollectionFile(deck);
-    const second = parseCollectionFile(deck);
-
-    expect(second.id).toBe(first.id);
-    expect(second.items[0]?.id).toBe(first.items[0]?.id);
-  });
-
-  it("rejects a deck without cards", () => {
+describe("removed legacy deck format", () => {
+  it("rejects the legacy deck shape with a format error", () => {
     const issues = issuesOf(() =>
-      parseCollectionFile({ uniqueId: "Empty", name: "Empty", cards: [] }),
+      parseCollectionFile({
+        uniqueId: "JLPT N5",
+        name: "JLPT N5 Reading Quiz",
+        cards: [{ question: "駅", answer: ["えき"], meaning: "station" }],
+      }),
     );
 
-    expect(issues.some((issue) => issue.includes("cards"))).toBe(true);
+    expect(issues.some((issue) => issue.includes("File.format"))).toBe(true);
   });
 });

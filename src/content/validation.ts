@@ -334,6 +334,7 @@ function parseManifestEntry(
   const description = optionalString(record, "description", path, issues);
   const attribution = optionalString(record, "attribution", path, issues);
   const license = optionalString(record, "license", path, issues);
+  const level = optionalString(record, "level", path, issues);
   const itemCount = optionalNumber(record, "itemCount", path, issues, {
     integer: true,
     minimum: 0,
@@ -353,6 +354,7 @@ function parseManifestEntry(
     ...(description === undefined ? {} : { description }),
     ...(attribution === undefined ? {} : { attribution }),
     ...(license === undefined ? {} : { license }),
+    ...(level === undefined ? {} : { level }),
     ...(itemCount === undefined ? {} : { itemCount }),
   };
 }
@@ -590,7 +592,13 @@ function parseGrammarExamples(
     if (record === undefined) {
       return;
     }
-    const japanese = requiredString(record, "japanese", entryPath, issues);
+    const text = optionalString(record, "text", entryPath, issues);
+    if (text === undefined) {
+      issues.push({
+        path: entryPath,
+        message: 'must include a non-empty "text" string.',
+      });
+    }
     const translation = requiredString(
       record,
       "translation",
@@ -599,7 +607,7 @@ function parseGrammarExamples(
     );
     const reading = optionalString(record, "reading", entryPath, issues);
     result.push({
-      japanese,
+      ...(text === undefined ? {} : { text }),
       translation,
       ...(reading === undefined ? {} : { reading }),
     });
@@ -608,15 +616,15 @@ function parseGrammarExamples(
 }
 
 /**
- * Vocabulary examples may carry the legacy Japanese key, a neutral `text`, or
- * the word itself. At least one is required so an example never renders empty.
+ * Vocabulary examples may carry a neutral `text` or the word itself. At least
+ * one is required so an example never renders empty.
  */
 function exampleText(
   record: Record<string, unknown>,
   path: string,
   issues: ContentIssue[],
 ): string | undefined {
-  for (const key of ["text", "japanese", "word"]) {
+  for (const key of ["text", "word"]) {
     const value = record[key];
     if (typeof value === "string" && value.trim() !== "") {
       return value.trim();
@@ -624,7 +632,7 @@ function exampleText(
   }
   issues.push({
     path,
-    message: "must include a non-empty text, japanese, or word value.",
+    message: "must include a non-empty text or word value.",
   });
   return undefined;
 }

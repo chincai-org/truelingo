@@ -1,0 +1,3348 @@
+[
+  {
+    "word": "аппети́т",
+    "meanings": ["appetite"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Пойдем в лес! Заодно аппетит нагуляем.",
+    "translation": "Let’s go to the forest! We’ll work up an appetite at the same time."
+  },
+  {
+    "word": "бага́ж",
+    "meanings": ["luggage"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Лоукостеры обычно продают билеты без багажа. За него придется доплатить отдельно.",
+    "translation": "Low cost airlines usually sell their tickets with no luggage included. You’ll have to pay extra for it."
+  },
+  {
+    "word": "бе́гать",
+    "meanings": ["run"],
+    "partOfSpeech": ["verb"],
+    "example": "В июне мы каждое утро бегали вдоль моря.",
+    "translation": "In June we jogged along the sea every morning."
+  },
+  {
+    "word": "бе́рег",
+    "meanings": ["shore"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "На берегу реки не росло ничего, кроме двух берез.",
+    "translation": "There was nothing growing on the riverside except for two birches."
+  },
+  {
+    "word": "бег",
+    "meanings": ["running"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я долго собиралась на работу, поэтому завтракать пришлось на бегу.",
+    "translation": "It took me a long time to get ready for work, so I had to eat breakfast on the run."
+  },
+  {
+    "word": "бежа́ть",
+    "meanings": ["run"],
+    "partOfSpeech": ["verb"],
+    "example": "Я увидел перекресток и не знал, куда бежать дальше: налево или направо?",
+    "translation": "I saw an intersection and didn’t know which way to run next: to the left or to the right?"
+  },
+  {
+    "word": "бере́чь",
+    "meanings": ["protect"],
+    "partOfSpeech": ["verb"],
+    "example": "Летом важно беречь кожу от солнца!",
+    "translation": "In summer it’s important to protect your skin from the sun!"
+  },
+  {
+    "word": "бесе́довать",
+    "meanings": ["converse"],
+    "partOfSpeech": ["verb"],
+    "example": "Вчера мы два часа беседовали с соседями о воспитании детей.",
+    "translation": "Yesterday we talked for 2 hours about child-rearing with the neighbors."
+  },
+  {
+    "word": "беспла́тный",
+    "meanings": ["free"],
+    "partOfSpeech": ["adjective"],
+    "example": "В аэропорту Стамбула нет бесплатного интернета.",
+    "translation": "There isn’t free internet in the Istanbul airport."
+  },
+  {
+    "word": "биогра́фия",
+    "meanings": ["biography"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Его биография меня не интересует — я оцениваю человека по личному общению.",
+    "translation": "His biography doesn’t interest me — I evaluate people according to personal communication."
+  },
+  {
+    "word": "бить",
+    "meanings": ["hit"],
+    "partOfSpeech": ["verb"],
+    "example": "Что делать, если видишь, как кто-то бьёт своего ребенка?",
+    "translation": "What should you do if you see that someone is hitting their child?"
+  },
+  {
+    "word": "благодари́ть",
+    "meanings": ["thank"],
+    "partOfSpeech": ["verb"],
+    "example": "— Возьмите, пожалуйста, ваш билет! — Благодарю!",
+    "translation": "— Please, take your ticket! — Thank you!"
+  },
+  {
+    "word": "бог",
+    "meanings": ["god"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Некоторые верят, что человека создал бог.",
+    "translation": "Some people believe that human beings were created by god."
+  },
+  {
+    "word": "больни́ца",
+    "meanings": ["hospital"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Вася не может работать, он сейчас в больнице.",
+    "translation": "Vanya can’t work, he’s in the hospital now."
+  },
+  {
+    "word": "бу́лочка",
+    "meanings": ["pastry"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Это самые вкусные булочки в пекарне. Попробуйте!",
+    "translation": "These are the most delicious pastries in the bakery. Taste them!"
+  },
+  {
+    "word": "бума́га",
+    "meanings": ["paper"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мне нужна ручка и лист бумаги.",
+    "translation": "I need a pen and a piece of paper."
+  },
+  {
+    "word": "бутербро́д",
+    "meanings": ["sandwich"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мама дала нам в школу бутерброды.",
+    "translation": "Mom gave us sandwiches to take to school."
+  },
+  {
+    "word": "буты́лка",
+    "meanings": ["bottle"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В спортзал я беру бутылку воды.",
+    "translation": "I take a bottle of water to the gym."
+  },
+  {
+    "word": "бы́стрый",
+    "meanings": ["fast"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я не хожу в рестораны быстрого питания.",
+    "translation": "I don’t go to fast food restaurants."
+  },
+  {
+    "word": "быва́ть",
+    "meanings": ["be somewhere"],
+    "partOfSpeech": ["verb"],
+    "example": "Он часто бывает в этом городе — здесь живёт его мама.",
+    "translation": "He’s in this city often — his mother lives here."
+  },
+  {
+    "word": "ва́жный",
+    "meanings": ["important"],
+    "partOfSpeech": ["adjective"],
+    "example": "В самолёте важно слушать указания экипажа.",
+    "translation": "It's important to listen to the cabin crew’s instructions on a plane."
+  },
+  {
+    "word": "вари́ть",
+    "meanings": ["boil"],
+    "partOfSpeech": ["verb"],
+    "example": "Как варить борщ? Мне нужен рецепт.",
+    "translation": "How to cook borsht? I need a recipe."
+  },
+  {
+    "word": "ве́ра",
+    "meanings": ["faith"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Вера в бога даёт некоторым людям надежду.",
+    "translation": "Believing in god gives hope to some people."
+  },
+  {
+    "word": "ве́рить",
+    "meanings": ["believe"],
+    "partOfSpeech": ["verb"],
+    "example": "Я хочу верить в чудеса.",
+    "translation": "I want to believe in miracles."
+  },
+  {
+    "word": "ве́тер",
+    "meanings": ["wind"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Не люблю, когда ветер дует мне прямо в лицо.",
+    "translation": "I don’t like it when the wind blows straight into my face."
+  },
+  {
+    "word": "везти́",
+    "meanings": ["be lucky"],
+    "partOfSpeech": ["verb"],
+    "example": "Ему не везёт в любви.",
+    "translation": "He isn’t lucky in love."
+  },
+  {
+    "word": "верну́ть",
+    "meanings": ["return"],
+    "partOfSpeech": ["verb"],
+    "example": "Мой телефон сломался, я хочу вернуть деньги за него.",
+    "translation": "My phone got broken, I want to get back my money for it."
+  },
+  {
+    "word": "верну́ться",
+    "meanings": ["come back"],
+    "partOfSpeech": ["verb"],
+    "example": "Папа вернулся с работы.",
+    "translation": "Dad has come back from work."
+  },
+  {
+    "word": "весе́нний",
+    "meanings": ["spring"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я люблю шум весеннего ветра.",
+    "translation": "I love the sound of the spring wind."
+  },
+  {
+    "word": "вещь",
+    "meanings": ["thing"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Без каких вещей вы не можете жить?",
+    "translation": "What are the things you can’t live without?"
+  },
+  {
+    "word": "ви́лка",
+    "meanings": ["fork"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Моя мама ест суши вилкой, а не палочками.",
+    "translation": "My mom eats sushi with a fork, not with chopsticks."
+  },
+  {
+    "word": "вид",
+    "meanings": ["form"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я купила дочке рюкзак в виде зайца.",
+    "translation": "I bought my daughter a backpack that looks like a rabbit."
+  },
+  {
+    "word": "висе́ть",
+    "meanings": ["hang"],
+    "partOfSpeech": ["verb"],
+    "example": "На правой стене висит моя новая картина.",
+    "translation": "There is my new painting hanging on the wall to the right."
+  },
+  {
+    "word": "включа́ть",
+    "meanings": ["turn on"],
+    "partOfSpeech": ["verb"],
+    "example": "Он приходит на работу и первым делом включает компьютер.",
+    "translation": "He comes to work and the first thing that he does is turn the computer on."
+  },
+  {
+    "word": "включи́ть",
+    "meanings": ["turn on"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не могу включить проектор. Помогите, пожалуйста!",
+    "translation": "I can’t turn on the projector. Help me, please!"
+  },
+  {
+    "word": "вку́сный",
+    "meanings": ["tasty"],
+    "partOfSpeech": ["adjective"],
+    "example": "Моя мама так вкусно готовит!",
+    "translation": "My mom cooks so well!"
+  },
+  {
+    "word": "власть",
+    "meanings": ["power"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Брежневу удавалось оставаться у власти восемнадцать лет.",
+    "translation": "Brezhnev managed to stay inl power for 18 years."
+  },
+  {
+    "word": "внима́ние",
+    "meanings": ["attention"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Обратите внимание: завтра занятий не будет!",
+    "translation": "Attention: no classes tomorrow!"
+  },
+  {
+    "word": "внима́тельный",
+    "meanings": ["attentive"],
+    "partOfSpeech": ["adjective"],
+    "example": "В толпе будьте особенно внимательны к своим вещам.",
+    "translation": "Be very careful to your belongings in the crowd."
+  },
+  {
+    "word": "во́дка",
+    "meanings": ["vodka"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Вдвоём за вечер они выпили целую бутылку водки!",
+    "translation": "The two of them drank a whole bottle of vodka in one evening!"
+  },
+  {
+    "word": "во́здух",
+    "meanings": ["air"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Ни одно живое существо на планете не может прожить без воздуха.",
+    "translation": "No living creature on this planet can survive without air."
+  },
+  {
+    "word": "во́зраст",
+    "meanings": ["age"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В вашем возрасте вредно волноваться.",
+    "translation": "At your age it's not good for your health to get worried."
+  },
+  {
+    "word": "во́лос",
+    "meanings": ["hair"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Она хочет покрасить волосы в синий цвет. Остановите её!",
+    "translation": "She wants to dye her hair blue. Somebody stop her!"
+  },
+  {
+    "word": "води́ть",
+    "meanings": ["drive"],
+    "partOfSpeech": ["verb"],
+    "example": "Она водит машину уже двадцать лет.",
+    "translation": "He's been driving for 20 years already."
+  },
+  {
+    "word": "возвраща́ть",
+    "meanings": ["return"],
+    "partOfSpeech": ["verb"],
+    "example": "Деньги за товар возвращают только если он не был распакован.",
+    "translation": "Money for a product can be returned only if the package wasn’t opened."
+  },
+  {
+    "word": "возвраща́ться",
+    "meanings": ["return"],
+    "partOfSpeech": ["verb"],
+    "example": "Завтра из командировки возвращается папа!",
+    "translation": "Tomorrow dad is coming back from his business trip!"
+  },
+  {
+    "word": "вози́ть",
+    "meanings": ["convey"],
+    "partOfSpeech": ["verb"],
+    "example": "С сентября мне придётся каждое утро возить детей в школу на другой конец города.",
+    "translation": "Starting from September I’ll have to drive the kids to school on the other end of the city."
+  },
+  {
+    "word": "война́",
+    "meanings": ["war"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Дома на этой улице были разрушены во время войны.",
+    "translation": "The buildings on this street were destroyed during the war."
+  },
+  {
+    "word": "войти́",
+    "meanings": ["enter"],
+    "partOfSpeech": ["verb"],
+    "example": "Мы вошли в дом, но никого в нём не увидели.",
+    "translation": "We entered the house but didn’t see anybody inside."
+  },
+  {
+    "word": "волнова́ться",
+    "meanings": ["worry"],
+    "partOfSpeech": ["verb"],
+    "example": "Как не волноваться перед выступлением?",
+    "translation": "How can one not worry before giving a speech?"
+  },
+  {
+    "word": "восто́к",
+    "meanings": ["East"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Они приплыли с востока и хотели продолжать путь на юг.",
+    "translation": "They came from the East by boat and wanted to continue their way to the South."
+  },
+  {
+    "word": "восто́чный",
+    "meanings": ["eastern"],
+    "partOfSpeech": ["adjective"],
+    "example": "Он преподаёт в Институте восточных языков.",
+    "translation": "He's a professor in the Institute of oriental languages."
+  },
+  {
+    "word": "враг",
+    "meanings": ["enemy"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Враг моего врага — мой друг.",
+    "translation": "The enemy of my enemy is my friend."
+  },
+  {
+    "word": "вспо́мнить",
+    "meanings": ["remember"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не могу вспомнить его имя.",
+    "translation": "I can't remember his name."
+  },
+  {
+    "word": "вспомина́ть",
+    "meanings": ["remember"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не люблю вспоминать своё детство. Оно было очень тяжёлым.",
+    "translation": "I don't like to think about my childhood. It was very tough time."
+  },
+  {
+    "word": "встава́ть",
+    "meanings": ["get up"],
+    "partOfSpeech": ["verb"],
+    "example": "Он встаёт очень рано: в шесть или в семь утра.",
+    "translation": "He wakes up very early: at 6 or at 7 AM."
+  },
+  {
+    "word": "встре́ча",
+    "meanings": ["meeting"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "С вами очень хорошо, но мне пора на работу. До встречи!",
+    "translation": "It's great being with you but I have to go to work. See you!"
+  },
+  {
+    "word": "встреча́ться",
+    "meanings": ["meet"],
+    "partOfSpeech": ["verb"],
+    "example": "В пятницу они встречаются с директором, чтобы обсудить договор.",
+    "translation": "They have a meeting with the director on Friday to discuss the agreement."
+  },
+  {
+    "word": "второ́й",
+    "meanings": ["second"],
+    "partOfSpeech": ["adjective"],
+    "example": "Второй этаж библиотеки сейчас на ремонте.",
+    "translation": "The second floor of the library is now under renovation."
+  },
+  {
+    "word": "входи́ть",
+    "meanings": ["enter"],
+    "partOfSpeech": ["verb"],
+    "example": "Он входит в комнату и видит письмо на столе.",
+    "translation": "He enters the room and sees a letter on the table."
+  },
+  {
+    "word": "вчера́шний",
+    "meanings": ["yesterday’s"],
+    "partOfSpeech": ["adjective"],
+    "example": "Стали известны детали вчерашнего происшествия.",
+    "translation": "The details of yesterday's incident came to light."
+  },
+  {
+    "word": "вы́йти",
+    "meanings": ["walk out"],
+    "partOfSpeech": ["verb"],
+    "example": "Он вышел из дома, но вспомнил, что забыл кошелёк.",
+    "translation": "He went outside and then remembered that he had forgotten his wallet."
+  },
+  {
+    "word": "выбира́ть",
+    "meanings": ["choose"],
+    "partOfSpeech": ["verb"],
+    "example": "В следующем году мы будем выбирать президента.",
+    "translation": "We will be elect the president next year."
+  },
+  {
+    "word": "выступа́ть",
+    "meanings": ["perform"],
+    "partOfSpeech": ["verb"],
+    "example": "Сегодня на нашей сцене выступает солист Большого театра.",
+    "translation": "Tonight a soloist from the Bolshoy theatre is performing on our stage."
+  },
+  {
+    "word": "выходи́ть",
+    "meanings": ["walk out"],
+    "partOfSpeech": ["verb"],
+    "example": "Он не выходит из дома без телефона.",
+    "translation": "She doesn’t leave the house without her phone."
+  },
+  {
+    "word": "галере́я",
+    "meanings": ["gallery"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В галерею современного искусства привезли работы Шагала.",
+    "translation": "Shagal’s works were delivered to the gallery of contemporary art."
+  },
+  {
+    "word": "геро́й",
+    "meanings": ["hero"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Кто в этой книге главный герой?",
+    "translation": "Who is the main character in this book?"
+  },
+  {
+    "word": "гла́вный",
+    "meanings": ["main"],
+    "partOfSpeech": ["adjective"],
+    "example": "С января в нашем журнале появится новый главный редактор.",
+    "translation": "Beginning in January our magazine is going to have a new editor in chief."
+  },
+  {
+    "word": "глу́пый",
+    "meanings": ["stupid"],
+    "partOfSpeech": ["adjective"],
+    "example": "Наша глупая собака всегда лает на наших друзей.",
+    "translation": "Our silly dog is always barking at our friends."
+  },
+  {
+    "word": "глубо́кий",
+    "meanings": ["deep"],
+    "partOfSpeech": ["adjective"],
+    "example": "Эти традиции сохранились с глубокой древности.",
+    "translation": "These traditions have been preserved from the ancient times."
+  },
+  {
+    "word": "го́лос",
+    "meanings": ["voice"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Какой у неё красивый голос!",
+    "translation": "She has such a beautiful voice!"
+  },
+  {
+    "word": "го́рький",
+    "meanings": ["bitter"],
+    "partOfSpeech": ["adjective"],
+    "example": "«Горько!» — кричали гости жениху и невесте.",
+    "translation": "Guests at the wedding were shouting «Gor’ko!» at the bride and the groom."
+  },
+  {
+    "word": "гора́",
+    "meanings": ["mountain"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мы шли в гору шесть часов и очень устали.",
+    "translation": "We were hiking up the mountain for 6 hours and now we’re very tired."
+  },
+  {
+    "word": "госуда́рство",
+    "meanings": ["state"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "В США глава государства может занимать свой пост максимум два срока.",
+    "translation": "In the USA, the head of state can hold his post for a maximum of two terms."
+  },
+  {
+    "word": "гото́вить",
+    "meanings": ["cook"],
+    "partOfSpeech": ["verb"],
+    "example": "Они редко готовят дома, потому что всё время на работе.",
+    "translation": "They rarely cook at home because they are always at work."
+  },
+  {
+    "word": "гра́дус",
+    "meanings": ["degree"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Температура в нашем городе не поднимается выше тридцати двух градусов по Цельсию.",
+    "translation": "The temperature in our city never gets higher than 32 degrees Celsius."
+  },
+  {
+    "word": "грамма́тика",
+    "meanings": ["grammar"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мы ещё не начинали этот раздел грамматики русского языка.",
+    "translation": "We haven't started that chapter of Russian grammar yet."
+  },
+  {
+    "word": "грани́ца",
+    "meanings": ["border"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Она никогда не была за границей.",
+    "translation": "She has never been abroad."
+  },
+  {
+    "word": "грипп",
+    "meanings": ["flu"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В Москве сейчас эпидемия гриппа.",
+    "translation": "There is flu epidemic in Moscow now."
+  },
+  {
+    "word": "гру́стный",
+    "meanings": ["sad"],
+    "partOfSpeech": ["adjective"],
+    "example": "Почему ты такой грустный? Что случилось?",
+    "translation": "Why are you so sad? What happened?"
+  },
+  {
+    "word": "гря́зный",
+    "meanings": ["dirty"],
+    "partOfSpeech": ["adjective"],
+    "example": "Почему грязная посуда у вас весь день стоит на столе?",
+    "translation": "Why are those dirty dishes on your table all day long?"
+  },
+  {
+    "word": "да́та",
+    "meanings": ["date"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Прошло ровно сто лет с даты основания этой фабрики.",
+    "translation": "It's been exactly 100 years since this factory was founded."
+  },
+  {
+    "word": "далёкий",
+    "meanings": ["distant"],
+    "partOfSpeech": ["adjective"],
+    "example": "Далёкие огни становились ярче, и я решил поехать к ним.",
+    "translation": "Distant lights were becoming brighter and brighter and I decided to drive toward them."
+  },
+  {
+    "word": "де́рево",
+    "meanings": ["tree"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Ещё только август, а с деревьев уже начали падать листья.",
+    "translation": "It's only August but leaves have already started to fall from the trees."
+  },
+  {
+    "word": "де́тство",
+    "meanings": ["childhood"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "В детстве я мечтал стать поваром.",
+    "translation": "In childhood I used to dream of becoming a chef."
+  },
+  {
+    "word": "дере́вня",
+    "meanings": ["village"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Он провёл лето в деревне у бабушки.",
+    "translation": "He spent the summer in the village with his grandmother."
+  },
+  {
+    "word": "держа́ть",
+    "meanings": ["hold"],
+    "partOfSpeech": ["verb"],
+    "example": "Старайся держать спину прямо!",
+    "translation": "Try to keep your back straight!"
+  },
+  {
+    "word": "диало́г",
+    "meanings": ["dialog"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Вскоре стало понятно, что диалога с ним не выйдет.",
+    "translation": "Very soon it became clear that we can’t have a dialog with him."
+  },
+  {
+    "word": "дива́н",
+    "meanings": ["couch"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Хватит лежать на диване, пора вставать!",
+    "translation": "Enough lying on the couch, it’s time to get up!"
+  },
+  {
+    "word": "дли́нный",
+    "meanings": ["long"],
+    "partOfSpeech": ["adjective"],
+    "example": "Передо мной стояла девочка с длинными и красивыми волосами.",
+    "translation": "There was a girl with long beautiful hair standing in front of me."
+  },
+  {
+    "word": "до́ктор",
+    "meanings": ["doctor"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Доктор сказал, что мне срочно нужно в больницу.",
+    "translation": "The doctor said that I need to go to the hospital immediately."
+  },
+  {
+    "word": "дово́льный",
+    "meanings": ["satisfied"],
+    "partOfSpeech": ["adjective"],
+    "example": "Не могу сказать, что я доволен своей жизнью.",
+    "translation": "I can’t say that I’m satisfied with my life."
+  },
+  {
+    "word": "дока́зывать",
+    "meanings": ["prove"],
+    "partOfSpeech": ["verb"],
+    "example": "Ты неправ, но я не собираюсь тебе сейчас это доказывать!",
+    "translation": "You aren’t right but I won’t try to prove it to you right now."
+  },
+  {
+    "word": "дома́шний",
+    "meanings": ["home"],
+    "partOfSpeech": ["adjective"],
+    "example": "В прошлом году нам почти не задавали домашних заданий.",
+    "translation": "We got almost no homework last year."
+  },
+  {
+    "word": "дру́жба",
+    "meanings": ["friendship"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Можно ли жить без дружбы?",
+    "translation": "Is it possible to live without friendship?"
+  },
+  {
+    "word": "дру́жный",
+    "meanings": ["friendly"],
+    "partOfSpeech": ["adjective"],
+    "example": "У вас дружная семья?",
+    "translation": "Do you have a friendly family?"
+  },
+  {
+    "word": "еди́нственный",
+    "meanings": ["only"],
+    "partOfSpeech": ["adjective"],
+    "example": "Он мой единственный друг.",
+    "translation": "He is my only friend."
+  },
+  {
+    "word": "жена́тый",
+    "meanings": ["married"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мой брат женат на француженке.",
+    "translation": "My brother is married to a French woman."
+  },
+  {
+    "word": "жени́ться",
+    "meanings": ["marry"],
+    "partOfSpeech": ["verb"],
+    "example": "Мой брат женился в 2017 году.",
+    "translation": "My brother got married in 2017."
+  },
+  {
+    "word": "живо́й",
+    "meanings": ["alive"],
+    "partOfSpeech": ["adjective"],
+    "example": "Не вздумай убить паука! Он же живой!",
+    "translation": "Don't you dare kill the spider! He’s a living creature!"
+  },
+  {
+    "word": "живо́тное",
+    "meanings": ["animal"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "У меня никогда не было животных.",
+    "translation": "I've never had pets."
+  },
+  {
+    "word": "за́пад",
+    "meanings": ["West"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Вы плывёте на восток, а надо — на запад.",
+    "translation": "You’re sailing to the east, but in fact should be sailing to the west."
+  },
+  {
+    "word": "за́падный",
+    "meanings": ["western"],
+    "partOfSpeech": ["adjective"],
+    "example": "Счастливый конец — особенность многих западных фильмов.",
+    "translation": "A happy ending is a feature of many western movies."
+  },
+  {
+    "word": "забы́ть",
+    "meanings": ["forget"],
+    "partOfSpeech": ["verb"],
+    "example": "Я забыл, как готовить яблочный пирог.",
+    "translation": "I forgot how to make an apple pie."
+  },
+  {
+    "word": "забыва́ть",
+    "meanings": ["forget"],
+    "partOfSpeech": ["verb"],
+    "example": "Я учила французский в школе, но теперь начинаю его забывать.",
+    "translation": "I was learning French at school, but now I’m beginning to forget it."
+  },
+  {
+    "word": "зада́ние",
+    "meanings": ["assignment"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Он задал нам слишком сложное домашнее задание.",
+    "translation": "He gave us homework that was too complicated."
+  },
+  {
+    "word": "зада́ча",
+    "meanings": ["task"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Нам задали пять задач по математике, но я не могу их решить.",
+    "translation": "We were given 5 math problems for homework but I cannot solve them."
+  },
+  {
+    "word": "зака́зывать",
+    "meanings": ["order"],
+    "partOfSpeech": ["verb"],
+    "example": "Мы не заказывали этот салат. Тут, наверное, какая-то ошибка.",
+    "translation": "We didn’t order that salad. There must be some mistake."
+  },
+  {
+    "word": "зака́нчивать",
+    "meanings": ["finish"],
+    "partOfSpeech": ["verb"],
+    "example": "Она обычно заканчивала свои рассказы одной и той же фразой.",
+    "translation": "Usually she finished all her stories with the same phrase."
+  },
+  {
+    "word": "заказа́ть",
+    "meanings": ["order"],
+    "partOfSpeech": ["verb"],
+    "example": "Может быть нам заказать пиццу? Какую вы любите?",
+    "translation": "Shall we order a pizza? What kind do you like?"
+  },
+  {
+    "word": "зако́н",
+    "meanings": ["law"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Новый закон не разрешает курить в кафе и ресторанах.",
+    "translation": "The new law doesn’t allow smoking inside cafes and restaurants."
+  },
+  {
+    "word": "закрыва́ть",
+    "meanings": ["close"],
+    "partOfSpeech": ["verb"],
+    "example": "Двери в университет закрывают на ночь и на выходные.",
+    "translation": "University doors are closed during the night and on weekends."
+  },
+  {
+    "word": "зал",
+    "meanings": ["hall"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Этот спектакль очень успешный. В зале нет свободных мест.",
+    "translation": "This show is very successful. There’s not a single empty seat in the hall."
+  },
+  {
+    "word": "заме́на",
+    "meanings": ["replacement"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Пришло время замены телефона на новый.",
+    "translation": "The time has come to exchange the phone for a new one."
+  },
+  {
+    "word": "замеча́тельный",
+    "meanings": ["wonderful"],
+    "partOfSpeech": ["adjective"],
+    "example": "Какой у вас замечательный ребёнок!",
+    "translation": "What a marvellous child you have!"
+  },
+  {
+    "word": "замеча́ть",
+    "meanings": ["notice"],
+    "partOfSpeech": ["verb"],
+    "example": "Почему он меня не замечает?",
+    "translation": "Why doesn't he notice me?"
+  },
+  {
+    "word": "занима́ться",
+    "meanings": ["be engaged in"],
+    "partOfSpeech": ["verb"],
+    "example": "Главное в жизни — заниматься любимым делом.",
+    "translation": "The most important thing in life is to do what you like."
+  },
+  {
+    "word": "заня́тие",
+    "meanings": ["activity"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Мне никогда не нравились занятия футболом.",
+    "translation": "I never liked playing soccer."
+  },
+  {
+    "word": "заплати́ть",
+    "meanings": ["pay"],
+    "partOfSpeech": ["verb"],
+    "example": "Уважаемые пассажиры, не забудьте заплатить за проезд.",
+    "translation": "Dear passengers, please don’t forget to pay for your trip."
+  },
+  {
+    "word": "зараба́тывать",
+    "meanings": ["earn"],
+    "partOfSpeech": ["verb"],
+    "example": "Тебе пора начать зарабатывать деньги самостоятельно!",
+    "translation": "It's time for you to start earning money on your own."
+  },
+  {
+    "word": "зарабо́тать",
+    "meanings": ["earn"],
+    "partOfSpeech": ["verb"],
+    "example": "Мне не заработать столько за год.",
+    "translation": "I don't earn that much in a year."
+  },
+  {
+    "word": "звать",
+    "meanings": ["call"],
+    "partOfSpeech": ["verb"],
+    "example": "Как тебя зовут?",
+    "translation": "What's your name?"
+  },
+  {
+    "word": "звоно́к",
+    "meanings": ["call"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Ваш звонок очень важен для нас.",
+    "translation": "Your call is very important to us."
+  },
+  {
+    "word": "звук",
+    "meanings": ["sound"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я проснулся от громких звуков с улицы.",
+    "translation": "I woke up because of loud noises from the street."
+  },
+  {
+    "word": "зе́ркало",
+    "meanings": ["mirror"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Я посмотрел в зеркало и не узнал себя.",
+    "translation": "I looked into the mirror and couldn't recognize myself."
+  },
+  {
+    "word": "земля́",
+    "meanings": ["ground"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Он бросил сумки на землю и решил немного отдохнуть.",
+    "translation": "He threw his bags on the ground and decided to take a rest."
+  },
+  {
+    "word": "зи́мний",
+    "meanings": ["winter"],
+    "partOfSpeech": ["adjective"],
+    "example": "В России больше не переходят на зимнее время.",
+    "translation": "In Russia people don’t change to winter time anymore."
+  },
+  {
+    "word": "злой",
+    "meanings": ["angry"],
+    "partOfSpeech": ["adjective"],
+    "example": "Почему вы такие злые?",
+    "translation": "Why are you so angry?"
+  },
+  {
+    "word": "зна́чить",
+    "meanings": ["meaning"],
+    "partOfSpeech": ["verb"],
+    "example": "Что значит твоя татуировка?",
+    "translation": "What does your tattoo mean?"
+  },
+  {
+    "word": "знак",
+    "meanings": ["sign"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Какой у вас знак зодиака?",
+    "translation": "What’s your zodiac sign?"
+  },
+  {
+    "word": "знако́миться",
+    "meanings": ["meet"],
+    "partOfSpeech": ["verb"],
+    "example": "Мне нравится знакомиться с новыми людьми.",
+    "translation": "I like to meet new people."
+  },
+  {
+    "word": "знако́мый",
+    "meanings": ["acquaintance"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мы знакомы с Анной, она раньше работала у нас в компании.",
+    "translation": "Anna and I know each other already, she used to work in our company."
+  },
+  {
+    "word": "значе́ние",
+    "meanings": ["meaning"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Ты придаёшь слишком большое значение случайным совпадениям.",
+    "translation": "You see too much meaning in random coincidences."
+  },
+  {
+    "word": "зо́лото",
+    "meanings": ["gold"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Её кольцо было сделано из золота с бриллиантами.",
+    "translation": "Her ring was made of gold and diamonds."
+  },
+  {
+    "word": "зо́нтик",
+    "meanings": ["umbrella"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Сегодня дождь, не забудь взять зонтик.",
+    "translation": "It's raining today, don't forget to take an umbrella."
+  },
+  {
+    "word": "золото́й",
+    "meanings": ["golden"],
+    "partOfSpeech": ["adjective"],
+    "example": "Она претендовала на золотую медаль в беге, но её обогнала менее опытная спортсменка.",
+    "translation": "She was trying to get a gold medal in running but a less experienced competitor outran her."
+  },
+  {
+    "word": "зуб",
+    "meanings": ["tooth"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "У меня болит зуб. Надо записаться к врачу.",
+    "translation": "I have a toothache. I need to get an appointment with my dentist."
+  },
+  {
+    "word": "игру́шка",
+    "meanings": ["toy"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Маша купила детям новые игрушки.",
+    "translation": "Masha bought new toys for her children."
+  },
+  {
+    "word": "извини́ть",
+    "meanings": ["excuse"],
+    "partOfSpeech": ["verb"],
+    "example": "Извините, пожалуйста, вы не подскажете, как пройти к Красной площади?",
+    "translation": "Excuse me, could you please tell me how to get to Red Square?"
+  },
+  {
+    "word": "извиня́ть",
+    "meanings": ["excuse"],
+    "partOfSpeech": ["verb"],
+    "example": "Я извиняю вас, но вы поступили очень безответственно.",
+    "translation": "I forgive you, but you acted very irresponsibly."
+  },
+  {
+    "word": "изменя́ть",
+    "meanings": ["cheat"],
+    "partOfSpeech": ["verb"],
+    "example": "Я никогда не буду изменять жене. Я её очень люблю.",
+    "translation": "I will never cheat on my wife. I love her so much."
+  },
+  {
+    "word": "изуча́ть",
+    "meanings": ["study"],
+    "partOfSpeech": ["verb"],
+    "example": "Раньше он хотел изучать астрономию, но потом выбрал биологию.",
+    "translation": "First he wanted to study astronomy but then chose biology."
+  },
+  {
+    "word": "институ́т",
+    "meanings": ["institute"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Из института я возвращаюсь на метро.",
+    "translation": "I take the metro back from the institute."
+  },
+  {
+    "word": "интере́с",
+    "meanings": ["interest"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Нобелевские лауреаты вызывают большой интерес.",
+    "translation": "Nobel laureates attract a lot of attention."
+  },
+  {
+    "word": "интересова́ться",
+    "meanings": ["interest"],
+    "partOfSpeech": ["verb"],
+    "example": "Папа интересуется, когда ты сегодня вернёшься домой.",
+    "translation": "Dad asks when you’re coming home tonight."
+  },
+  {
+    "word": "иска́ть",
+    "meanings": ["seek"],
+    "partOfSpeech": ["verb"],
+    "example": "Я заблудилась в Париже и мне пришлось искать дорогу до своего отеля.",
+    "translation": "I got lost in Paris and had to find the way to my hotel."
+  },
+  {
+    "word": "иссле́довать",
+    "meanings": ["investigate"],
+    "partOfSpeech": ["verb"],
+    "example": "Он решил, что хочет исследовать открытый космос.",
+    "translation": "He decided that he wants to explore outer space."
+  },
+  {
+    "word": "ка́ша",
+    "meanings": ["porridge"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Каждое утро Петя варит овсяную кашу.",
+    "translation": "Petya cooks oatmeal every morning."
+  },
+  {
+    "word": "каза́ться",
+    "meanings": ["seem"],
+    "partOfSpeech": ["verb"],
+    "example": "Мне кажется, мы здесь уже были.",
+    "translation": "It seems like we’ve been here before."
+  },
+  {
+    "word": "кани́кулы",
+    "meanings": ["holidays"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "На каникулы мы ездили в Португалию.",
+    "translation": "We went to Portugal on vacation."
+  },
+  {
+    "word": "карто́фель",
+    "meanings": ["potato"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Возьмите два клубня картофеля и очистите их от кожуры.",
+    "translation": "Take 2 potatoes and peel them."
+  },
+  {
+    "word": "класть",
+    "meanings": ["put"],
+    "partOfSpeech": ["verb"],
+    "example": "Сколько сахара нужно класть в этот пирог?",
+    "translation": "How much sugar you need to put into this pie?"
+  },
+  {
+    "word": "ко́нчиться",
+    "meanings": ["finish"],
+    "partOfSpeech": ["verb"],
+    "example": "В этом году лето кончилось очень быстро.",
+    "translation": "This year summer ended very fast."
+  },
+  {
+    "word": "ко́смос",
+    "meanings": ["outer space"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Люди хотят исследовать космос.",
+    "translation": "People want to do research on outer space."
+  },
+  {
+    "word": "кома́нда",
+    "meanings": ["team"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Один игрок из команды заболел. Пришлось сделать замену.",
+    "translation": "One of the players on the team got sick. We had to replace him."
+  },
+  {
+    "word": "компью́терный",
+    "meanings": ["computer"],
+    "partOfSpeech": ["adjective"],
+    "example": "Это герои из одной компьютерной игры. Понятно, почему ты их не знаешь.",
+    "translation": "Those are characters from a computer game. It’s clear then why you don't know them."
+  },
+  {
+    "word": "конча́ться",
+    "meanings": ["finish"],
+    "partOfSpeech": ["verb"],
+    "example": "Не говори мне, чем кончается этот фильм!",
+    "translation": "Don't tell me how the movie ends!"
+  },
+  {
+    "word": "кора́бль",
+    "meanings": ["ship"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Куда плывёт этот корабль?",
+    "translation": "Where does this ship sail to?"
+  },
+  {
+    "word": "коридо́р",
+    "meanings": ["corridor"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В коридоре отключился свет, и теперь там ничего не видно.",
+    "translation": "The light in the corridor is out and now we can’t see anything there."
+  },
+  {
+    "word": "коро́ткий",
+    "meanings": ["short"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я люблю носить короткие юбки.",
+    "translation": "I love to wear short skirts."
+  },
+  {
+    "word": "космона́вт",
+    "meanings": ["astronaut"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Юрий Гагарин – знаменитый советский космонавт.",
+    "translation": "Yuri Gagarin is a famous Soviet astronaut."
+  },
+  {
+    "word": "крова́ть",
+    "meanings": ["bed"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Петя пришёл с работы и сразу лёг на кровать.",
+    "translation": "Petya came home from work and went straight to bed."
+  },
+  {
+    "word": "кру́глый",
+    "meanings": ["round"],
+    "partOfSpeech": ["adjective"],
+    "example": "У нас на кухне стоит большой круглый стол.",
+    "translation": "We have a big round table in the kitchen."
+  },
+  {
+    "word": "ку́ртка",
+    "meanings": ["jacket"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "На улице холодно, надень куртку.",
+    "translation": "It's cold outside, put your jacket on."
+  },
+  {
+    "word": "культу́ра",
+    "meanings": ["culture"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Министерство культуры выступает против нового закона.",
+    "translation": "The Ministry of Culture is against the new law."
+  },
+  {
+    "word": "ле́стница",
+    "meanings": ["stairs"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Лифт не работает, пойдём по лестнице.",
+    "translation": "The elevator doesn't work, let's take the stairs."
+  },
+  {
+    "word": "ле́тний",
+    "meanings": ["summer"],
+    "partOfSpeech": ["adjective"],
+    "example": "Этот летний лагерь организуют мои знакомые.",
+    "translation": "This summer camp is organized by my friends."
+  },
+  {
+    "word": "лека́рство",
+    "meanings": ["medicine"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Я купила бабушке лекарства.",
+    "translation": "I bought medicine for my grandmother."
+  },
+  {
+    "word": "лес",
+    "meanings": ["forest"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Давайте устроим пикник в лесу?",
+    "translation": "Shall we have a picnic in the woods?"
+  },
+  {
+    "word": "лета́ть",
+    "meanings": ["fly"],
+    "partOfSpeech": ["verb"],
+    "example": "Над моим домом часто летают самолёты.",
+    "translation": "Planes often fly over my house."
+  },
+  {
+    "word": "лете́ть",
+    "meanings": ["fly"],
+    "partOfSpeech": ["verb"],
+    "example": "Осенью многие птицы летят на юг.",
+    "translation": "Many birds fly south in the fall."
+  },
+  {
+    "word": "лить",
+    "meanings": ["pour"],
+    "partOfSpeech": ["verb"],
+    "example": "Студенты льют слёзы из-за сложного экзамена.",
+    "translation": "The students are pouring out tears because of a difficult exam."
+  },
+  {
+    "word": "лифт",
+    "meanings": ["elevator"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я поеду на лифте.",
+    "translation": "I'll take the elevator."
+  },
+  {
+    "word": "лоб",
+    "meanings": ["forehead"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Иван рассердился и наморщил лоб.",
+    "translation": "Ivan was angry and furrowed his brow."
+  },
+  {
+    "word": "луна́",
+    "meanings": ["moon"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Сегодня на небе полная луна.",
+    "translation": "There is a full moon in the sky today."
+  },
+  {
+    "word": "лы́жа",
+    "meanings": ["ski"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Моя мама любит кататься на лыжах.",
+    "translation": "My mom likes to ski."
+  },
+  {
+    "word": "ме́дленный",
+    "meanings": ["slow"],
+    "partOfSpeech": ["adjective"],
+    "example": "Он шёл медленными шагами.",
+    "translation": "He walked along taking slow steps."
+  },
+  {
+    "word": "медсестра́",
+    "meanings": ["nurse"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Медсестра перевязала мне рану.",
+    "translation": "The nurse bandaged my wound."
+  },
+  {
+    "word": "междунаро́дный",
+    "meanings": ["international"],
+    "partOfSpeech": ["adjective"],
+    "example": "Лена учится на факультете международных отношений.",
+    "translation": "Lena studies at the faculty of international relations."
+  },
+  {
+    "word": "меня́ть",
+    "meanings": ["change"],
+    "partOfSpeech": ["verb"],
+    "example": "Хамелеоны могут менять цвет кожи.",
+    "translation": "Chameleons can change their skin color."
+  },
+  {
+    "word": "мечта́",
+    "meanings": ["dream"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "У меня нет мечты.",
+    "translation": "I don't have a dream."
+  },
+  {
+    "word": "меша́ть",
+    "meanings": ["disturb"],
+    "partOfSpeech": ["verb"],
+    "example": "Выключи телевизор, он мешает мне работать.",
+    "translation": "Turn off the TV, it prevents me from working."
+  },
+  {
+    "word": "ми́лый",
+    "meanings": ["nice"],
+    "partOfSpeech": ["adjective"],
+    "example": "Эта девушка очень мила.",
+    "translation": "This girl is very nice."
+  },
+  {
+    "word": "ми́нус",
+    "meanings": ["disadvantage"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Главный минус фильма – плохая игра актёров.",
+    "translation": "The main disadvantage of the film is a bad acting."
+  },
+  {
+    "word": "ми́рный",
+    "meanings": ["peaceful"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мы решили конфликт мирным путём.",
+    "translation": "We resolved the conflict peacefully."
+  },
+  {
+    "word": "милиционе́р",
+    "meanings": ["policeman"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Милиционер проверил мои водительские права.",
+    "translation": "The policeman checked my driver's license."
+  },
+  {
+    "word": "мо́дный",
+    "meanings": ["fashionable"],
+    "partOfSpeech": ["adjective"],
+    "example": "На вечеринке я познакомилась с модным дизайнером одежды.",
+    "translation": "I met a fashion designer at the party."
+  },
+  {
+    "word": "мо́лодость",
+    "meanings": ["youth"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Во времена моей молодости такого не было.",
+    "translation": "Things like that didn't happen in the days of my youth."
+  },
+  {
+    "word": "молоде́ц",
+    "meanings": ["well done"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Ты молодец!",
+    "translation": "Well done!"
+  },
+  {
+    "word": "молодёжь",
+    "meanings": ["young people"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Рэп популярен среди молодёжи.",
+    "translation": "Rap is popular among young people."
+  },
+  {
+    "word": "молча́ть",
+    "meanings": ["be silent"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя молчал и не знал, что сказать.",
+    "translation": "Petya was silent and didn't know what to say."
+  },
+  {
+    "word": "моме́нт",
+    "meanings": ["moment"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Ты выбрал неподходящий момент для этого разговора.",
+    "translation": "You choose the wrong time for this conversation."
+  },
+  {
+    "word": "мы́ло",
+    "meanings": ["soap"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Купи мыло по дороге домой.",
+    "translation": "Buy soap on your way home."
+  },
+  {
+    "word": "мыть",
+    "meanings": ["wash"],
+    "partOfSpeech": ["verb"],
+    "example": "Сегодня я буду мыть полы.",
+    "translation": "Today I'll mop the floors."
+  },
+  {
+    "word": "мя́гкий",
+    "meanings": ["soft"],
+    "partOfSpeech": ["adjective"],
+    "example": "Недавно мы купили мягкое и удобное кресло.",
+    "translation": "We recently bought a soft and comfortable armchair."
+  },
+  {
+    "word": "мяч",
+    "meanings": ["ball"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Кинь мне мяч!",
+    "translation": "Throw me the ball!"
+  },
+  {
+    "word": "мёртвый",
+    "meanings": ["dead"],
+    "partOfSpeech": ["adjective"],
+    "example": "Когда врачи приехали, писатель был уже мёртв.",
+    "translation": "When the doctors come, the writer was already dead."
+  },
+  {
+    "word": "наде́жда",
+    "meanings": ["hope"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "У нас появилась надежда на лучшее.",
+    "translation": "Now we have hope for the best."
+  },
+  {
+    "word": "наде́яться",
+    "meanings": ["hope"],
+    "partOfSpeech": ["verb"],
+    "example": "Я надеюсь, что ты выступишь хорошо завтра!",
+    "translation": "I hope you perform well tomorrow!"
+  },
+  {
+    "word": "нарисова́ть",
+    "meanings": ["draw"],
+    "partOfSpeech": ["verb"],
+    "example": "Сальвадор Дали нарисовал свою первую картину ещё в детстве.",
+    "translation": "Salvador Dali painted his first picture in childhood."
+  },
+  {
+    "word": "наро́д",
+    "meanings": ["nation"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В новый год народ вышел на улицу.",
+    "translation": "People went ouside in the New Year's Day."
+  },
+  {
+    "word": "нау́ка",
+    "meanings": ["science"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Михаил Ломоносов – великий деятель науки.",
+    "translation": "Mikhail Lomonosov was a great scientist."
+  },
+  {
+    "word": "находи́ть",
+    "meanings": ["find"],
+    "partOfSpeech": ["verb"],
+    "example": "Эта песня находит отклик в сердцах людей.",
+    "translation": "This song resonates in people's hearts."
+  },
+  {
+    "word": "нача́ло",
+    "meanings": ["beginning"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "В начале лета я устроился на работу.",
+    "translation": "I found a job in the beginning of summer."
+  },
+  {
+    "word": "нача́ть",
+    "meanings": ["start"],
+    "partOfSpeech": ["verb"],
+    "example": "Я начал писать диплом слишком поздно.",
+    "translation": "I started writing my thesis too late."
+  },
+  {
+    "word": "начина́ть",
+    "meanings": ["start"],
+    "partOfSpeech": ["verb"],
+    "example": "В двадцатом веке начинает развиваться фотография.",
+    "translation": "Photography started to develope in the 20th century."
+  },
+  {
+    "word": "начина́ться",
+    "meanings": ["start"],
+    "partOfSpeech": ["verb"],
+    "example": "Начинается дождь.",
+    "translation": "It's starting to rain."
+  },
+  {
+    "word": "не́бо",
+    "meanings": ["sky"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Сфотографируй меня на фоне неба.",
+    "translation": "Take a picture of me against the sky."
+  },
+  {
+    "word": "несча́стный",
+    "meanings": ["unfortunate"],
+    "partOfSpeech": ["adjective"],
+    "example": "Писателя погубила несчастная любовь.",
+    "translation": "An unfortunate love ruined the writer's life."
+  },
+  {
+    "word": "несча́стье",
+    "meanings": ["misfortune"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "У нас случилось несчастье.",
+    "translation": "Something unfortunate happenned to us."
+  },
+  {
+    "word": "ни́зкий",
+    "meanings": ["low"],
+    "partOfSpeech": ["adjective"],
+    "example": "Температура опустилась ниже нуля.",
+    "translation": "The temperature dropped below zero."
+  },
+  {
+    "word": "нос",
+    "meanings": ["nose"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Катя напевала что-то себе под нос.",
+    "translation": "Katya sang something under her breath."
+  },
+  {
+    "word": "носо́к",
+    "meanings": ["sock"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я не могу найти свои носки.",
+    "translation": "I can't find my socks."
+  },
+  {
+    "word": "о́бщество",
+    "meanings": ["society"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Человек не может жить без общества.",
+    "translation": "A person can't live without society."
+  },
+  {
+    "word": "о́зеро",
+    "meanings": ["lake"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "У озера очень красиво вечером.",
+    "translation": "It's very beautiful near the lake in the evening."
+  },
+  {
+    "word": "о́пытный",
+    "meanings": ["experienced"],
+    "partOfSpeech": ["adjective"],
+    "example": "Михаил – опытный инженер.",
+    "translation": "Mikhail is an experienced engineer."
+  },
+  {
+    "word": "о́стров",
+    "meanings": ["island"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я хочу провести отпуск на острове.",
+    "translation": "I want to spend my vacation on the island."
+  },
+  {
+    "word": "о́тчество",
+    "meanings": ["patronymic"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Какое у тебя отчество?",
+    "translation": "What's your patronymic?"
+  },
+  {
+    "word": "обеща́ть",
+    "meanings": ["promise"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя обещал прийти сегодня.",
+    "translation": "Petya promised to come today."
+  },
+  {
+    "word": "объявле́ние",
+    "meanings": ["advertisment"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Я повесил объявления на улице.",
+    "translation": "I posted ads on the street."
+  },
+  {
+    "word": "объясня́ть",
+    "meanings": ["explain"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не хочу ничего тебе объяснять.",
+    "translation": "I don't want to explain anything to you."
+  },
+  {
+    "word": "обы́чный",
+    "meanings": ["usual"],
+    "partOfSpeech": ["adjective"],
+    "example": "У меня обычная однокомнатная квартира.",
+    "translation": "I have a normal one-room apartment."
+  },
+  {
+    "word": "обыкнове́нный",
+    "meanings": ["ordinary"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я самый обыкновенный человек.",
+    "translation": "I am a very ordinary person."
+  },
+  {
+    "word": "огро́мный",
+    "meanings": ["huge"],
+    "partOfSpeech": ["adjective"],
+    "example": "Это огромный труд.",
+    "translation": "It's a big job."
+  },
+  {
+    "word": "одева́ться",
+    "meanings": ["get dressed"],
+    "partOfSpeech": ["verb"],
+    "example": "Скоро поезд, пора одеваться.",
+    "translation": "Time to get dressed, the train will come soon."
+  },
+  {
+    "word": "одина́ковый",
+    "meanings": ["same"],
+    "partOfSpeech": ["adjective"],
+    "example": "Нам нужен одинаковый размер.",
+    "translation": "We need the same size."
+  },
+  {
+    "word": "оконча́ние",
+    "meanings": ["end"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Не могу дождаться окончания рабочего дня.",
+    "translation": "Can't wait for the end of my work day."
+  },
+  {
+    "word": "осе́нний",
+    "meanings": ["autumn"],
+    "partOfSpeech": ["adjective"],
+    "example": "Дует холодный осенний ветер.",
+    "translation": "A cold autumn wind is blowing."
+  },
+  {
+    "word": "основно́й",
+    "meanings": ["main"],
+    "partOfSpeech": ["adjective"],
+    "example": "Вопрос касался в основном зарплаты.",
+    "translation": "The question mainly concerned wages."
+  },
+  {
+    "word": "отве́тить",
+    "meanings": ["answer"],
+    "partOfSpeech": ["verb"],
+    "example": "Он быстро ответил на моё сообщение.",
+    "translation": "He answered my message quickly."
+  },
+  {
+    "word": "отвеча́ть",
+    "meanings": ["answer"],
+    "partOfSpeech": ["verb"],
+    "example": "Преподаватель не отвечает на мои вопросы.",
+    "translation": "The teacher doesn't answer my questions."
+  },
+  {
+    "word": "откры́тие",
+    "meanings": ["opening"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Я ушёл с церемонии открытия, потому что было очень скучно.",
+    "translation": "I left the opening ceremony because it was very boring"
+  },
+  {
+    "word": "открыва́ть",
+    "meanings": ["open"],
+    "partOfSpeech": ["verb"],
+    "example": "С возрастом человек открывает для себя много нового.",
+    "translation": "A person discovers a lot of new things with age."
+  },
+  {
+    "word": "открыва́ться",
+    "meanings": ["open"],
+    "partOfSpeech": ["verb"],
+    "example": "Магазин открывается в десять утра.",
+    "translation": "The store opens at 10 a.m."
+  },
+  {
+    "word": "отноше́ние",
+    "meanings": ["relation"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Мне не нравится такое отношение с вашей стороны.",
+    "translation": "I don't like that attitude from you."
+  },
+  {
+    "word": "отпра́вить",
+    "meanings": ["send"],
+    "partOfSpeech": ["verb"],
+    "example": "Я хочу отправить посылку.",
+    "translation": "I want to send a parcel."
+  },
+  {
+    "word": "отправля́ть",
+    "meanings": ["send"],
+    "partOfSpeech": ["verb"],
+    "example": "У меня сломался телефон, и я не могу отправлять сообщения.",
+    "translation": "My phone is broken and I can't send messages."
+  },
+  {
+    "word": "оце́нивать",
+    "meanings": ["estimate"],
+    "partOfSpeech": ["verb"],
+    "example": "Ваши курсовые работы будет оценивать комиссия.",
+    "translation": "Your course papers will be graded by the committee."
+  },
+  {
+    "word": "па́дать",
+    "meanings": ["fall"],
+    "partOfSpeech": ["verb"],
+    "example": "Курс рубля сейчас падает.",
+    "translation": "The rouble is falling now."
+  },
+  {
+    "word": "па́лец",
+    "meanings": ["finger"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Он показал пальцем на схему.",
+    "translation": "He pointed at a diagram."
+  },
+  {
+    "word": "па́ртия",
+    "meanings": ["party"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Кандидат от либеральной партии победил на выборах.",
+    "translation": "The Liberal Party candidate won the election."
+  },
+  {
+    "word": "парла́мент",
+    "meanings": ["parliament"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Михаил работает в парламенте.",
+    "translation": "Mikhail works in the parliament."
+  },
+  {
+    "word": "пе́нсия",
+    "meanings": ["pension"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Моя бабушка уже давно получает пенсию.",
+    "translation": "My grandma has been receiving a pension for a long time."
+  },
+  {
+    "word": "пе́рвый",
+    "meanings": ["first"],
+    "partOfSpeech": ["adjective"],
+    "example": "Саша недавно написал и опубликовал свою первую книгу.",
+    "translation": "Sasha recently wrote and published his first book."
+  },
+  {
+    "word": "пе́сня",
+    "meanings": ["song"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В этом фильме всё прекрасно: и игра актёров, и сюжет, и песни.",
+    "translation": "Everything in this film is wonderful: the acting, the plot, and the songs."
+  },
+  {
+    "word": "певе́ц",
+    "meanings": ["singer"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мой любимый певец скоро выступит в Москве.",
+    "translation": "My favorite singer will perform in Moscow soon."
+  },
+  {
+    "word": "певи́ца",
+    "meanings": ["singer"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Певица Мадонна выпустила новый альбом.",
+    "translation": "The singer Madonna has released a new album."
+  },
+  {
+    "word": "перево́д",
+    "meanings": ["translation"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я работаю в бюро переводов.",
+    "translation": "I work for an interpreting firm."
+  },
+  {
+    "word": "переводи́ть",
+    "meanings": ["translate"],
+    "partOfSpeech": ["verb"],
+    "example": "Вчера я начал переводить статью на английский.",
+    "translation": "Yesterday I started translating the article into English."
+  },
+  {
+    "word": "передава́ть",
+    "meanings": ["pass"],
+    "partOfSpeech": ["verb"],
+    "example": "Корреспондент передаёт новости с места событий.",
+    "translation": "The correspondent transmits news from the scene."
+  },
+  {
+    "word": "перее́хать",
+    "meanings": ["move"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя недавно переехал в Москву.",
+    "translation": "Petya has recently moved to Moscow."
+  },
+  {
+    "word": "переезжа́ть",
+    "meanings": ["move"],
+    "partOfSpeech": ["verb"],
+    "example": "Переезжая от родителей, я забыл у них ноутбук. Пришлось вернуться за ним.",
+    "translation": "When I was moving out of my parents’ place, I forgot my laptop there. I had to go back for it."
+  },
+  {
+    "word": "переса́дка",
+    "meanings": ["transfer"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "По дороге в Рим мы сделали пересадку в Берлине.",
+    "translation": "On the way to Rome, we had a connection in Berlin."
+  },
+  {
+    "word": "переходи́ть",
+    "meanings": ["pass"],
+    "partOfSpeech": ["verb"],
+    "example": "Вася переходит на третий курс.",
+    "translation": "Vasya is moving up to the third year course."
+  },
+  {
+    "word": "пиро́г",
+    "meanings": ["cake"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мы испекли пирог. Хочешь попробовать?",
+    "translation": "We baked a pie. Do you want to try it?"
+  },
+  {
+    "word": "пирожо́к",
+    "meanings": ["patty"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В детстве бабушка пекла мне пирожки.",
+    "translation": "When I was a child my grandmother baked buns for me."
+  },
+  {
+    "word": "пла́вать",
+    "meanings": ["swim"],
+    "partOfSpeech": ["verb"],
+    "example": "Маша не умеет плавать.",
+    "translation": "Masha can't swim."
+  },
+  {
+    "word": "пла́кать",
+    "meanings": ["cry"],
+    "partOfSpeech": ["verb"],
+    "example": "Я очень расстроилась из-за экзамена и даже плакала.",
+    "translation": "I was very upset about the exam and even cried."
+  },
+  {
+    "word": "плати́ть",
+    "meanings": ["pay"],
+    "partOfSpeech": ["verb"],
+    "example": "Уже пора платить за квартиру.",
+    "translation": "It's time to pay the rent."
+  },
+  {
+    "word": "плащ",
+    "meanings": ["raincoat"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Вчера я купила новый плащ.",
+    "translation": "Yesterday I bought a new raincoat."
+  },
+  {
+    "word": "плыть",
+    "meanings": ["sail", "swim"],
+    "partOfSpeech": ["verb"],
+    "example": "Смотри, корабль плывёт!",
+    "translation": "Look, the ship is sailing!"
+  },
+  {
+    "word": "по́за",
+    "meanings": ["pose"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Ты умеешь сидеть в позе лотоса?",
+    "translation": "Can you sit in the lotus position?"
+  },
+  {
+    "word": "по́ле",
+    "meanings": ["field"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Игрока удалили с поля за нарушение правил.",
+    "translation": "The player was removed from the field for breaking the rules."
+  },
+  {
+    "word": "по́мочь",
+    "meanings": ["help"],
+    "partOfSpeech": ["verb"],
+    "example": "Могу я вам помочь?",
+    "translation": "Can I help you?"
+  },
+  {
+    "word": "по́мощь",
+    "meanings": ["help"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Такое красивое фото можно сделать только с помощью фотоаппарата.",
+    "translation": "Such a beautiful photograph can only be taken with a camera."
+  },
+  {
+    "word": "побе́да",
+    "meanings": ["victory"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Победа в этом соревновании очень важна для меня.",
+    "translation": "It's very important for me to win in this competition."
+  },
+  {
+    "word": "побежда́ть",
+    "meanings": ["win"],
+    "partOfSpeech": ["verb"],
+    "example": "Добро всегда побеждает!",
+    "translation": "Good always triumphs."
+  },
+  {
+    "word": "побесе́довать",
+    "meanings": ["talk"],
+    "partOfSpeech": ["verb"],
+    "example": "Нам нужно побеседовать. Встретимся завтра?",
+    "translation": "We need to talk. Shall we meet tomorrow?"
+  },
+  {
+    "word": "поблагодари́ть",
+    "meanings": ["thank"],
+    "partOfSpeech": ["verb"],
+    "example": "Я хочу вас поблагодарить за эту возможность.",
+    "translation": "I want to thank you for this opportunity."
+  },
+  {
+    "word": "побыва́ть",
+    "meanings": ["visit"],
+    "partOfSpeech": ["verb"],
+    "example": "Я побывал в пяти странах этим летом.",
+    "translation": "I visited 5 countries this summer."
+  },
+  {
+    "word": "пове́рить",
+    "meanings": ["believe"],
+    "partOfSpeech": ["verb"],
+    "example": "Ты выходишь замуж? Не могу поверить!",
+    "translation": "You're getting married? I can't believe it!"
+  },
+  {
+    "word": "повезти́",
+    "meanings": ["transport", "get lucky"],
+    "partOfSpeech": ["verb"],
+    "example": "Тебе очень повезло!",
+    "translation": "You got really lucky!"
+  },
+  {
+    "word": "поднима́ть",
+    "meanings": ["lift"],
+    "partOfSpeech": ["verb"],
+    "example": "Бег поднимает мне настроение.",
+    "translation": "Running makes me feel better."
+  },
+  {
+    "word": "позва́ть",
+    "meanings": ["call"],
+    "partOfSpeech": ["verb"],
+    "example": "Я позвал всех в кафе во вторник, но многие не смогут прийди. Нужно выбрать другой день.",
+    "translation": "I invited everyone to the cafe on Tuesday but many of them can't come. I have to choose another day."
+  },
+  {
+    "word": "поздра́вить",
+    "meanings": ["congratulate on"],
+    "partOfSpeech": ["verb"],
+    "example": "Я бы хотел поздравить вас с днём свадьбы! Желаю счастья и благополучия.",
+    "translation": "Congratulations on your wedding day! I wish you happiness and well-being."
+  },
+  {
+    "word": "поздравля́ть",
+    "meanings": ["congratulate on"],
+    "partOfSpeech": ["verb"],
+    "example": "От души вас поздравляем!",
+    "translation": "We congratulate you with all our heart!"
+  },
+  {
+    "word": "познако́миться",
+    "meanings": ["meet"],
+    "partOfSpeech": ["verb"],
+    "example": "Ты знаешь Васю? Нет, мы ещё не успели познакомиться.",
+    "translation": "Do you know Vasya? No, we haven't met yet."
+  },
+  {
+    "word": "пока́зывать",
+    "meanings": ["show"],
+    "partOfSpeech": ["verb"],
+    "example": "Опыт показывает, что эти телефоны часто ломаются.",
+    "translation": "Experience shows that these phones often break down."
+  },
+  {
+    "word": "показа́ть",
+    "meanings": ["show"],
+    "partOfSpeech": ["verb"],
+    "example": "Я хочу тебе кое-что показать.",
+    "translation": "I want to show you something."
+  },
+  {
+    "word": "показа́ться",
+    "meanings": ["appear"],
+    "partOfSpeech": ["verb"],
+    "example": "Что это за шум? Тебе показалось.",
+    "translation": "What’s that noise? No, you just thought you heard something."
+  },
+  {
+    "word": "пол",
+    "meanings": ["floor"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Тарелка упала на пол и разбилась.",
+    "translation": "The plate fell to the floor and broke."
+  },
+  {
+    "word": "полага́ть",
+    "meanings": ["believe"],
+    "partOfSpeech": ["verb"],
+    "example": "Учёные полагают, что население Земли будет расти.",
+    "translation": "Scientists believe that the Earth's population will grow."
+  },
+  {
+    "word": "поле́зный",
+    "meanings": ["useful"],
+    "partOfSpeech": ["adjective"],
+    "example": "В овощах содержится много полезных веществ.",
+    "translation": "Vegetables contain many nutrients."
+  },
+  {
+    "word": "полете́ть",
+    "meanings": ["fly"],
+    "partOfSpeech": ["verb"],
+    "example": "Весной мы полетели на отдых в Турцию. Нам очень понравлось.",
+    "translation": "This spring we flew to Turkey on vacation and really liked it."
+  },
+  {
+    "word": "поли́тика",
+    "meanings": ["politics"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Большое количество мигрантов – это проблема внешней политики.",
+    "translation": "A large number of migrants is a foreign policy problem."
+  },
+  {
+    "word": "поликли́ника",
+    "meanings": ["clinic"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Завтра я пойду в поликлинику на обследование.",
+    "translation": "Tomorrow I will go to the doctor’s office for an examination."
+  },
+  {
+    "word": "полити́ческий",
+    "meanings": ["political"],
+    "partOfSpeech": ["adjective"],
+    "example": "В зале собрались представители политических партий.",
+    "translation": "The representatives of the political parties gathered in the hall."
+  },
+  {
+    "word": "полк",
+    "meanings": ["regiment"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В войну мой дедушка командовал полком.",
+    "translation": "During the war my grandfather was in a command of a regiment."
+  },
+  {
+    "word": "получа́ть",
+    "meanings": ["get"],
+    "partOfSpeech": ["verb"],
+    "example": "Мне кажется, все любят получать подарки.",
+    "translation": "I think that everyone likes getting presents."
+  },
+  {
+    "word": "получи́ть",
+    "meanings": ["get"],
+    "partOfSpeech": ["verb"],
+    "example": "Мне нужно получить доступ к этой базе данных.",
+    "translation": "I need to get access to this database."
+  },
+  {
+    "word": "поменя́ть",
+    "meanings": ["change"],
+    "partOfSpeech": ["verb"],
+    "example": "Где здесь можно поменять доллары на рубли?",
+    "translation": "Where can I change dollars for rubles?"
+  },
+  {
+    "word": "помеша́ть",
+    "meanings": ["disturb"],
+    "partOfSpeech": ["verb"],
+    "example": "Ничто не могло помешать ему воплотить свою мечту.",
+    "translation": "Nothing could stop him from realizing his dream."
+  },
+  {
+    "word": "помога́ть",
+    "meanings": ["help"],
+    "partOfSpeech": ["verb"],
+    "example": "Я люблю помогать людям.",
+    "translation": "I like to help people."
+  },
+  {
+    "word": "помы́ть",
+    "meanings": ["wash"],
+    "partOfSpeech": ["verb"],
+    "example": "Завтра будем делать уборку. Нужно помыть окна.",
+    "translation": "We will clean up tomorrow. We need to wash the windows."
+  },
+  {
+    "word": "понима́ть",
+    "meanings": ["understand"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не понимаю, почему он так поступил.",
+    "translation": "I don't understand why he behaved like that."
+  },
+  {
+    "word": "поня́ть",
+    "meanings": ["understand"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не могу понять смысл этой песни.",
+    "translation": "I can't make sense of this song."
+  },
+  {
+    "word": "пообеща́ть",
+    "meanings": ["promise"],
+    "partOfSpeech": ["verb"],
+    "example": "Он пообещал прийти к пяти часам.",
+    "translation": "He promised to come at five o'clock."
+  },
+  {
+    "word": "популя́рный",
+    "meanings": ["popular"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мой преподаватель пишет статьи для популярных научных журналов.",
+    "translation": "My teacher writes articles for popular science magazines."
+  },
+  {
+    "word": "после́дний",
+    "meanings": ["last"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я успел купить последние билеты на самолёт.",
+    "translation": "I managed to buy the last tickets for the flight."
+  },
+  {
+    "word": "послу́шать",
+    "meanings": ["listen"],
+    "partOfSpeech": ["verb"],
+    "example": "В этом баре можно послушать живую музыку.",
+    "translation": "You can listen to live music in this bar."
+  },
+  {
+    "word": "послужи́ть",
+    "meanings": ["inure"],
+    "partOfSpeech": ["verb"],
+    "example": "Это послужит тебе хорошим уроком на будущее.",
+    "translation": "This will be a good lesson for you for the future."
+  },
+  {
+    "word": "посо́л",
+    "meanings": ["ambassador"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Посол Великобритании сделал сенсационное заявление.",
+    "translation": "British ambassador made a sensational statement."
+  },
+  {
+    "word": "посо́льство",
+    "meanings": ["embassy"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Посольство Франции отказалось от комментариев.",
+    "translation": "The Embassy of France declined to comment."
+  },
+  {
+    "word": "посове́товать",
+    "meanings": ["recommend"],
+    "partOfSpeech": ["verb"],
+    "example": "Что ты можешь посоветовать в этой ситуации?",
+    "translation": "What's your advice in this situation?"
+  },
+  {
+    "word": "поста́вить",
+    "meanings": ["put"],
+    "partOfSpeech": ["verb"],
+    "example": "Попробуй поставить себя на его место.",
+    "translation": "Try to put yourself in his position."
+  },
+  {
+    "word": "потеря́ть",
+    "meanings": ["lose"],
+    "partOfSpeech": ["verb"],
+    "example": "Я катался на коньках, потерял равновесие и упал.",
+    "translation": "When skating, I loss my balance and fell."
+  },
+  {
+    "word": "потра́тить",
+    "meanings": ["spend"],
+    "partOfSpeech": ["verb"],
+    "example": "Он потратил уйму денег на ремонт квартиры.",
+    "translation": "He spent a pile of money renovating his apartment."
+  },
+  {
+    "word": "поцелова́ть",
+    "meanings": ["kiss"],
+    "partOfSpeech": ["verb"],
+    "example": "Он наклонился и поцеловал свою жену.",
+    "translation": "He bent down and kissed his wife."
+  },
+  {
+    "word": "пошути́ть",
+    "meanings": ["joke"],
+    "partOfSpeech": ["verb"],
+    "example": "Нужно уметь пошутить над собой.",
+    "translation": "You need to know how to make fun of yourself."
+  },
+  {
+    "word": "поэ́зия",
+    "meanings": ["poetry"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Начало девятнадцатого века – это \"золотой век\" русской поэзии.",
+    "translation": "The beginning of the 19th century is the \"golden age\" of Russian poetry."
+  },
+  {
+    "word": "появля́ться",
+    "meanings": ["appear"],
+    "partOfSpeech": ["verb"],
+    "example": "Когда появляется возможность и время, я бегаю по утрам.",
+    "translation": "When I have the opportunity and time, I run in the morning."
+  },
+  {
+    "word": "пра́вда",
+    "meanings": ["truth"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Я слышал, ты переезжаешь в Германию. Это правда?",
+    "translation": "I heard you're moving to Germany. Is it true?"
+  },
+  {
+    "word": "пра́во",
+    "meanings": ["right"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "В 1861 году в Российской империи отменили крепостное право.",
+    "translation": "In 1861 serfdom was abolished in the Russian Empire."
+  },
+  {
+    "word": "пра́здник",
+    "meanings": ["holiday"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Сегодня праздник, у Маши день рождения!",
+    "translation": "Today is a holiday because it’s Masha’s birthday!"
+  },
+  {
+    "word": "прави́тельство",
+    "meanings": ["government"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Люди хотят больше социальных гарантий от правительства.",
+    "translation": "People want to get more social protection from the government."
+  },
+  {
+    "word": "предлага́ть",
+    "meanings": ["suggest"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя предлагает поехать на выходные в Петербург. Ты с нами?",
+    "translation": "Petya is suggesting going to St. Petersburg for a weekend. Do you want to go with us?"
+  },
+  {
+    "word": "предложи́ть",
+    "meanings": ["suggest"],
+    "partOfSpeech": ["verb"],
+    "example": "Я предложил соседу по купе поменяться местами.",
+    "translation": "I suggested to the person next to me in the compartment that we switch places."
+  },
+  {
+    "word": "президе́нт",
+    "meanings": ["president"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Президент недоволен темпами развития экономики.",
+    "translation": "The president is dissatisfied with the pace of economic development."
+  },
+  {
+    "word": "прекра́сный",
+    "meanings": ["terrific"],
+    "partOfSpeech": ["adjective"],
+    "example": "Какой прекрасный вид!",
+    "translation": "What a terrific view!"
+  },
+  {
+    "word": "преподава́ть",
+    "meanings": ["teach"],
+    "partOfSpeech": ["verb"],
+    "example": "Катя решила преподавать русский язык в школе.",
+    "translation": "Katya decided to teach Russian at a school."
+  },
+  {
+    "word": "пригласи́ть",
+    "meanings": ["invite"],
+    "partOfSpeech": ["verb"],
+    "example": "Сергей пригласил Марию в ресторан.",
+    "translation": "Sergey invited Maria to a restaurant."
+  },
+  {
+    "word": "приглаша́ть",
+    "meanings": ["invite"],
+    "partOfSpeech": ["verb"],
+    "example": "Зачем он пришёл? Мы его не приглашали!",
+    "translation": "Why did he come? We didn’t invite him!"
+  },
+  {
+    "word": "прие́зд",
+    "meanings": ["arrival"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мои дети всегда радуются приезду гостей в наш дом.",
+    "translation": "My children are always happy when we have guests in our house."
+  },
+  {
+    "word": "прийти́",
+    "meanings": ["come"],
+    "partOfSpeech": ["verb"],
+    "example": "Вася вчера не пришёл на лекцию. С ним всё в порядке?",
+    "translation": "Vasya didn’t come to yesterday’s lecture. Is he ok?"
+  },
+  {
+    "word": "приме́р",
+    "meanings": ["example"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Какие фильмы вам нравятся? Мне, к примеру, драмы.",
+    "translation": "What kind of movies do you like? I like dramas, for example."
+  },
+  {
+    "word": "приро́да",
+    "meanings": ["nature"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Что каждый из нас может сделать для природы?",
+    "translation": "What can each of us do for nature?"
+  },
+  {
+    "word": "приходи́ть",
+    "meanings": ["come"],
+    "partOfSpeech": ["verb"],
+    "example": "Сергей часто приходит к нам домой.",
+    "translation": "Sergey often comes to our house."
+  },
+  {
+    "word": "причи́на",
+    "meanings": ["cause"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Полиция сообщила, что нет причин для беспокойства.",
+    "translation": "The police said there was no reason to worry."
+  },
+  {
+    "word": "прия́тный",
+    "meanings": ["pleasant"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мне будет приятно, если вы придёте на мой концерт.",
+    "translation": "It will make me happy if you come to my concert."
+  },
+  {
+    "word": "про́сьба",
+    "meanings": ["request"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Ко мне подошёл маленький мальчик с просьбой помочь: он не мог найти своих родителей.",
+    "translation": "A little boy came to me asking for help: he couldn’t find his parents."
+  },
+  {
+    "word": "про́шлый",
+    "meanings": ["last"],
+    "partOfSpeech": ["adjective"],
+    "example": "В прошлом году мы летали в Австралию.",
+    "translation": "Last year we flew to Australia."
+  },
+  {
+    "word": "прода́ть",
+    "meanings": ["sell"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя решил продать свой дом.",
+    "translation": "Petya decided to sell his house."
+  },
+  {
+    "word": "продава́ть",
+    "meanings": ["sell"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не хочу продавать свою машину.",
+    "translation": "I don’t want to sell my car."
+  },
+  {
+    "word": "продаве́ц",
+    "meanings": ["salesman"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Наш сосед — продавец на рынке.",
+    "translation": "Our neighbor is a salesman at the market."
+  },
+  {
+    "word": "продолжа́ться",
+    "meanings": ["continue"],
+    "partOfSpeech": ["verb"],
+    "example": "Если ничего не делать, такая ситуация будет продолжаться.",
+    "translation": "If nothing is done, this situation will continue."
+  },
+  {
+    "word": "просто́й",
+    "meanings": ["simple"],
+    "partOfSpeech": ["adjective"],
+    "example": "Стать счастливым — просто! Нужно только этого захотеть.",
+    "translation": "It’s easy to be happy! You just need to want it."
+  },
+  {
+    "word": "профе́ссор",
+    "meanings": ["professor"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "К нам приехал профессор из Оксфорда.",
+    "translation": "A Professor from Oxford came to visit us."
+  },
+  {
+    "word": "проходи́ть",
+    "meanings": ["pass"],
+    "partOfSpeech": ["verb"],
+    "example": "В музее сейчас проходит интересная выставка.",
+    "translation": "There is an interesting exhibition at the museum now."
+  },
+  {
+    "word": "проце́нт",
+    "meanings": ["percent"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В магазине сейчас скидки — пятьдесят процентов!",
+    "translation": "There is a sale at the store now — 50% discount!"
+  },
+  {
+    "word": "проща́ть",
+    "meanings": ["forgive"],
+    "partOfSpeech": ["verb"],
+    "example": "Нужно учиться прощать своих врагов.",
+    "translation": "One needs to learn how to forgive one's enemies."
+  },
+  {
+    "word": "психо́лог",
+    "meanings": ["psychologist"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Пострадавшим в аварии потребовалась помощь психологов.",
+    "translation": "The victims of the accident needed the help of psychologists."
+  },
+  {
+    "word": "пти́ца",
+    "meanings": ["bird"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Как называются эти птицы?",
+    "translation": "What are these birds called?"
+  },
+  {
+    "word": "путеше́ствовать",
+    "meanings": ["travel"],
+    "partOfSpeech": ["verb"],
+    "example": "Кто не любит путешествовать?",
+    "translation": "Who doesn’t like to travel?"
+  },
+  {
+    "word": "ра́дость",
+    "meanings": ["joy"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мои дети — моя радость.",
+    "translation": "My children are my joy."
+  },
+  {
+    "word": "рабо́чий",
+    "meanings": ["work"],
+    "partOfSpeech": ["adjective"],
+    "example": "Во время рабочей недели я очень занят и очень устаю.",
+    "translation": "During week days I’m very busy and I get very tired."
+  },
+  {
+    "word": "разгово́р",
+    "meanings": ["conversation"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Вчера у меня был неприятный разговор с начальником.",
+    "translation": "I had unpleasant conversation with my boss yesterday."
+  },
+  {
+    "word": "расска́зывать",
+    "meanings": ["tell"],
+    "partOfSpeech": ["verb"],
+    "example": "Мой папа всегда рассказывает интересные истории.",
+    "translation": "My father always tells interesting stories."
+  },
+  {
+    "word": "рассказа́ть",
+    "meanings": ["tell"],
+    "partOfSpeech": ["verb"],
+    "example": "Что рассказал тебе Паша?",
+    "translation": "What did Pasha tell you?"
+  },
+  {
+    "word": "расти́",
+    "meanings": ["grow"],
+    "partOfSpeech": ["verb"],
+    "example": "У нас в саду растёт настоящая сакура.",
+    "translation": "There is a real sakura growing in our garden."
+  },
+  {
+    "word": "ребя́та",
+    "meanings": ["guys"],
+    "partOfSpeech": ["noun"],
+    "example": "Ребята, пойдём в кино?",
+    "translation": "Guys, shall we go to the cinema?"
+  },
+  {
+    "word": "режиссёр",
+    "meanings": ["director"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Это фильм известного итальянского режиссёра.",
+    "translation": "This is a film by a famous Italian director."
+  },
+  {
+    "word": "результа́т",
+    "meanings": ["result"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В результате взрыва погибли двадцать человек.",
+    "translation": "Twenty people died as a result of the explosion."
+  },
+  {
+    "word": "респу́блика",
+    "meanings": ["republic"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Четырнадцатое июля — главный праздник для Французской республики.",
+    "translation": "The fourteenth of July is the main holiday for the French Republic."
+  },
+  {
+    "word": "реша́ть",
+    "meanings": ["solve"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не умею решать такие задания.",
+    "translation": "I don’t know how to solve such problems."
+  },
+  {
+    "word": "реши́ть",
+    "meanings": ["solve"],
+    "partOfSpeech": ["verb"],
+    "example": "Он ещё не решил, куда ехать в отпуск.",
+    "translation": "He hasn’t decided yet where to go for vacation."
+  },
+  {
+    "word": "рисова́ть",
+    "meanings": ["draw"],
+    "partOfSpeech": ["verb"],
+    "example": "Мальчик рисует кошку.",
+    "translation": "The boy is drawing a cat."
+  },
+  {
+    "word": "ро́дина",
+    "meanings": ["motherland"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Он жил за границей двадцать лет, а потом вернулся на родину.",
+    "translation": "He lived abroad for twenty years, and then came back home."
+  },
+  {
+    "word": "роди́тель",
+    "meanings": ["parent"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Кем работают твои родители?",
+    "translation": "Who do your parents work as?"
+  },
+  {
+    "word": "роди́ться",
+    "meanings": ["be born"],
+    "partOfSpeech": ["verb"],
+    "example": "Я родился в 1996 году.",
+    "translation": "I was born in 1996."
+  },
+  {
+    "word": "роль",
+    "meanings": ["role"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Он мечтал сыграть роль Гамлета.",
+    "translation": "He was dreaming about playing the role of Hamlet."
+  },
+  {
+    "word": "ры́нок",
+    "meanings": ["market"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Овощи и фрукты я покупаю на рынке.",
+    "translation": "I buy fruits and vegetables at the market."
+  },
+  {
+    "word": "ряд",
+    "meanings": ["row"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Садитесь на седьмой ряд — там есть два свободных места.",
+    "translation": "Sit in row seven — there are two empty seats there."
+  },
+  {
+    "word": "сади́ться",
+    "meanings": ["sit down"],
+    "partOfSpeech": ["verb"],
+    "example": "Он никогда не садится за руль чужой машины.",
+    "translation": "He never drives anyone else’s car."
+  },
+  {
+    "word": "сантиме́тр",
+    "meanings": ["centimeter"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Моя новая причёска на десять сантиметров короче.",
+    "translation": "My new haircut is 10 centimeters shorter."
+  },
+  {
+    "word": "сапо́г",
+    "meanings": ["boot"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я купила новые осенние сапоги.",
+    "translation": "I bought new boots for autumn."
+  },
+  {
+    "word": "све́тлый",
+    "meanings": ["light"],
+    "partOfSpeech": ["adjective"],
+    "example": "У вас есть шампунь для светлых волос?",
+    "translation": "Do you have shampoo for blond hair?"
+  },
+  {
+    "word": "сдава́ть",
+    "meanings": ["rent"],
+    "partOfSpeech": ["verb"],
+    "example": "Мы решили сдавать нашу старую квартиру, а не продавать её.",
+    "translation": "We decided to rent our old apartment, not to sell it."
+  },
+  {
+    "word": "се́вер",
+    "meanings": ["North"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я никогда не была на севере России.",
+    "translation": "I've never been to the North of Russia."
+  },
+  {
+    "word": "се́рдце",
+    "meanings": ["heart"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Он разбил мне сердце!",
+    "translation": "He broke my heart!"
+  },
+  {
+    "word": "секрета́рь",
+    "meanings": ["secretary"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Секретарь сегодняшней комиссии — Иванов Иван.",
+    "translation": "Ivan Ivanov is the secretary of today’s committee."
+  },
+  {
+    "word": "сесть",
+    "meanings": ["sit down"],
+    "partOfSpeech": ["verb"],
+    "example": "Он сел за стол и начал есть.",
+    "translation": "He sat down at the table and began to eat."
+  },
+  {
+    "word": "сигаре́та",
+    "meanings": ["cigarette"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Не одолжите сигарету?",
+    "translation": "Could you lend me a cigarette?"
+  },
+  {
+    "word": "симпати́чный",
+    "meanings": ["pretty"],
+    "partOfSpeech": ["adjective"],
+    "example": "Напротив меня сидел симпатичный парень.",
+    "translation": "A nice guy was sitting across from me."
+  },
+  {
+    "word": "систе́ма",
+    "meanings": ["system"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В компьютере произошёл сбой системы.",
+    "translation": "The computer system has failed."
+  },
+  {
+    "word": "ска́зка",
+    "meanings": ["fairy-tale"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Моя любимая сказка — «Спящая красавица».",
+    "translation": "Sleeping Beauty is my favorite fairy-tale."
+  },
+  {
+    "word": "скри́пка",
+    "meanings": ["violin"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Аня учится играть на скрипке.",
+    "translation": "Anya is learning to play the violin."
+  },
+  {
+    "word": "сла́дкий",
+    "meanings": ["sweet"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я купил тебе маленький сладкий подарок!",
+    "translation": "I bought you a sweet little present."
+  },
+  {
+    "word": "сло́жный",
+    "meanings": ["difficult"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мне сложно учиться в музыкальной школе.",
+    "translation": "It's difficult for me to study at the conservatory."
+  },
+  {
+    "word": "слу́чай",
+    "meanings": ["case"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "В таком случае я не буду работать над этим проектом!",
+    "translation": "In that case, I will not work on this project!"
+  },
+  {
+    "word": "слу́шать",
+    "meanings": ["listen"],
+    "partOfSpeech": ["verb"],
+    "example": "Я люблю слушать шум моря.",
+    "translation": "I like to listen to the sound of the sea."
+  },
+  {
+    "word": "случа́ться",
+    "meanings": ["happen"],
+    "partOfSpeech": ["verb"],
+    "example": "Чудеса случаются, когда их не ждёшь.",
+    "translation": "Miracles happen when you don’t expect them."
+  },
+  {
+    "word": "случи́ться",
+    "meanings": ["happen"],
+    "partOfSpeech": ["verb"],
+    "example": "Случилось страшное: самолёт разбился.",
+    "translation": "A frightening thing happened: the plane crashed."
+  },
+  {
+    "word": "слы́шать",
+    "meanings": ["hear"],
+    "partOfSpeech": ["verb"],
+    "example": "Ты не слышал, куда нам нужно идти?",
+    "translation": "Have you heard where we have to go?"
+  },
+  {
+    "word": "смешно́й",
+    "meanings": ["funny"],
+    "partOfSpeech": ["adjective"],
+    "example": "На концерте было очень смешно.",
+    "translation": "It was a lot of fun at the concert."
+  },
+  {
+    "word": "смея́ться",
+    "meanings": ["laugh"],
+    "partOfSpeech": ["verb"],
+    "example": "Почему они смеются?",
+    "translation": "Why are they laughing?"
+  },
+  {
+    "word": "собира́ть",
+    "meanings": ["gather"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не люблю собирать грибы.",
+    "translation": "I don't like picking mushrooms."
+  },
+  {
+    "word": "собо́р",
+    "meanings": ["cathedral"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Внутри этого собора очень красиво!",
+    "translation": "It’s very beautiful inside that cathedral!"
+  },
+  {
+    "word": "собра́ние",
+    "meanings": ["meeting"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Собрание началось вовремя.",
+    "translation": "The meeting started on time."
+  },
+  {
+    "word": "собра́ть",
+    "meanings": ["gather"],
+    "partOfSpeech": ["verb"],
+    "example": "Я хочу собрать на праздник всех своих друзей.",
+    "translation": "I want to get all my friends together for the celebration."
+  },
+  {
+    "word": "сове́т",
+    "meanings": ["advice"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я не спрашивала у вас совета!",
+    "translation": "I didn’t ask for your advice!"
+  },
+  {
+    "word": "сове́товать",
+    "meanings": ["advice"],
+    "partOfSpeech": ["verb"],
+    "example": "Я не советую тебе ехать в этот город.",
+    "translation": "I don't advise you to go to that city."
+  },
+  {
+    "word": "сожале́ние",
+    "meanings": ["sorrow"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "К сожалению, платья этого размера закончились.",
+    "translation": "Unfortunately, all the dresses in this size are sold out."
+  },
+  {
+    "word": "сообща́ть",
+    "meanings": ["inform"],
+    "partOfSpeech": ["verb"],
+    "example": "Как сообщает пресс-служба компании, новый директор начнёт работу с завтрашнего дня.",
+    "translation": "According to the company's public affairs office, the new director will start work tomorrow."
+  },
+  {
+    "word": "сообще́ние",
+    "meanings": ["message"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Я не видела твоего сообщения.",
+    "translation": "I didn’t see your message."
+  },
+  {
+    "word": "сосе́дний",
+    "meanings": ["neighbor"],
+    "partOfSpeech": ["adjective"],
+    "example": "Из соседних машин звучала громкая музыка.",
+    "translation": "Loud music was coming from nearby cars."
+  },
+  {
+    "word": "специали́ст",
+    "meanings": ["specialist"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Вам нужна консультация специалистов.",
+    "translation": "You need expert advice."
+  },
+  {
+    "word": "спи́чка",
+    "meanings": ["match"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Ты опять забыл купить спички?",
+    "translation": "Did you forget to buy matches again?"
+  },
+  {
+    "word": "спорти́вный",
+    "meanings": ["athletic"],
+    "partOfSpeech": ["adjective"],
+    "example": "Он не фанат спортивных соревнований, но иногда смотрит футбол.",
+    "translation": "He is not a fan of athletic competitions, but he watches football sometimes."
+  },
+  {
+    "word": "спортсме́н",
+    "meanings": ["athlete"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Каждая команда состояла из шести спортсменов.",
+    "translation": "Each team was composed of six athletes."
+  },
+  {
+    "word": "сре́дний",
+    "meanings": ["average"],
+    "partOfSpeech": ["adjective"],
+    "example": "Его рост выше среднего.",
+    "translation": "His height is above average."
+  },
+  {
+    "word": "ста́вить",
+    "meanings": ["put down"],
+    "partOfSpeech": ["verb"],
+    "example": "Петя пошёл на кухню ставить чайник.",
+    "translation": "Petya went into the kitchen to turn the teakettle on."
+  },
+  {
+    "word": "ста́рость",
+    "meanings": ["old age"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мой компьютер сломался от старости.",
+    "translation": "My computer broke because it was old."
+  },
+  {
+    "word": "стака́н",
+    "meanings": ["glass"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Дай мне стакан молока, пожалуйста.",
+    "translation": "Please give me a glass of milk."
+  },
+  {
+    "word": "строи́тель",
+    "meanings": ["builder"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мы не могли закончить ремонт без строителей.",
+    "translation": "We couldn’t complete the renovation without builders"
+  },
+  {
+    "word": "су́тки",
+    "meanings": ["24 hours"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Магазин работает двадцать четыре часа в сутки.",
+    "translation": "The store is open 24/7."
+  },
+  {
+    "word": "суме́ть",
+    "meanings": ["manage"],
+    "partOfSpeech": ["verb"],
+    "example": "Он не сумел запомнить её номер телефона.",
+    "translation": "He didn’t manage to memorize her telephone number."
+  },
+  {
+    "word": "сча́стье",
+    "meanings": ["happiness"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "“Желаем вам счастья и здоровья!”",
+    "translation": "“We wish you happiness and good health!”"
+  },
+  {
+    "word": "та́нец",
+    "meanings": ["dance"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Ирландские танцы - мои любимые.",
+    "translation": "Irish dances are my favorite."
+  },
+  {
+    "word": "тала́нт",
+    "meanings": ["talent"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Какой твой главный талант?",
+    "translation": "What’s your biggest talent?"
+  },
+  {
+    "word": "таре́лка",
+    "meanings": ["plate"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Ты помыл тарелку?",
+    "translation": "Have you washed the plate?"
+  },
+  {
+    "word": "твёрдый",
+    "meanings": ["solid"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я люблю, когда на хлебе есть твёрдая корочка.",
+    "translation": "I like it when bread has a hard crust."
+  },
+  {
+    "word": "те́ло",
+    "meanings": ["body"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Правая сторона его тела сильно болела после падения.",
+    "translation": "The right side of his body hurt a lot after he fell down."
+  },
+  {
+    "word": "террито́рия",
+    "meanings": ["territory"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Что есть на территории парка?",
+    "translation": "What is there on the park’s territory?"
+  },
+  {
+    "word": "теря́ть",
+    "meanings": ["lose"],
+    "partOfSpeech": ["verb"],
+    "example": "Он постоянно теряет свои вещи.",
+    "translation": "He's always losing his things."
+  },
+  {
+    "word": "то́чка",
+    "meanings": ["point"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В этом предложении нет точки.",
+    "translation": "There is no period in this sentence."
+  },
+  {
+    "word": "торт",
+    "meanings": ["cake"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Он купит торт к ужину?",
+    "translation": "Will he buy a cake for the dinner?"
+  },
+  {
+    "word": "тра́тить",
+    "meanings": ["spend"],
+    "partOfSpeech": ["verb"],
+    "example": "Он любит тратить деньги на новую одежду.",
+    "translation": "He likes to spend money on new clothes."
+  },
+  {
+    "word": "труд",
+    "meanings": ["labor"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Он без труда решит задачу по математике.",
+    "translation": "He can easily solve a math problem."
+  },
+  {
+    "word": "ту́фля",
+    "meanings": ["shoe"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Где мои красные туфли?",
+    "translation": "Where are my red shoes?"
+  },
+  {
+    "word": "тяжёлый",
+    "meanings": ["heavy"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мне тяжело работать по ночам.",
+    "translation": "It’s hard for me to work at night."
+  },
+  {
+    "word": "тёмный",
+    "meanings": ["dark"],
+    "partOfSpeech": ["adjective"],
+    "example": "Зимой на улице темно уже в пять часов вечера.",
+    "translation": "In winter, it’s dark outside already at five pm."
+  },
+  {
+    "word": "тёплый",
+    "meanings": ["warm"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я мою посуду только тёплой водой.",
+    "translation": "I wash the dishes with warm water only."
+  },
+  {
+    "word": "у́зкий",
+    "meanings": ["narrow"],
+    "partOfSpeech": ["adjective"],
+    "example": "Эти джинсы слишком узкие для меня.",
+    "translation": "These jeans are too tight for me."
+  },
+  {
+    "word": "у́хо",
+    "meanings": ["ear"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "На улице так холодно, что я не чувствую свои уши!",
+    "translation": "It's so cold outside that I can't feel my ears!"
+  },
+  {
+    "word": "убива́ть",
+    "meanings": ["kill"],
+    "partOfSpeech": ["verb"],
+    "example": "Как люди могут убивать друг друга?",
+    "translation": "How can people kill each other?"
+  },
+  {
+    "word": "уважа́емый",
+    "meanings": ["dear"],
+    "partOfSpeech": ["adjective"],
+    "example": "Уважаемые зрители, просьба отключить мобильные телефоны!",
+    "translation": "Dear guests, turn off your mobile phones, please!"
+  },
+  {
+    "word": "уважа́ть",
+    "meanings": ["respect"],
+    "partOfSpeech": ["verb"],
+    "example": "Закон надо уважать!",
+    "translation": "The law must be respected!"
+  },
+  {
+    "word": "уве́ренный",
+    "meanings": ["confident"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я не уверен, что буду на работе вовремя.",
+    "translation": "I'm not sure that I'll get to work on time."
+  },
+  {
+    "word": "удиви́тельный",
+    "meanings": ["astonishing"],
+    "partOfSpeech": ["adjective"],
+    "example": "Ничего удивительного, что он сегодня опоздал. Он всегда опаздывает.",
+    "translation": "No wonder he was late today. He is always late."
+  },
+  {
+    "word": "удо́бный",
+    "meanings": ["handy"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мне удобно работать утром.",
+    "translation": "It's convenient for me to work in the morning."
+  },
+  {
+    "word": "уе́хать",
+    "meanings": ["leave"],
+    "partOfSpeech": ["verb"],
+    "example": "- Где Иван? - Он уехал в Италию.",
+    "translation": "- Where is Ivan? - He went to Italy."
+  },
+  {
+    "word": "уезжа́ть",
+    "meanings": ["leave"],
+    "partOfSpeech": ["verb"],
+    "example": "Он не хотел уезжать из Москвы.",
+    "translation": "He didn't want to leave Moscow."
+  },
+  {
+    "word": "узнава́ть",
+    "meanings": ["recognize"],
+    "partOfSpeech": ["verb"],
+    "example": "В школе мой сын узнаёт много нового.",
+    "translation": "My son learns a lot of new things at school."
+  },
+  {
+    "word": "уйти́",
+    "meanings": ["leave"],
+    "partOfSpeech": ["verb"],
+    "example": "Куда ты ушёл? Я тебя ищу!",
+    "translation": "Where did you go? I've been looking for you."
+  },
+  {
+    "word": "улыба́ться",
+    "meanings": ["smile"],
+    "partOfSpeech": ["verb"],
+    "example": "Она шла по улице, улыбаясь всем вокруг.",
+    "translation": "She was walking down the street smiling at everyone."
+  },
+  {
+    "word": "улыбну́ться",
+    "meanings": ["smile once"],
+    "partOfSpeech": ["verb"],
+    "example": "Слава посмотрел на меня и улыбнулся.",
+    "translation": "Slava took a look at me and smiled."
+  },
+  {
+    "word": "ум",
+    "meanings": ["mind"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Он без ума от своей жены.",
+    "translation": "He is crazy about his wife."
+  },
+  {
+    "word": "уме́ть",
+    "meanings": ["be able to"],
+    "partOfSpeech": ["verb"],
+    "example": "Осторожно! Он не умеет плавать!",
+    "translation": "Be careful! He doesn't know how to swim!"
+  },
+  {
+    "word": "упа́сть",
+    "meanings": ["fall"],
+    "partOfSpeech": ["verb"],
+    "example": "Вася упал, когда бежал к автобусу.",
+    "translation": "Vasya fell when he was running toward the bus."
+  },
+  {
+    "word": "услы́шать",
+    "meanings": ["hear"],
+    "partOfSpeech": ["verb"],
+    "example": "Он услышал, что в комнате звонит телефон.",
+    "translation": "He heard the phone was ringing in the room."
+  },
+  {
+    "word": "успе́х",
+    "meanings": ["success"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Он много работал и добился успеха.",
+    "translation": "He worked hard and acheived success."
+  },
+  {
+    "word": "уста́в",
+    "meanings": ["regulation"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Покажите мне устав вашей компании.",
+    "translation": "Show me your company's charter."
+  },
+  {
+    "word": "уходи́ть",
+    "meanings": ["leave"],
+    "partOfSpeech": ["verb"],
+    "example": "Он не любит прощаться, поэтому всегда уходит незаметно.",
+    "translation": "He doesn't like to say goodbye, that's why he always leaves quietly."
+  },
+  {
+    "word": "уча́ствовать",
+    "meanings": ["participate"],
+    "partOfSpeech": ["verb"],
+    "example": "Андрей не хочет участвовать в этом спектакле.",
+    "translation": "Andrey doesn't want to take part in this play."
+  },
+  {
+    "word": "уче́бный",
+    "meanings": ["study"],
+    "partOfSpeech": ["adjective"],
+    "example": "В нашей библиотеке нет учебной литературы.",
+    "translation": "There are no textbooks in our library."
+  },
+  {
+    "word": "фестива́ль",
+    "meanings": ["festival"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Она участвовала в подготовке фестиваля песен.",
+    "translation": "She took part in the preparation of a song festival."
+  },
+  {
+    "word": "фонта́н",
+    "meanings": ["fountain"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Мы приехали в Барселону посмотреть на поющие фонтаны.",
+    "translation": "We came to Barcelona to see the singing fountains."
+  },
+  {
+    "word": "хиру́рг",
+    "meanings": ["surgeon"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Хирург начал операцию.",
+    "translation": "The surgeon started the operation."
+  },
+  {
+    "word": "хор",
+    "meanings": ["choir"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "\"Мы не знаем!\" — хором ответили девочки.",
+    "translation": "\"We don't know!\", the girls answered in unison."
+  },
+  {
+    "word": "царь",
+    "meanings": ["tzar"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Почему говорят, что лев — царь зверей?",
+    "translation": "Why is the lion called the \"king of beasts\"?"
+  },
+  {
+    "word": "цветно́й",
+    "meanings": ["colored"],
+    "partOfSpeech": ["adjective"],
+    "example": "У вас есть цветной принтер?",
+    "translation": "Do you have a color printer?"
+  },
+  {
+    "word": "це́лый",
+    "meanings": ["whole"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я целый день учился и очень устал.",
+    "translation": "I was studying all day long and got very tired."
+  },
+  {
+    "word": "целова́ть",
+    "meanings": ["kiss"],
+    "partOfSpeech": ["verb"],
+    "example": "Он всегда целует её на прощание.",
+    "translation": "He always kisses her when saying goodbye."
+  },
+  {
+    "word": "цени́ть",
+    "meanings": ["appreciate"],
+    "partOfSpeech": ["verb"],
+    "example": "Каждый любит, когда его ценят.",
+    "translation": "Everybody likes to be appreciated."
+  },
+  {
+    "word": "центра́льный",
+    "meanings": ["central"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я буду ждать тебя у центрального входа.",
+    "translation": "I'll be waiting for you at the main entrance."
+  },
+  {
+    "word": "че́стный",
+    "meanings": ["honest"],
+    "partOfSpeech": ["adjective"],
+    "example": "Я не брал твою машину, честное слово!",
+    "translation": "I swear I didn't take your car!"
+  },
+  {
+    "word": "чи́стый",
+    "meanings": ["clean"],
+    "partOfSpeech": ["adjective"],
+    "example": "Мне нужна только ручка и чистый лист бумаги.",
+    "translation": "All I need is a pen and a blank piece of paper."
+  },
+  {
+    "word": "чита́тель",
+    "meanings": ["reader"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Что найдёт читатель в этой книге?",
+    "translation": "What can a reader find in that book?"
+  },
+  {
+    "word": "чте́ние",
+    "meanings": ["reading"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Она находила радость в чтении.",
+    "translation": "She found joy in reading."
+  },
+  {
+    "word": "чу́вство",
+    "meanings": ["feeling"],
+    "partOfSpeech": ["noun", "neuter"],
+    "example": "Было такое чувство, что я уже видел этого человека.",
+    "translation": "I had a feeling that I've seen that person before."
+  },
+  {
+    "word": "чёрт",
+    "meanings": ["devil"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Чёрт возьми, я совсем об этом забыла.",
+    "translation": "Oh my god, I completely forgot about it!"
+  },
+  {
+    "word": "ша́пка",
+    "meanings": ["hat"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Надень шапку! Холодно!",
+    "translation": "Put on your hat! It's cold outside!"
+  },
+  {
+    "word": "ша́хматы",
+    "meanings": ["chess"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Ты любишь играть в шахматы?",
+    "translation": "Do you like to play chess?"
+  },
+  {
+    "word": "широ́кий",
+    "meanings": ["wide"],
+    "partOfSpeech": ["adjective"],
+    "example": "Из леса мы вышли на широкую дорогу.",
+    "translation": "We came out of the forest onto a wide road."
+  },
+  {
+    "word": "шко́льник",
+    "meanings": ["school student"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Перед нами шла группа школьников.",
+    "translation": "A group of students was walking in front of us."
+  },
+  {
+    "word": "шокола́д",
+    "meanings": ["chocolate"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Она купила кофе и плитку шоколада.",
+    "translation": "She bought coffee and a chocolate bar."
+  },
+  {
+    "word": "шу́тка",
+    "meanings": ["joke"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Это совсем не смешная шутка!",
+    "translation": "This is not a funny joke!"
+  },
+  {
+    "word": "шуме́ть",
+    "meanings": ["make noise"],
+    "partOfSpeech": ["verb"],
+    "example": "Я люблю слушать, как шумит море.",
+    "translation": "I like to listen to the sound of the sea."
+  },
+  {
+    "word": "шути́ть",
+    "meanings": ["joke"],
+    "partOfSpeech": ["verb"],
+    "example": "С огнём лучше не шутить!",
+    "translation": "Don't play with fire!"
+  },
+  {
+    "word": "щи",
+    "meanings": ["shchi"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Бабушка сварила сегодня кастрюлю щей.",
+    "translation": "Grandma cooked a pot of shchi today."
+  },
+  {
+    "word": "эне́ргия",
+    "meanings": ["energy"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В нём всегда много энергии и интересных идей.",
+    "translation": "He's always full of energy and interesting ideas."
+  },
+  {
+    "word": "ю́бка",
+    "meanings": ["skirt"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Зимой я не хожу в юбке — холодно.",
+    "translation": "I don't wear a skirt in winter -- it's cold outside."
+  },
+  {
+    "word": "ю́ность",
+    "meanings": ["youth"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "В юности она занималась волейболом.",
+    "translation": "She played volleyball when she was young."
+  },
+  {
+    "word": "юг",
+    "meanings": ["South"],
+    "partOfSpeech": ["noun", "masculine"],
+    "example": "Я никогда не была на юге Италии.",
+    "translation": "I have never been to the South of Italy."
+  },
+  {
+    "word": "я́года",
+    "meanings": ["berry"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Он сварил компот из ягод.",
+    "translation": "He made a berry compote."
+  },
+  {
+    "word": "я́ркий",
+    "meanings": ["bright"],
+    "partOfSpeech": ["adjective"],
+    "example": "Желаю тебе много ярких дней!",
+    "translation": "I wish you a lot of bright days!"
+  },
+  {
+    "word": "явля́ться",
+    "meanings": ["be"],
+    "partOfSpeech": ["verb"],
+    "example": "Санкт-Петербург является культурной столицей России.",
+    "translation": "Saint Petersburg is the cultural capital of Russia."
+  },
+  {
+    "word": "ёлка",
+    "meanings": ["Christmas tree"],
+    "partOfSpeech": ["noun", "feminine"],
+    "example": "Мы всегда ставим ёлку на Новый год.",
+    "translation": "We always put up a Christmas tree for New year’s Eve."
+  }
+]

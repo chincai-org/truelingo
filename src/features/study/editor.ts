@@ -1,4 +1,5 @@
 import type { AppContext } from "../../app-context";
+import type { ContentRegistry } from "../../content/registry";
 import type { ContentCollection } from "../../content/types";
 import { DEFAULT_STUDY_SETTINGS } from "../../study/types";
 import { loadSection } from "../../ui/async-section";
@@ -6,13 +7,38 @@ import { el, link } from "../../ui/dom";
 import { createPage } from "../../ui/page";
 import { createStudySetForm, type StudySetFormValues } from "./form";
 
+/**
+ * The picker shows the active language plus every collection already used by
+ * this set. A set can keep a collection from another language after a language
+ * switch, and hiding it would make the selection count impossible to
+ * understand or change.
+ */
+export function studySetCollections(
+  content: ContentRegistry,
+  languageId: string,
+  collectionIds: readonly string[] = [],
+): readonly ContentCollection[] {
+  const active = content.list({ languageId });
+  const selected = new Set(active.map((collection) => collection.id));
+  const extra: ContentCollection[] = [];
+  for (const collectionId of collectionIds) {
+    if (selected.has(collectionId)) {
+      continue;
+    }
+    const collection = content.get(collectionId);
+    if (collection !== undefined) {
+      selected.add(collection.id);
+      extra.push(collection);
+    }
+  }
+  return [...active, ...extra];
+}
+
 export function createStudySetEditorView(
   context: AppContext,
   studySetId: string | undefined,
 ): HTMLElement {
   const content = el("div");
-  const activeCollections = (): readonly ContentCollection[] =>
-    context.content.list({ languageId: context.language.id });
 
   const save = async (values: StudySetFormValues): Promise<void> => {
     const saved =
@@ -25,7 +51,7 @@ export function createStudySetEditorView(
   if (studySetId === undefined) {
     content.append(
       createStudySetForm({
-        collections: activeCollections(),
+        collections: studySetCollections(context.content, context.language.id),
         initialSettings: DEFAULT_STUDY_SETTINGS,
         submitLabel: "Create study set",
         onSubmit: save,
@@ -48,7 +74,11 @@ export function createStudySetEditorView(
           ]);
         }
         return createStudySetForm({
-          collections: activeCollections(),
+          collections: studySetCollections(
+            context.content,
+            context.language.id,
+            studySet.collectionIds,
+          ),
           initialName: studySet.name,
           initialCollectionIds: studySet.collectionIds,
           initialSettings: studySet.settings,

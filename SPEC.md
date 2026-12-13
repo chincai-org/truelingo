@@ -6,7 +6,7 @@
 **Version:** 2.0  
 **Status:** Ready for implementation planning  
 **Reference project:** TrueKana  
-**Primary language pack:** Japanese
+**Supported language packs:** Japanese, Russian
 
 ---
 
@@ -14,7 +14,7 @@
 
 TrueLingo is a free, open-source, local-first language-learning platform designed to help users learn languages through structured lessons, active recall, spaced repetition, practice exercises, and reference materials.
 
-It initially targets Japanese learners but must have an architecture capable of supporting other languages in the future.
+It supports Japanese and Russian learners as first-class languages, and its architecture must remain capable of supporting additional languages without redesigning the shared learning engine.
 
 Unlike the original TrueKana project, TrueLingo must not be limited to kanji or Japanese-specific learning methods.
 
@@ -30,9 +30,9 @@ For example, a user should be able to discover a vocabulary item in the dictiona
 
 ## 1.1 Core Requirements
 
-- No authentication or registration.
-- No backend or database server.
-- No account requirements.
+- No mandatory authentication or registration.
+- No TrueLingo-owned backend or database server.
+- No mandatory account requirements.
 - No advertisements or mandatory tracking.
 - Static hosting through GitHub Pages.
 - Complete offline functionality after the initial website download.
@@ -41,8 +41,18 @@ For example, a user should be able to discover a vocabulary item in the dictiona
 - Persistent user progress where browser storage supports it.
 - JSON and ZIP learning-content imports.
 - Portable user data backups.
-- Japanese-first, multilingual-ready architecture.
+- Japanese and Russian as first-class supported languages.
+- Language-neutral core with isolated language modules.
+- Extensible architecture for additional languages.
 - No mandatory JavaScript UI framework.
+- Optional cross-device synchronization.
+- Support multiple cloud storage providers.
+- No TrueLingo-owned backend required for synchronization.
+- Encrypted synchronization of personal learning data.
+- Offline changes must be queued and synchronized when connectivity
+  and provider authorization are available.
+- Users must retain complete control over whether synchronization
+  is enabled.
 
 ## 1.2 Design Philosophy
 
@@ -188,6 +198,7 @@ Use a framework-free frontend.
 | IndexedDB                     | Persistent application data                   |
 | Service Worker                | Offline caching in hosted environments        |
 | Web Audio API                 | Audio-related functionality where appropriate |
+| Web Crypto API                | Client-side encryption and key derivation     |
 | File API                      | Importing and exporting user content          |
 | Compression library           | Reading ZIP content packs                     |
 | Vite or equivalent build tool | Development and production builds             |
@@ -209,11 +220,12 @@ Separate the application into these major systems:
 5. Scheduling engine.
 6. Persistence layer.
 7. Import/export system.
-8. UI and presentation.
+8. Optional synchronization system.
+9. UI and presentation.
 
-The core application must not depend on Japanese-specific logic.
+The core application must not depend on Japanese-specific or Russian-specific logic.
 
-For example, the study engine should not assume that every learning item contains kanji, hiragana, or Japanese readings.
+For example, the study engine should not assume that every learning item contains kanji, hiragana, Cyrillic, or language-specific readings.
 
 Instead, language-specific modules should provide the behavior needed by the learning engine.
 
@@ -228,13 +240,17 @@ truelingo/
 │   ├── data/
 │   │   ├── manifest.json
 │   │   └── languages/
-│   │       └── japanese/
-│   │           ├── kana/
-│   │           ├── kanji/
-│   │           ├── vocabulary/
-│   │           ├── grammar/
-│   │           ├── sentences/
-│   │           └── jlpt/
+│   │       ├── japanese/
+│   │       │   ├── kana/
+│   │       │   ├── kanji/
+│   │       │   ├── vocabulary/
+│   │       │   ├── grammar/
+│   │       │   ├── sentences/
+│   │       │   └── jlpt/
+│   │       └── russian/
+│   │           ├── alphabet/
+│   │           ├── numbers/
+│   │           └── vocabulary/
 │   │
 │   ├── media/
 │   │   ├── audio/
@@ -261,14 +277,19 @@ truelingo/
 │   │
 │   ├── languages/
 │   │   ├── language-interface.ts
-│   │   └── japanese/
+│   │   ├── japanese/
+│   │   │   ├── index.ts
+│   │   │   ├── kana/
+│   │   │   ├── kanji/
+│   │   │   ├── romaji/
+│   │   │   ├── normalization/
+│   │   │   ├── conjugation/
+│   │   │   └── pronunciation/
+│   │   └── russian/
 │   │       ├── index.ts
-│   │       ├── kana/
-│   │       ├── kanji/
-│   │       ├── romaji/
 │   │       ├── normalization/
-│   │       ├── conjugation/
-│   │       └── pronunciation/
+│   │       ├── speech/
+│   │       └── search/
 │   │
 │   ├── content/
 │   │   ├── loader.ts
@@ -288,6 +309,16 @@ truelingo/
 │   │   ├── zip-importer.ts
 │   │   ├── backup.ts
 │   │   └── validation.ts
+│   │
+│   ├── sync/
+│   │   ├── engine.ts
+│   │   ├── queue.ts
+│   │   ├── encryption.ts
+│   │   ├── authentication.ts
+│   │   └── providers/
+│   │       ├── google-drive.ts
+│   │       ├── dropbox.ts
+│   │       └── webdav.ts
 │   │
 │   ├── features/
 │   │   ├── dashboard/
@@ -355,6 +386,7 @@ No web server should be required.
 - No fetching local JSON files.
 - No external API requirements.
 - No environment-variable configuration.
+- Local learning and manual backup/restore remain available when cloud synchronization is unavailable.
 
 A build tool should produce a standalone distribution that does not require the browser to resolve JavaScript modules through `file://`.
 
@@ -395,6 +427,7 @@ Requirements:
 - Offline caching.
 - Persistent progress.
 - Local media assets.
+- Optional cloud synchronization where provider authorization works.
 
 Developer commands:
 
@@ -420,7 +453,7 @@ Requirements:
 
 - No backend server.
 - No server-side application logic.
-- No authentication.
+- No mandatory authentication or account system.
 - No API endpoints.
 - No runtime external database.
 - Correct GitHub repository subpath handling.
@@ -428,6 +461,7 @@ Requirements:
 - IndexedDB persistence.
 - Service worker caching.
 - Full offline access after initial download and cache completion.
+- Optional cloud synchronization where provider authorization works.
 
 Use hash-based routing to avoid GitHub Pages route-rewrite limitations.
 
@@ -507,30 +541,40 @@ Do not require an external URL to access an imported learning resource.
 
 # 6. Language Architecture
 
-TrueLingo should be language-neutral at its core, but it must not force every language to use identical learning rules.
+TrueLingo must be language-neutral at its core, but it must not force every language to use identical learning rules. The shared learning system must not assume a particular writing system, transliteration scheme, pronunciation system, grammar model, or answer-validation rule.
 
 ## 6.1 Language Modules
 
-A language module describes language-specific behavior.
+The shared core handles language-independent functionality:
 
-It may provide:
+- Learning sessions.
+- Exercises and assessment infrastructure.
+- Spaced repetition.
+- Progress tracking and statistics.
+- Study sets.
+- Content import and export.
+- Persistence.
+- Synchronization.
+
+Language modules handle language-specific behavior:
 
 - Language metadata.
-- Supported writing systems.
+- Supported writing systems and character handling.
 - Text normalization.
 - Answer-checking rules.
 - Input conversion.
+- Transliteration, where applicable.
 - Pronunciation handling.
 - Vocabulary behavior.
 - Grammar functionality.
-- Conjugation rules.
+- Conjugation, declension, and other language-specific word rules.
 - Language-specific exercise types.
 
-The core learning engine should consume these capabilities without knowing their implementation details.
+The core learning engine should consume these capabilities without knowing their implementation details. A language module must not implement its own storage, scheduling, or session engine.
 
 ## 6.2 Japanese Language Module
 
-Japanese is the first fully supported language module.
+Japanese is a fully supported language module.
 
 Its responsibilities include:
 
@@ -541,13 +585,50 @@ Its responsibilities include:
 - Kana normalization.
 - Japanese vocabulary.
 - Japanese grammar.
+- Particles.
 - Verb conjugation.
 - Adjective conjugation.
 - Furigana.
-- Counters.
+- Numbers and counters.
 - Japanese pronunciation.
+- Reading comprehension.
 
-## 6.3 Future Languages
+## 6.3 Russian Language Module
+
+Russian is the second fully supported language module. It is not a variant of Japanese and must not reuse Japanese-specific rules.
+
+Its responsibilities include:
+
+- Cyrillic uppercase and lowercase letters.
+- The 33-letter Russian alphabet and pronunciation.
+- Russian vocabulary and grammar.
+- Noun gender and grammatical cases.
+- Declension.
+- Verb conjugation and grammatical aspect.
+- Adjectives and sentence construction.
+- Reading comprehension.
+- Display-only stress marks that are stripped before speech and answer comparison.
+
+The first Russian pack includes:
+
+- The 33-letter Cyrillic alphabet.
+- Numbers from 0 through 1000, including the compound forms from 21 to 29.
+- 526 high-frequency words with stress-marked display forms and English meanings.
+- CEFR-graded vocabulary decks for A1, A2, B1, B2, C1, and C2, totalling 5,364
+  words. A1–B2 labels come from SMARTool; C1–C2 are selected by corpus frequency
+  beyond the B2 core and documented as such.
+- 45 grammar points covering gender, plurals, pronouns, tense, aspect, all six
+  cases, prepositions, time, dates, comparison, and complex sentences.
+- 120 everyday sentences with translations and fill-in-the-blank practice.
+- 12 short reading passages with comprehension questions.
+- Seven structured courses with 65 lessons covering the alphabet, everyday
+  vocabulary, grammar, cases, conversation, and reading.
+
+The header language selector and first-run chooser select one active learning language. Learn, Library, Dictionary, Study, and Progress views show content for that language only. Language selection persists locally; existing progress remains stored and is not migrated or deleted when switching.
+
+The bundled offline eSpeak NG voice is used without a Russian dictionary asset; pronunciation remains an unscored aid.
+
+## 6.4 Future Languages
 
 The architecture should support additional language modules.
 
@@ -562,18 +643,7 @@ For example:
 
 Do not implement incomplete language packs merely to demonstrate extensibility.
 
-The initial application release includes Japanese and Russian as complete selectable language packs. Russian is the second supported language and validates the language-neutral core before further packs are added.
-
-The first Russian pack includes:
-
-- The 33-letter Cyrillic alphabet.
-- Numbers from 0 through 20.
-- 155 high-frequency words with stress-marked display forms and English meanings.
-- Two structured beginner courses covering the alphabet, numbers, and vocabulary.
-
-The header language selector and first-run chooser select one active learning language. Learn, Library, Dictionary, Study, and Progress views show content for that language only. Language selection persists locally; existing progress remains stored and is not migrated or deleted when switching.
-
-Russian stress marks are display-only and are stripped before speech and answer comparison. The bundled offline eSpeak NG voice is used without a Russian dictionary asset; pronunciation remains an unscored aid.
+Additional languages must be implementable without redesigning the shared learning engine or adding language-specific assumptions to shared code.
 
 ---
 
@@ -708,6 +778,16 @@ Audio and pronunciation materials must be locally available when they are part o
 
 Do not depend on live third-party speech generation.
 
+### Russian
+
+Russian categories must not reuse Japanese writing-system or conjugation models.
+
+- Cyrillic alphabet: uppercase, lowercase, letter recognition, and pronunciation.
+- Vocabulary: high-frequency words, stress-marked display forms, and meanings.
+- Grammar: noun gender, grammatical cases, declension, verb conjugation, grammatical aspect, adjectives, and sentence construction.
+- Numbers.
+- Reading comprehension.
+
 ---
 
 # 8. Content Models
@@ -775,7 +855,7 @@ Every content item should support:
   "level": "N5",
   "examples": [
     {
-      "japanese": "私は学生です。",
+      "text": "私は学生です。",
       "reading": "わたしはがくせいです。",
       "translation": "I am a student."
     }
@@ -808,18 +888,10 @@ Users can import an individual JSON learning dataset.
 Support:
 
 1. Native TrueLingo JSON format.
-2. Compatible legacy deck formats.
-3. Existing TrueKana-style collections where practical.
+2. ZIP content packs that contain native collections.
 
-The original TrueKana deck format should be supported through a migration adapter.
-
-For legacy formats, map existing fields:
-
-- `question`
-- `answer`
-- `meaning`
-
-into the appropriate TrueLingo learning item structure.
+The legacy TrueKana deck format is not supported. Users who need to keep an
+older deck must convert it to a native TrueLingo collection before import.
 
 Do not discard existing card information during conversion.
 
@@ -1014,6 +1086,8 @@ It must support:
 
 Japanese-specific handling belongs in the Japanese language module.
 
+Russian-specific handling belongs in the Russian language module.
+
 Do not globally equate different characters or words merely because their normalized strings appear similar.
 
 ## 10.3 Study Sessions
@@ -1065,6 +1139,33 @@ Later, investigate more advanced algorithms such as FSRS.
 Do not make a new scheduling algorithm mandatory for the first migration.
 
 Any future scheduling upgrade must include tests and a migration strategy for existing review records.
+
+### Synchronization Compatibility
+
+Review history must support cross-device synchronization.
+
+Each review event must contain:
+
+- Globally unique event ID.
+- Stable device ID.
+- Study set ID.
+- Learning item ID.
+- Review result or rating.
+- Review timestamp.
+- Scheduling algorithm identifier.
+- Scheduling algorithm version.
+
+Review events must be immutable once recorded, and review history must never be discarded during synchronization.
+
+Repeated synchronization must not create duplicate review events.
+
+When two devices review the same learning item independently, both review events must be preserved.
+
+Progress must not be overwritten using a simplistic last-write-wins strategy.
+
+The application must define a deterministic strategy for reconciling concurrent review events, such as deterministic event replay or explicit conflict resolution.
+
+Changes to synchronization must not silently alter the existing spaced-repetition algorithm.
 
 ---
 
@@ -1148,15 +1249,135 @@ Do not assume their browser storage is shared.
 
 Users must be able to move their personal data through export and import.
 
-Cross-device cloud synchronization is not a requirement.
+Cloud synchronization is optional and must not be required for local learning.
+
+### Cross-Device Synchronization Readiness
+
+The local storage architecture must support optional cross-device synchronization.
+
+Introduce:
+
+- Stable device identifiers.
+- Globally unique review-event identifiers.
+- Synchronization metadata.
+- Pending synchronization records.
+- Last successful synchronization timestamps.
+- Remote revision tracking.
+- Provider connection metadata.
+
+Local persistence must remain the primary source of truth during normal
+application operation.
+
+Cloud synchronization must not be required for local learning.
+
+Offline changes must remain safely stored until synchronization succeeds.
 
 ---
 
-# 13. User Interface
+# 13. Cross-Device Synchronization
+
+Cross-device synchronization is optional.
+
+TrueLingo remains local-first: learning, progress, imports, and backups must work
+without a cloud provider, an account, or network access.
+
+Synchronization must not require a TrueLingo-owned backend or a mandatory
+account system.
+
+## 13.1 Supported Providers
+
+The architecture must support:
+
+- Google Drive.
+- Dropbox.
+- WebDAV-compatible storage servers.
+
+Additional providers must be implementable without changing the learning engine,
+the local storage model, or the synchronization engine.
+
+## 13.2 Architecture Expectations
+
+- A provider-independent synchronization engine coordinates synchronization.
+- Provider-specific API and authentication logic lives in provider adapters.
+- User data is encrypted on the client before it is uploaded.
+- Unencrypted learning data must never be uploaded through synchronization.
+- Offline changes are queued and synchronized when connectivity and provider
+  authorization are available.
+- Synchronization is idempotent, including repeated attempts after interruption.
+- Concurrent changes are handled without silently discarding valid user data.
+- Duplicate review events are prevented.
+- Incremental synchronization is used where practical.
+- Local data is preserved when synchronization fails or a provider is
+  disconnected.
+
+Synchronization must not change the existing spaced-repetition scheduling
+behavior. It transfers review data; it does not replace the scheduler.
+
+## 13.3 Synchronizable Data
+
+Synchronizable personal data includes:
+
+- Study sets.
+- Learning progress.
+- Review history.
+- Bookmarks.
+- Notes.
+- Settings.
+- Course progress.
+- Custom learning materials and associated metadata.
+
+Built-in application datasets must not be uploaded unnecessarily.
+
+Large custom media assets should only be synchronized when supported and
+selected by the user.
+
+## 13.4 User-Facing Behavior
+
+- Synchronization is disabled by default.
+- Users must explicitly authorize a provider.
+- Manual synchronization must be supported.
+- Optional synchronization may occur while the application is open.
+- Synchronization status, last successful synchronization, and actionable
+  errors must be visible.
+- Users must be able to disconnect a provider without losing local data.
+- Users must be told that the encryption passphrase cannot be recovered by
+  TrueLingo or the storage provider.
+
+## 13.5 Runtime Compatibility
+
+Cloud synchronization may be supported in HTTP and HTTPS environments,
+including localhost and GitHub Pages, when the provider's authorization flow
+works in that environment.
+
+Direct `file://` standalone mode must retain local learning, import, export, and
+manual backup functionality. Cloud synchronization must not be assumed to work
+under `file://`, because OAuth redirects and cross-origin access may be
+restricted.
+
+The application must not assume that synchronization runs in the background or
+continues after the application is closed.
+
+## 13.6 Conflict and Failure Handling
+
+Synchronization must handle:
+
+- Concurrent review events.
+- Duplicate review events.
+- Conflicting study-set modifications.
+- Conflicting notes and settings.
+- Interrupted uploads and downloads.
+- Invalid or partially written remote data.
+
+When automatic conflict resolution is unsafe, local data must be preserved and
+the user must be asked to resolve the conflict.
+
+---
+
+# 14. User Interface
 
 The interface should feel like a complete language-learning environment rather than a collection of quiz pages.
 
-## 13.1 Main Navigation
+## 14.1 Main Navigation
 
 Recommended navigation:
 
@@ -1172,7 +1393,7 @@ Settings
 
 The active language should be clearly indicated.
 
-## 13.2 Dashboard
+## 14.2 Dashboard
 
 Show:
 
@@ -1187,7 +1408,7 @@ Show:
 
 Do not make statistics unnecessarily complicated.
 
-## 13.3 Learn
+## 14.3 Learn
 
 Provide structured courses and lessons.
 
@@ -1202,7 +1423,7 @@ A course can contain:
 
 Users should be able to learn progressively without being forced to follow a fixed sequence.
 
-## 13.4 Study
+## 14.4 Study
 
 Provide:
 
@@ -1212,7 +1433,7 @@ Provide:
 - Exercise selection.
 - Session configuration.
 
-## 13.5 Library
+## 14.5 Library
 
 Allow browsing and filtering by:
 
@@ -1223,7 +1444,7 @@ Allow browsing and filtering by:
 - Collection.
 - Tags.
 
-## 13.6 Dictionary
+## 14.6 Dictionary
 
 Provide searchable reference materials.
 
@@ -1241,7 +1462,7 @@ Search should operate locally.
 
 Do not make a remote dictionary API mandatory.
 
-## 13.7 Progress
+## 14.7 Progress
 
 Display:
 
@@ -1255,7 +1476,7 @@ Display:
 - JLPT progress.
 - Weak areas.
 
-## 13.8 Settings
+## 14.8 Settings
 
 Include:
 
@@ -1274,7 +1495,7 @@ Include:
 
 ---
 
-# 14. Performance and Accessibility
+# 15. Performance and Accessibility
 
 TrueLingo should remain responsive with thousands of learning items and multiple installed content packs.
 
@@ -1298,19 +1519,19 @@ Do not optimize prematurely at the expense of maintainability.
 
 ---
 
-# 15. Privacy and Licensing
+# 16. Privacy and Licensing
 
-The initial application must not require external services.
+The initial application must not require external services. Cross-device synchronization is optional and must never be required for learning.
 
-All user progress remains local unless explicitly exported.
+All user progress remains local unless explicitly exported or synchronized by the user.
 
 Do not:
 
 - Upload progress automatically.
 - Collect personal information unnecessarily.
 - Introduce mandatory tracking.
-- Include API secrets.
-- Use a hosted database.
+- Include hardcoded client secrets.
+- Use a TrueLingo-hosted database.
 - Make essential learning dependent on an external API.
 
 Every imported or bundled external dataset must document:
@@ -1323,11 +1544,29 @@ Every imported or bundled external dataset must document:
 
 Do not redistribute copyrighted learning materials without permission.
 
+### Cross-Device Synchronization
+
+- No automatic synchronization without explicit authorization.
+- No TrueLingo-owned backend.
+- Personal data must be encrypted on the client before upload; unencrypted learning data must never be uploaded.
+- Use authenticated encryption and derive keys from a user-controlled secret or passphrase.
+- Never store or transmit the encryption passphrase or plaintext keys.
+- Provider credentials and authentication tokens must not be stored or logged in plaintext.
+- Use secure provider authentication, including OAuth Authorization Code with PKCE where supported and appropriate.
+- Request only the permissions necessary for synchronization.
+- Require HTTPS for provider communication; WebDAV servers must provide TLS and appropriate access control.
+- Handle authentication expiry and provider disconnection without deleting local data.
+- Users retain control of their local data.
+- Disconnecting a provider must not delete local learning progress.
+- Cloud synchronization must remain optional.
+
+Encryption protects data stored in the cloud from the provider and from other users of that storage. It does not protect data on a compromised device, data after decryption in the application, or data exposed by a malicious browser extension.
+
 ---
 
-# 16. Development and Deployment
+# 17. Development and Deployment
 
-## 16.1 Development Commands
+## 17.1 Development Commands
 
 Provide straightforward commands:
 
@@ -1343,7 +1582,7 @@ npm run build:standalone
 
 The project should also provide a way to preview the production web build locally.
 
-## 16.2 Build Outputs
+## 17.2 Build Outputs
 
 Produce two principal distributions.
 
@@ -1379,7 +1618,7 @@ The standalone distribution must not rely on fetching JSON through `file://`.
 
 Validate that the standalone output actually works when opened directly in supported browsers.
 
-## 16.3 GitHub Actions
+## 17.3 GitHub Actions
 
 Create a deployment workflow that:
 
@@ -1394,21 +1633,23 @@ No backend configuration or secret environment variables should be required.
 
 ---
 
-# 17. Testing
+# 18. Testing
 
 Test the application at several levels.
 
-## 17.1 Learning Engine
+## 18.1 Learning Engine
 
 - Flashcard behavior.
 - Correct and incorrect answers.
 - Alternate readings.
 - Romaji conversion.
+- Cyrillic case and stress-mark normalization.
 - Normalization.
+- Language-specific answer validation.
 - Exercise selection.
 - Session progression.
 
-## 17.2 Scheduling
+## 18.2 Scheduling
 
 - New items.
 - Correct answers.
@@ -1418,11 +1659,10 @@ Test the application at several levels.
 - Deferred next-session reviews.
 - Independent progress between study sets.
 
-## 17.3 Importing
+## 18.3 Importing
 
 - Valid JSON files.
 - Invalid JSON.
-- Legacy TrueKana datasets.
 - Valid ZIP packs.
 - Missing ZIP manifest.
 - Missing media.
@@ -1433,7 +1673,7 @@ Test the application at several levels.
 - Large archives.
 - Import conflict resolution.
 
-## 17.4 Persistence
+## 18.4 Persistence
 
 - Progress survives reloads in HTTP environments.
 - Settings persist.
@@ -1443,7 +1683,7 @@ Test the application at several levels.
 - Database migrations preserve user data.
 - Standalone storage capability is detected correctly.
 
-## 17.5 Deployment
+## 18.5 Deployment
 
 - GitHub Pages deployment.
 - Repository subpath.
@@ -1454,9 +1694,20 @@ Test the application at several levels.
 - Missing assets.
 - Service worker update.
 
+## 18.6 Synchronization
+
+- Offline changes are queued and retained.
+- Repeated synchronization does not duplicate review events.
+- Concurrent changes are merged safely or surfaced as conflicts.
+- Interrupted transfers recover without data loss.
+- Expired authentication and provider disconnection preserve local data.
+- Encrypted payloads round-trip, reject the wrong key, and reject tampering.
+- Manual synchronization works without background execution.
+- `file://` keeps local learning and manual backup/restore.
+
 ---
 
-# 18. Development Roadmap
+# 19. Development Roadmap
 
 Implement in this order.
 
@@ -1471,7 +1722,7 @@ Implement in this order.
 - Build web output.
 - Verify all three execution environments.
 
-**Milestone:** A working static application without authentication.
+**Milestone:** A working static application without mandatory authentication.
 
 ## Phase 2 — TrueKana Migration
 
@@ -1493,10 +1744,12 @@ Implement in this order.
 - Session manager.
 - Answer-checking interfaces.
 - Scheduling interfaces.
+- Language-neutral module interface.
+- Separate language modules.
 - Review history.
 - Progress statistics.
 
-**Milestone:** The core can support different learning categories without duplicated study implementations.
+**Milestone:** The core can support different languages and learning categories without duplicated study implementations.
 
 ## Phase 4 — Import and Export
 
@@ -1512,7 +1765,26 @@ Implement in this order.
 
 **Milestone:** Users can manage their learning materials independently.
 
-## Phase 5 — Japanese Expansion
+## Phase 5 — Cross-Device Synchronization
+
+- Synchronization foundations: stable device IDs, unique review-event IDs, and synchronization metadata.
+- Provider-independent synchronization engine.
+- Client-side encryption and key management.
+- Provider authentication.
+- Google Drive adapter.
+- Dropbox adapter.
+- WebDAV adapter.
+- Offline synchronization queue.
+- Incremental synchronization.
+- Conflict resolution and duplicate-event prevention.
+- Retry and failure handling.
+- Synchronization testing.
+
+**Milestone:** Users can optionally synchronize encrypted data between devices without a TrueLingo-owned backend.
+
+## Phase 6 — Language Expansion
+
+Japanese:
 
 - Hiragana.
 - Katakana.
@@ -1522,9 +1794,20 @@ Implement in this order.
 - Numbers and counters.
 - Sentence learning.
 
-**Milestone:** TrueLingo becomes a comprehensive Japanese learning platform.
+Russian:
 
-## Phase 6 — Advanced Learning
+- Cyrillic alphabet, uppercase and lowercase letters, and pronunciation.
+- Vocabulary.
+- Grammar.
+- Noun gender and grammatical cases.
+- Declension.
+- Verb conjugation and aspect.
+- Adjectives and sentence construction.
+- Reading comprehension.
+
+**Milestone:** TrueLingo provides comprehensive Japanese and Russian learning through separate language modules.
+
+## Phase 7 — Advanced Learning
 
 - Kanji radicals.
 - Stroke order.
@@ -1537,7 +1820,7 @@ Implement in this order.
 
 **Milestone:** The Japanese language module provides a broad learning experience.
 
-## Phase 7 — Offline and Polish
+## Phase 8 — Offline and Polish
 
 - Complete offline caching.
 - PWA installation.
@@ -1551,16 +1834,18 @@ Implement in this order.
 
 ---
 
-# 19. Final Acceptance Criteria
+# 20. Final Acceptance Criteria
 
 ## Architecture
 
 - [ ] No React or other mandatory UI framework.
 - [ ] No Supabase.
-- [ ] No backend.
-- [ ] No authentication.
+- [ ] No TrueLingo-owned backend.
+- [ ] No mandatory account or TrueLingo authentication.
 - [ ] Language-neutral core.
 - [ ] Separate language modules.
+- [ ] Both Japanese and Russian use the shared learning infrastructure.
+- [ ] Language-specific behavior is isolated from the shared learning engine.
 
 ## Runtime
 
@@ -1569,6 +1854,7 @@ Implement in this order.
 - [ ] Deploys through GitHub Pages.
 - [ ] Uses the same application logic in every mode.
 - [ ] Complete offline learning after initial download.
+- [ ] `file://` usage retains local learning and manual backup/restore.
 
 ## Data
 
@@ -1595,17 +1881,39 @@ Implement in this order.
 - [ ] Conjugation.
 - [ ] Reading.
 - [ ] Listening.
+- [ ] Russian Cyrillic alphabet.
+- [ ] Russian vocabulary and grammar.
 
 ## Privacy
 
-- [ ] No login.
+- [ ] No mandatory account.
 - [ ] No automatic progress uploads.
 - [ ] No required external APIs.
-- [ ] User data remains local.
+- [ ] User data remains local until the user explicitly exports or synchronizes it.
+- [ ] Client-side encryption before any synchronization upload.
+
+### Cross-Device Synchronization
+
+- [ ] Provider-independent synchronization engine.
+- [ ] Each supported provider can be connected independently.
+- [ ] Google Drive integration.
+- [ ] Dropbox integration.
+- [ ] WebDAV integration.
+- [ ] PC-to-phone synchronization.
+- [ ] Phone-to-PC synchronization.
+- [ ] Encrypted synchronization payloads.
+- [ ] Offline changes are retained and can be synchronized later.
+- [ ] Duplicate review events are prevented during repeated synchronization.
+- [ ] Concurrent changes do not silently destroy valid user data.
+- [ ] Conflicts are handled safely.
+- [ ] Provider disconnection or authentication failure does not delete local data.
+- [ ] Cloud synchronization is optional.
+- [ ] Local learning works without a connected provider.
+- [ ] The application does not depend on guaranteed background execution.
 
 ---
 
-# 20. Important Instructions for the Implementing Developer
+# 21. Important Instructions for the Implementing Developer
 
 The implementation must prioritize correctness and maintainability over the number of features delivered.
 
@@ -1619,8 +1927,9 @@ The order of importance is:
 4. Local persistence.
 5. Generalized learning engine.
 6. JSON and ZIP importing.
-7. Japanese learning expansion.
+7. Language expansion for Japanese and Russian.
 8. Offline polish.
+9. Optional cross-device synchronization.
 
 Do not introduce unnecessary abstractions.
 
@@ -1630,7 +1939,7 @@ Do not introduce executable JavaScript inside user-imported learning packs.
 
 Do not silently discard or modify the original JLPT data.
 
-Do not make the application depend on external services.
+Do not make essential application functionality depend on external services.
 
 **Most important architectural principle:**
 

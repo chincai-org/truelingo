@@ -4,9 +4,9 @@ import { expect, test } from "@playwright/test";
 
 const rootUrl = "http://127.0.0.1:4173/";
 
-interface LegacyCard {
-  readonly question: string;
-  readonly answer: readonly string[];
+interface WordEntry {
+  readonly word: string;
+  readonly readings: readonly string[];
 }
 
 async function waitForReady(page: import("@playwright/test").Page) {
@@ -22,8 +22,8 @@ async function n5Readings(): Promise<ReadonlyMap<string, readonly string[]>> {
     resolve(process.cwd(), "src/content/builtin/jlpt/n5.json"),
     "utf8",
   );
-  const deck = JSON.parse(text) as { cards: LegacyCard[] };
-  return new Map(deck.cards.map((card) => [card.question, card.answer]));
+  const words = JSON.parse(text) as WordEntry[];
+  return new Map(words.map((entry) => [entry.word, entry.readings]));
 }
 
 const KANA_ROMAJI: Readonly<Record<string, string>> = {

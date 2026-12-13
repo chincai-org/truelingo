@@ -125,7 +125,9 @@ describe("local synth playback", () => {
 
   it("cancels active playback when a new phrase starts", async () => {
     const engine = fakeEngine();
-    const elements = [fakeAudio(false), fakeAudio(false)];
+    const firstElement = fakeAudio(false);
+    const secondElement = fakeAudio(false);
+    const elements = [firstElement, secondElement];
     const revokeObjectUrl = vi.fn();
     const synth = createLocalSynth({
       enabled: true,
@@ -142,9 +144,13 @@ describe("local synth playback", () => {
     await vi.waitFor(() => expect(engine.synthesize).toHaveBeenCalledTimes(1));
     const second = synth.speak("次", "ja");
     await expect(first).rejects.toMatchObject({ name: "AbortError" });
+    // The old clip must stop sounding, not just settle its promise.
+    expect(firstElement.pause).toHaveBeenCalled();
+    expect(firstElement.removeAttribute).toHaveBeenCalledWith("src");
     await vi.waitFor(() => expect(engine.synthesize).toHaveBeenCalledTimes(2));
     synth.cancel();
     await expect(second).rejects.toMatchObject({ name: "AbortError" });
+    expect(secondElement.pause).toHaveBeenCalled();
     expect(revokeObjectUrl).toHaveBeenCalled();
   });
 
@@ -243,6 +249,33 @@ describe("speech controller with the offline engine", () => {
 
     await expect(controller.speak("こんにちは", "ja")).resolves.toBeUndefined();
     expect(speak).toHaveBeenCalled();
+  });
+
+  it("does not fall back to the device voice after the offline phrase is canceled", async () => {
+    const canceled = new Error("Speech playback was canceled.");
+    canceled.name = "AbortError";
+    const local = localSynth({
+      speak: vi.fn(async () => {
+        throw canceled;
+      }),
+    });
+    const speak = vi.fn();
+    const synthesis = {
+      getVoices: () => [{ lang: "ja-JP" }],
+      cancel: vi.fn(),
+      speak,
+    } as unknown as SpeechSynthesis;
+    const controller = createSpeech({
+      synthesis,
+      Utterance: class {} as unknown as typeof SpeechSynthesisUtterance,
+      local,
+      voiceTimeoutMs: 0,
+    });
+
+    await expect(controller.speak("こんにちは", "ja")).rejects.toMatchObject({
+      name: "AbortError",
+    });
+    expect(speak).not.toHaveBeenCalled();
   });
 
   it("works with the offline engine even when the device has no voices", async () => {

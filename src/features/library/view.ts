@@ -16,19 +16,21 @@ import {
   parseCollectionText,
   parsePackZip,
 } from "../../content/import";
-import { collectionLevel, jlptLevelMeta } from "../../content/levels";
+import { collectionLevel, levelMeta } from "../../content/levels";
 import {
   CONTENT_CATEGORY_LABELS,
   type ContentCollection,
 } from "../../content/types";
 import { describeError } from "../../core/errors";
 import type { RouteContext } from "../../core/router";
+import { findLanguage } from "../../languages";
 import type { InstalledPackRecord } from "../../storage/types";
 import { loadSection } from "../../ui/async-section";
 import { createConfirmDialog } from "../../ui/confirm-dialog";
 import { el, link } from "../../ui/dom";
 import { downloadBlob, downloadText } from "../../ui/download";
 import { createPage } from "../../ui/page";
+import { createPronouncer } from "../../ui/pronounce";
 
 function categoryLabel(value: string): string {
   return (
@@ -48,7 +50,7 @@ interface CollectionCardData {
 }
 
 function collectionCard(collection: CollectionCardData): HTMLElement {
-  const level = jlptLevelMeta(collection.level);
+  const level = levelMeta(collection.level);
   return el("article", { className: "collection-card" }, [
     el("div", { className: "collection-card__meta-row" }, [
       el("p", {
@@ -63,7 +65,7 @@ function collectionCard(collection: CollectionCardData): HTMLElement {
               text: level.level,
               attributes: {
                 "data-level": level.level,
-                title: `JLPT ${level.level}: ${level.detail}`,
+                title: `${level.framework} ${level.level}: ${level.detail}`,
               },
             }),
           ]),
@@ -91,17 +93,26 @@ function renderCollectionGrid(
 ): void {
   const summaries: CollectionCardData[] = context.catalog
     .list({ languageId: context.language.id })
-    .map((summary) => ({
-      id: summary.id,
-      category: summary.category,
-      name: summary.name,
-      ...(summary.description === undefined
-        ? {}
-        : { description: summary.description }),
-      source: summary.source,
-      itemCount: summary.itemCount,
-      ...(summary.level === undefined ? {} : { level: summary.level }),
-    }));
+    .map((summary) => {
+      // Prefer the level every loaded item agrees on, so uniform collections
+      // such as the alphabet and numbers show a badge too. Mixed collections
+      // fall back to the deck level declared in the manifest, if any.
+      const loaded = context.content.get(summary.id);
+      const level =
+        (loaded === undefined ? undefined : collectionLevel(loaded)) ??
+        summary.level;
+      return {
+        id: summary.id,
+        category: summary.category,
+        name: summary.name,
+        ...(summary.description === undefined
+          ? {}
+          : { description: summary.description }),
+        source: summary.source,
+        itemCount: summary.itemCount,
+        ...(level === undefined ? {} : { level }),
+      };
+    });
   for (const collection of context.content.list({
     languageId: context.language.id,
   })) {
@@ -364,7 +375,7 @@ function createImportPanel(
 
   const status = el("p", {
     className: "backup-status",
-    text: "Import a TrueLingo JSON collection, a legacy TrueKana deck, or a ZIP content pack.",
+    text: "Import a TrueLingo JSON collection or a ZIP content pack.",
     attributes: { role: "status", "aria-live": "polite" },
   });
 
@@ -776,18 +787,21 @@ export function createCollectionDetailView(
   }
 
   const list = el("ul", { className: "item-list" });
+  const pronouncer = createPronouncer();
   for (const item of collection.items) {
+    const primary = contentPrimaryText(item);
     list.append(
       el("li", { className: "item-list__item" }, [
         el("span", { className: "item-list__primary" }, [
           link(
             `#/library/${encodeURIComponent(collection.id)}/item/${encodeURIComponent(item.id)}`,
-            contentPrimaryText(item),
+            primary,
           ),
+          pronouncer.button(item, primary),
         ]),
         el("span", {
           className: "item-list__secondary",
-          text: contentSecondaryText(item, context.language),
+          text: contentSecondaryText(item, findLanguage(item.languageId)),
         }),
         el("code", { className: "item-list__id", text: item.id }),
       ]),
@@ -799,6 +813,7 @@ export function createCollectionDetailView(
     title: collection.name,
     intro: collection.description,
     children: [
+      pronouncer.notice,
       el("p", {
         className: "muted",
         text: `${collection.items.length} items · version ${collection.version} · ${collection.source}`,

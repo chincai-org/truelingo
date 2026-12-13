@@ -66,7 +66,7 @@ describe("createContentCatalog", () => {
     expect(load).not.toHaveBeenCalled();
   });
 
-  it("derives JLPT level from the collection ID", () => {
+  it("exposes a manifest level without loading the collection", () => {
     const catalog = createContentCatalog(
       validateManifest({
         version: 1,
@@ -79,6 +79,16 @@ describe("createContentCatalog", () => {
             version: "1.0.0",
             contentPath: "test/n5",
             itemCount: 218,
+            level: "N5",
+          },
+          {
+            id: "ja-kana-test",
+            languageId: "ja",
+            category: "kana",
+            name: "Kana",
+            version: "1.0.0",
+            contentPath: "test/kana",
+            itemCount: 1,
           },
         ],
       }),
@@ -88,6 +98,7 @@ describe("createContentCatalog", () => {
       level: "N5",
       itemCount: 218,
     });
+    expect(catalog.entry("ja-kana-test")?.level).toBeUndefined();
   });
 });
 

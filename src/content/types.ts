@@ -117,8 +117,6 @@ export interface KanjiItemData {
   readonly examples?: readonly KanjiExample[];
 }
 export interface VocabularyExample {
-  /** Legacy Japanese key, kept for migrated TrueKana datasets. */
-  readonly japanese?: string;
   /** Language-neutral example text. */
   readonly text?: string;
   readonly word?: string;
@@ -141,7 +139,8 @@ export interface VocabularyItemData {
 }
 
 export interface GrammarExample {
-  readonly japanese: string;
+  /** Language-neutral example text. */
+  readonly text?: string;
   readonly reading?: string;
   readonly translation: string;
 }
@@ -267,6 +266,12 @@ export interface ContentManifestEntry {
   readonly attribution?: string;
   /** Optional license identifier carried into the loaded collection. */
   readonly license?: string;
+  /**
+   * Optional graded-deck level (for example `N5` or `A1`). Catalog summaries
+   * expose it before the deck is loaded, so level navigation never needs a
+   * separate hand-maintained ID map.
+   */
+  readonly level?: string;
   /**
    * Logical, relative content path. Web builds map it to a dynamic import;
    * standalone builds map it to an inlined module.

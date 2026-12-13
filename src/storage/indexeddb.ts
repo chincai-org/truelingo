@@ -94,7 +94,11 @@ export function createIndexedDbAdapter(
 
       request.onupgradeneeded = (event) => {
         try {
-          applyMigrations(request.result, event.oldVersion);
+          applyMigrations(
+            request.result,
+            event.oldVersion,
+            request.transaction ?? undefined,
+          );
         } catch (error) {
           upgradeError = error;
           request.transaction?.abort();
@@ -341,13 +345,32 @@ export function createIndexedDbAdapter(
         };
 
         try {
+          const expected = options.expectedRevisions;
           for (const [store, records] of entries) {
             const objectStore = transaction.objectStore(store);
             if (options.replace === true) {
               objectStore.clear();
             }
             for (const record of records) {
-              objectStore.put(record);
+              const key = `${store}:${record.id}`;
+              if (
+                expected === undefined ||
+                options.replace === true ||
+                !Object.hasOwn(expected, key)
+              ) {
+                objectStore.put(record);
+                continue;
+              }
+              // Compare and write in the same transaction so a concurrent edit
+              // cannot slip between the read and the write.
+              const request = objectStore.get(record.id);
+              request.onsuccess = () => {
+                const stored = request.result as AnyStoredRecord | undefined;
+                const current = stored?.sync?.revision ?? -1;
+                if (current === expected[key]) {
+                  objectStore.put(record);
+                }
+              };
             }
           }
         } catch (error) {

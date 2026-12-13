@@ -1,4 +1,5 @@
 import { createUniqueId } from "../../core/id";
+import { pendingSyncMetadata } from "../../storage/sync";
 import type {
   CustomCollectionRecord,
   InstalledPackRecord,
@@ -501,6 +502,7 @@ export function createContentManager(
             ...new Set(planned.map((plan) => plan.collection.languageId)),
           ],
           collectionIds: planned.map((plan) => plan.collection.id),
+          sync: pendingSyncMetadata(existingPack?.sync),
         };
         packs.set(finalPackRecord.id, finalPackRecord);
       }
@@ -582,6 +584,7 @@ export function createContentManager(
       const update: CustomCollectionRecord = {
         ...record,
         enabled,
+        sync: pendingSyncMetadata(record.sync),
         updatedAt: now().toISOString(),
       };
 

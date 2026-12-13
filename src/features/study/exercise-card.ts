@@ -1,5 +1,7 @@
 import type { AppContext } from "../../app-context";
 import { describeError } from "../../core/errors";
+import { findLanguage } from "../../languages";
+import type { LanguageModule } from "../../languages/types";
 import { evaluateExercise } from "../../study/exercises/evaluate";
 import type {
   ExerciseDefinition,
@@ -271,14 +273,14 @@ function orderUi(
 
 function textUi(
   exercise: ExerciseDefinition,
-  context: AppContext,
+  language: LanguageModule,
   settings: StudyQueue["settings"],
 ): AnswerUi & {
   readonly check: (value: string) => boolean;
   readonly convert: (value: string) => { display: string; complete: string };
 } {
   const converted = usesConvertedInput(exercise);
-  const lang = context.language.id;
+  const lang = language.id;
   const hintId = `study-hint-${exercise.id}`.replace(/[^\w-]/gu, "-");
   const input = el("input", {
     className: "form-input drill-input",
@@ -311,8 +313,8 @@ function textUi(
       className: "form-field__hint",
       text: converted
         ? settings.autoSubmission
-          ? `Type the reading${context.language.convertInput === undefined ? "" : " in romaji or kana"}. Enter reveals the answer.`
-          : `Type the reading${context.language.convertInput === undefined ? "" : " in romaji or kana"}, then submit or press Enter.`
+          ? `Type the reading${language.convertInput === undefined ? "" : " in romaji or kana"}. Enter reveals the answer.`
+          : `Type the reading${language.convertInput === undefined ? "" : " in romaji or kana"}, then submit or press Enter.`
         : settings.autoSubmission
           ? "Type the answer. Enter reveals the answer."
           : "Type the answer, then submit or press Enter.",
@@ -322,9 +324,8 @@ function textUi(
   );
 
   const check = (value: string): boolean =>
-    evaluateExercise(exercise, { kind: "text", value }, context.language)
-      .correct;
-  const state = createAnswerInputState(context.language);
+    evaluateExercise(exercise, { kind: "text", value }, language).correct;
+  const state = createAnswerInputState(language);
   const convert = (value: string): { display: string; complete: string } =>
     converted ? state.convert(value) : { display: value, complete: value };
 
@@ -339,6 +340,10 @@ function textUi(
 export function createExerciseCard(options: CardOptions): HTMLElement {
   pauseAllAudio();
   const { card, context, settings } = options;
+  // A study set can contain collections from more than one language. Answer
+  // checking, input conversion, and furigana follow the item's language, not
+  // whichever language happens to be active in the interface.
+  const language = findLanguage(card.languageId);
   const exercise = card.exercise;
   const promptId = `study-prompt-${card.itemId}`.replace(/[^\w-]/gu, "-");
   const cardElement = el("article", {
@@ -386,7 +391,7 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
   revealed.hidden = true;
   revealed.append(
     el("p", { className: "drill-label", text: "Answer" }),
-    answerChips(expectedAnswers(exercise), context.language.id),
+    answerChips(expectedAnswers(exercise), language.id),
   );
   if (card.meaning.trim().length > 0) {
     revealed.append(
@@ -504,7 +509,7 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
   };
 
   const respond = (response: ExerciseResponse): void => {
-    finish(evaluateExercise(exercise, response, context.language).correct);
+    finish(evaluateExercise(exercise, response, language).correct);
   };
 
   if (exercise.answer.kind === "reveal") {
@@ -594,7 +599,7 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
           );
         });
     }
-    const text = textUi(exercise, context, settings);
+    const text = textUi(exercise, language, settings);
     const input = text.element.querySelector<HTMLInputElement>("#study-answer");
     const convert = (): void => {
       if (input === null || answered || composing) {
@@ -668,13 +673,13 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
     className: "drill-card__prompt",
     attributes: {
       id: promptId,
-      lang: context.language.id,
+      lang: language.id,
     },
   });
   if (exercise.promptFurigana === undefined) {
     prompt.textContent = exercise.prompt;
   } else {
-    prompt.append(furiganaFragment(exercise.promptFurigana, context.language));
+    prompt.append(furiganaFragment(exercise.promptFurigana, language));
   }
 
   const passage =
@@ -685,7 +690,7 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
           (() => {
             const text = el("p", {
               className: "drill-passage__text",
-              attributes: { lang: context.language.id },
+              attributes: { lang: language.id },
             });
             let showFurigana = true;
             const renderPassage = (): void => {
@@ -694,7 +699,7 @@ export function createExerciseCard(options: CardOptions): HTMLElement {
                   showFurigana
                     ? (exercise.passageFurigana ?? exercise.passage ?? "")
                     : (exercise.passage ?? ""),
-                  context.language,
+                  language,
                 ),
               );
             };

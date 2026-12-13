@@ -173,6 +173,11 @@ export function createLocalSynth(options: LocalSynthOptions = {}): LocalSynth {
       stopPlayback = () => {
         audio = undefined;
         stopPlayback = undefined;
+        // Pausing and unloading here is what actually stops the sound. Setting
+        // the reference to undefined alone leaves the old clip audible under
+        // the next phrase.
+        element.pause();
+        element.removeAttribute("src");
         const error = new Error("Speech playback was canceled.");
         error.name = "AbortError";
         reject(error);

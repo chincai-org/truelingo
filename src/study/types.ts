@@ -19,7 +19,7 @@ export const STUDY_BEHAVIORS = [
 export type StudyBehavior = (typeof STUDY_BEHAVIORS)[number];
 
 /**
- * Settings mirror the original TrueKana study_set settings object. Every field
+ * Settings mirror the original study-set settings object. Every field
  * has an explicit default so old backups and partial imports keep working.
  */
 export interface StudySettings {
@@ -57,6 +57,8 @@ export type ProgressStatus = "correct" | "incorrect";
 export interface StudyCard {
   readonly itemId: string;
   readonly collectionId: string;
+  /** Language of the item, which may differ from the active interface language. */
+  readonly languageId: string;
   readonly prompt: string;
   readonly answers: readonly string[];
   readonly meaning: string;

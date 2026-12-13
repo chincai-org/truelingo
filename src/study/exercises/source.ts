@@ -87,7 +87,6 @@ function sentenceBlank(
 
 function examplesOf(
   values: readonly {
-    readonly japanese?: string;
     readonly word?: string;
     readonly text?: string;
     readonly reading?: string;
@@ -96,7 +95,7 @@ function examplesOf(
 ): ExerciseExample[] {
   const examples: ExerciseExample[] = [];
   for (const value of values) {
-    const text = value.text ?? value.japanese ?? value.word;
+    const text = value.text ?? value.word;
     if (text === undefined || text.trim().length === 0) {
       continue;
     }
@@ -306,7 +305,7 @@ function fromSentence(item: SentenceLearningItem): ExerciseSource | undefined {
     translations,
     examples: examplesOf([
       {
-        japanese: item.data.text,
+        text: item.data.text,
         ...(item.data.reading === undefined
           ? {}
           : { reading: item.data.reading }),
@@ -406,7 +405,7 @@ function fromReading(item: ReadingLearningItem): ExerciseSource | undefined {
     translations,
     examples: examplesOf([
       {
-        japanese: item.data.text,
+        text: item.data.text,
         ...(item.data.reading === undefined
           ? {}
           : { reading: item.data.reading }),
@@ -480,11 +479,7 @@ function fromCustom(
     if (example === undefined) {
       continue;
     }
-    const text = valueStrings([
-      example.text,
-      example.japanese,
-      example.sentence,
-    ])[0];
+    const text = valueStrings([example.text, example.sentence])[0];
     if (text === undefined) {
       continue;
     }

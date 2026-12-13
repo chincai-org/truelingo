@@ -3,8 +3,7 @@ import type { ContentManifestEntry } from "../../types";
 
 export { JLPT_LEVELS, type JlptLevel };
 
-const JLPT_DESCRIPTION =
-  "Type the reading! Migrated from the original TrueKana JLPT reading quiz.";
+const JLPT_DESCRIPTION = "Reading practice for JLPT vocabulary.";
 
 export const jlptCollectionMeta: Readonly<
   Record<JlptLevel, ContentManifestEntry>
@@ -13,6 +12,7 @@ export const jlptCollectionMeta: Readonly<
     id: "jlpt-n5",
     languageId: "ja",
     category: "vocabulary",
+    level: "N5",
     name: "JLPT N5 Reading Quiz",
     description: JLPT_DESCRIPTION,
     version: "1.0.0",
@@ -23,6 +23,7 @@ export const jlptCollectionMeta: Readonly<
     id: "jlpt-n4",
     languageId: "ja",
     category: "vocabulary",
+    level: "N4",
     name: "JLPT N4 Reading Quiz",
     description: JLPT_DESCRIPTION,
     version: "1.0.0",
@@ -33,6 +34,7 @@ export const jlptCollectionMeta: Readonly<
     id: "jlpt-n3",
     languageId: "ja",
     category: "vocabulary",
+    level: "N3",
     name: "JLPT N3 Reading Quiz",
     description: JLPT_DESCRIPTION,
     version: "1.0.0",
@@ -43,6 +45,7 @@ export const jlptCollectionMeta: Readonly<
     id: "jlpt-n2",
     languageId: "ja",
     category: "vocabulary",
+    level: "N2",
     name: "JLPT N2 Reading Quiz",
     description: JLPT_DESCRIPTION,
     version: "1.0.0",
@@ -53,6 +56,7 @@ export const jlptCollectionMeta: Readonly<
     id: "jlpt-n1",
     languageId: "ja",
     category: "vocabulary",
+    level: "N1",
     name: "JLPT N1 Reading Quiz",
     description: JLPT_DESCRIPTION,
     version: "1.0.0",

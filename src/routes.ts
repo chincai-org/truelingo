@@ -33,6 +33,30 @@ export function createRoutes(context: AppContext): readonly RouteDefinition[] {
     }
   };
 
+  /**
+   * A study set can reference collections from more than one language, for
+   * example after switching languages. Load every referenced collection so
+   * editing and sessions see the whole set instead of silently losing the
+   * collections that the active language filter did not preload.
+   */
+  const ensureStudySetContent = async (
+    studySetId: string | undefined,
+  ): Promise<void> => {
+    await ensureLanguage();
+    if (studySetId === undefined) {
+      return;
+    }
+    const studySet = await context.study.get(studySetId);
+    if (studySet === undefined) {
+      return;
+    }
+    await Promise.all(
+      studySet.collectionIds.map((collectionId) =>
+        context.contentStore.ensure(collectionId),
+      ),
+    );
+  };
+
   return [
     {
       id: "dashboard",
@@ -89,7 +113,7 @@ export function createRoutes(context: AppContext): readonly RouteDefinition[] {
       path: "/study/:studySetId",
       title: "Study set",
       navId: "study",
-      prepare: ensureLanguage,
+      prepare: (route) => ensureStudySetContent(route.params.studySetId),
       view: (route) =>
         createStudySetView(context, route.params.studySetId ?? ""),
     },
@@ -98,7 +122,7 @@ export function createRoutes(context: AppContext): readonly RouteDefinition[] {
       path: "/study/:studySetId/edit",
       title: "Edit study set",
       navId: "study",
-      prepare: ensureLanguage,
+      prepare: (route) => ensureStudySetContent(route.params.studySetId),
       view: (route) =>
         createStudySetEditorView(context, route.params.studySetId ?? ""),
     },
@@ -107,7 +131,7 @@ export function createRoutes(context: AppContext): readonly RouteDefinition[] {
       path: "/study/:studySetId/session",
       title: "Study session",
       navId: "study",
-      prepare: ensureLanguage,
+      prepare: (route) => ensureStudySetContent(route.params.studySetId),
       view: (route) =>
         createStudySessionView(context, route.params.studySetId ?? ""),
     },
@@ -139,10 +163,12 @@ export function createRoutes(context: AppContext): readonly RouteDefinition[] {
         const hasMissingRelation = item?.relatedItemIds?.some(
           (relatedId) => context.content.getItem(relatedId) === undefined,
         );
-        if (hasMissingRelation === true) {
+        if (hasMissingRelation === true && item !== undefined) {
           // Related items can live in another collection (for example a
-          // sentence linking to a grammar pattern).
-          await context.contentStore.ensureLanguage(context.language.id);
+          // sentence linking to a grammar pattern). Load the item's language,
+          // not the active interface language, because a mixed-language study
+          // set can open an item from a language other than the active one.
+          await context.contentStore.ensureLanguage(item.languageId);
         }
       },
       view: (route) =>

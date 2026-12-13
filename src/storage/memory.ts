@@ -124,12 +124,22 @@ export function createMemoryAdapter(): StorageAdapter {
           ] as const,
       );
 
+      const expected = options.expectedRevisions;
       for (const [store, records] of prepared) {
         const target = storeFor(store);
         if (options.replace === true) {
           target.clear();
         }
         for (const record of records) {
+          if (expected !== undefined) {
+            const key = `${store}:${record.id}`;
+            if (Object.hasOwn(expected, key)) {
+              const current = target.get(record.id)?.sync?.revision ?? -1;
+              if (current !== expected[key]) {
+                continue;
+              }
+            }
+          }
           target.set(record.id, record);
         }
       }

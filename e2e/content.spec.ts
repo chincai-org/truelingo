@@ -413,6 +413,61 @@ test("dictionary search opens kanji references with stroke order", async ({
   await expect(canvas).not.toHaveAttribute("data-ink", "true");
 });
 
+test("dictionary pronounces words that have a reading", async ({ page }) => {
+  await page.goto(
+    `${rootUrl}#/dictionary?q=${encodeURIComponent("学生")}&category=vocabulary`,
+  );
+  await waitForReady(page);
+
+  const play = page
+    .getByRole("button", { name: "Play pronunciation for 学生" })
+    .first();
+  await expect(play).toBeVisible();
+  await play.click();
+  await expect(page.locator(".app-notice")).toBeHidden();
+
+  await page.goto(
+    `${rootUrl}#/dictionary?q=${encodeURIComponent("N は N です")}&category=grammar`,
+  );
+  await waitForReady(page);
+  const grammar = page.locator(".reference-result").first();
+  await expect(grammar).toBeVisible();
+  await expect(
+    grammar.getByRole("button", { name: /Play pronunciation/ }),
+  ).toHaveCount(0);
+});
+
+test("dictionary pronunciation errors show a dismissible notice", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(globalThis, "WebAssembly", {
+      value: undefined,
+      configurable: true,
+    });
+  });
+  await page.goto(
+    `${rootUrl}#/dictionary?q=${encodeURIComponent("学生")}&category=vocabulary`,
+  );
+  await waitForReady(page);
+  await page.evaluate(() => {
+    Object.defineProperty(speechSynthesis, "getVoices", {
+      value: () => [],
+    });
+  });
+
+  const play = page
+    .getByRole("button", { name: "Play pronunciation for 学生" })
+    .first();
+  await play.click();
+  const notice = page.locator(".app-notice");
+  await expect(notice).toBeVisible({ timeout: 10_000 });
+  await expect(notice).toContainText(/No system speech voices are installed/);
+  await notice.getByRole("button", { name: "Dismiss notification" }).click();
+  await expect(notice).toBeHidden();
+  await expect(play).toBeFocused();
+});
+
 test("kana vowel details offer offline pronunciation", async ({ page }) => {
   const itemId = encodeURIComponent("ja:kana:hiragana:vowel:0001");
   await page.goto(`${rootUrl}#/library/ja-kana-hiragana-vowels/item/${itemId}`);
@@ -453,6 +508,122 @@ test("basic kana is spoken by the offline eSpeak NG engine", async ({
     timeout: 20_000,
   });
   await expect(page.locator(".shadowing [role='alert']")).toBeHidden();
+});
+
+test("Russian words are spoken by the bundled offline voice", async ({
+  page,
+}) => {
+  await page.goto(rootUrl);
+  await waitForReady(page, "Русский (Russian)");
+  const itemId = encodeURIComponent("ru:vocabulary:core:0001");
+  await page.goto(`${rootUrl}#/library/ru-vocabulary-core/item/${itemId}`);
+
+  const play = page.getByRole("button", { name: "Play pronunciation" });
+  await expect(play).toBeVisible();
+  const dictionaryLoaded = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("ru_dict.gz") && response.status() === 200,
+  );
+  await play.click();
+  await dictionaryLoaded;
+
+  const status = page.locator(".shadowing").getByRole("status");
+  await expect(status).toContainText("eSpeak NG", { timeout: 15_000 });
+  await expect(status).toContainText("Pronunciation finished", {
+    timeout: 20_000,
+  });
+  await expect(page.locator(".shadowing [role='alert']")).toBeHidden();
+});
+
+test("item details use the item language when another language is active", async ({
+  page,
+}) => {
+  await page.goto(rootUrl);
+  await waitForReady(page, "Русский (Russian)");
+  // Wait for the async preference write before reloading.
+  const picker = page.getByRole("combobox", { name: "Active language" });
+  await expect(picker).toHaveValue("ru");
+  // Reload so the Russian choice is restored before boot and Japanese content
+  // is not already preloaded from the first-run default.
+  await page.reload();
+  await waitForReady(page);
+  await expect(picker).toHaveValue("ru");
+  const itemId = encodeURIComponent("ja:sentence:foundation:0004");
+  await page.goto(`${rootUrl}#/library/ja-sentences-foundation/item/${itemId}`);
+
+  const passage = page.locator(".detail-passage");
+  await expect(passage.locator("ruby")).not.toHaveCount(0);
+  await expect(passage).not.toContainText("水[みず]");
+  await expect(
+    page.getByRole("heading", { name: "Related items" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "N を V" })).toBeVisible();
+});
+
+test("collection items use the item language when another language is active", async ({
+  page,
+}) => {
+  await page.goto(rootUrl);
+  await waitForReady(page);
+  await openLibrary(page);
+
+  const dashed = {
+    ...collectionFile,
+    collection: {
+      ...collectionFile.collection,
+      items: [
+        {
+          ...collectionFile.collection.items[0],
+          data: {
+            word: "猫",
+            reading: "ね-こ",
+            readings: ["ね-こ"],
+            meanings: ["cat"],
+          },
+        },
+      ],
+    },
+  };
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "e2e-dashed.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(dashed)),
+  });
+  await page.getByRole("button", { name: "Install content" }).click();
+  await expect(
+    page.getByRole("heading", { name: "E2E Custom Words" }),
+  ).toBeVisible();
+
+  await page
+    .getByRole("combobox", { name: "Active language" })
+    .selectOption("ru");
+  await page.goto(`${rootUrl}#/library/e2e-custom-words`);
+
+  const secondary = page.locator(".item-list__secondary");
+  // Russian display rules do not strip Japanese reading separators.
+  await expect(secondary).toHaveText("ねこ · cat");
+});
+
+test("library collection items offer on-device pronunciation", async ({
+  page,
+}) => {
+  await page.goto(`${rootUrl}#/library/ja-kana-hiragana-vowels`);
+  await waitForReady(page);
+
+  const play = page.getByRole("button", {
+    name: "Play pronunciation for あ",
+  });
+  await expect(play).toBeVisible();
+  const engineLoaded = page.waitForResponse(
+    (response) =>
+      response.url().includes("espeak-ng") &&
+      response.url().endsWith(".wasm") &&
+      response.status() === 200,
+  );
+  await play.click();
+  await engineLoaded;
+  await expect(play).toBeEnabled({ timeout: 20_000 });
+  await expect(page.locator(".app-notice")).toBeHidden();
 });
 
 test("kanji details are spoken from a kana reading", async ({ page }) => {
@@ -565,10 +736,33 @@ test("chooses Russian on first run and switches language content", async ({
   await expect(
     page.getByRole("combobox", { name: "Active language" }),
   ).toHaveValue("ru");
+  await expect(
+    page.getByRole("heading", { name: "CEFR vocabulary decks" }),
+  ).toBeVisible();
+  for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
+    await expect(
+      page.getByRole("link", { name: new RegExp(`^${level} `) }),
+    ).toBeVisible();
+  }
 
   await page.getByRole("link", { name: "Library" }).click();
   await expect(
     page.getByRole("heading", { name: "Russian Core Vocabulary" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Grammar" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Sentences" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Reading" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian A1 Vocabulary" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian C2 Vocabulary" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "JLPT N5 Reading Quiz" }),
@@ -580,6 +774,27 @@ test("chooses Russian on first run and switches language content", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Everyday Russian" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Grammar Foundations" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Cases in Use" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Conversation" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Russian Reading" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Courses" }).getByRole("article"),
+  ).toHaveCount(7);
+  await expect(
+    page
+      .getByRole("article")
+      .filter({ has: page.getByRole("heading", { name: "Cyrillic Starter" }) })
+      .getByText("0 of 5 lessons complete"),
   ).toBeVisible();
 
   await page.reload();

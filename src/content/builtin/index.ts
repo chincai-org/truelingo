@@ -47,6 +47,24 @@ const collectionLoaders: Readonly<Record<string, () => Promise<unknown>>> = {
     (await import("./russian/numbers")).russianNumbersCollection,
   "builtin/russian-vocabulary": async () =>
     (await import("./russian/vocabulary")).russianVocabularyCollection,
+  "builtin/russian-grammar": async () =>
+    (await import("./russian/grammar")).russianGrammarCollection,
+  "builtin/russian-sentences": async () =>
+    (await import("./russian/sentences")).russianSentencesCollection,
+  "builtin/russian-reading": async () =>
+    (await import("./russian/reading")).russianReadingCollection,
+  "builtin/russian-cefr-a1": async () =>
+    (await import("./russian/cefr/a1")).russianA1Collection,
+  "builtin/russian-cefr-a2": async () =>
+    (await import("./russian/cefr/a2")).russianA2Collection,
+  "builtin/russian-cefr-b1": async () =>
+    (await import("./russian/cefr/b1")).russianB1Collection,
+  "builtin/russian-cefr-b2": async () =>
+    (await import("./russian/cefr/b2")).russianB2Collection,
+  "builtin/russian-cefr-c1": async () =>
+    (await import("./russian/cefr/c1")).russianC1Collection,
+  "builtin/russian-cefr-c2": async () =>
+    (await import("./russian/cefr/c2")).russianC2Collection,
 };
 
 async function loadCollection(entry: ContentManifestEntry): Promise<unknown> {

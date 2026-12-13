@@ -28,51 +28,40 @@ const EXPECTED_COUNTS: Readonly<Record<JlptLevel, number>> = {
   N5: 218,
 };
 
-interface LegacyCard {
-  readonly question: string;
-  readonly answer: readonly string[];
-  readonly meaning: string;
+interface WordEntry {
+  readonly word: string;
+  readonly readings: readonly string[];
+  readonly meanings: readonly string[];
 }
 
-interface LegacyDeck {
-  readonly uniqueId: string;
-  readonly name: string;
-  readonly cards: readonly LegacyCard[];
-  readonly [key: string]: unknown;
-}
-
-function legacyDeck(level: JlptLevel): LegacyDeck {
-  return JSON.parse(RAW_BY_LEVEL[level]) as LegacyDeck;
+function words(level: JlptLevel): readonly WordEntry[] {
+  return JSON.parse(RAW_BY_LEVEL[level]) as readonly WordEntry[];
 }
 
 function collectionId(level: JlptLevel): string {
   return `jlpt-${level.toLowerCase()}`;
 }
 
-describe("JLPT migration", () => {
-  it("accounts for every original card and preserves its fields", async () => {
+describe("JLPT word lists", () => {
+  it("accounts for every word and preserves its fields", async () => {
     const result = await loadBuiltinContent();
     expect(result.failures).toEqual([]);
 
     let total = 0;
     for (const level of JLPT_LEVELS) {
-      const deck = legacyDeck(level);
+      const entries = words(level);
       const collection = result.registry.get(collectionId(level));
       if (collection === undefined) {
-        throw new Error(`Missing migrated collection for ${level}.`);
+        throw new Error(`Missing collection for ${level}.`);
       }
 
       expect(collection.items).toHaveLength(EXPECTED_COUNTS[level]);
-      expect(collection.metadata).toEqual(
-        Object.fromEntries(
-          Object.entries(deck).filter(([key]) => key !== "cards"),
-        ),
-      );
+      expect(collection.metadata).toBeUndefined();
 
       collection.items.forEach((item, index) => {
-        const card = deck.cards[index];
-        if (card === undefined) {
-          throw new Error(`Missing original ${level} card ${index + 1}.`);
+        const entry = entries[index];
+        if (entry === undefined) {
+          throw new Error(`Missing ${level} word ${index + 1}.`);
         }
         if (item.type !== "vocabulary") {
           throw new Error(`Item ${item.id} is not a vocabulary item.`);
@@ -84,10 +73,10 @@ describe("JLPT migration", () => {
         expect(item.collectionId).toBe(collection.id);
         expect(item.languageId).toBe("ja");
         expect(item.level).toBe(level);
-        expect(item.data.word).toBe(card.question);
-        expect(item.data.readings).toEqual(card.answer);
-        expect(item.data.meanings).toEqual([card.meaning]);
-        expect(item.source).toBe(`truekana:${collection.id}:${item.id}`);
+        expect(item.data.word).toBe(entry.word);
+        expect(item.data.readings).toEqual(entry.readings);
+        expect(item.data.meanings).toEqual(entry.meanings);
+        expect(item.source).toBe(`jlpt:${collection.id}:${item.id}`);
       });
 
       total += collection.items.length;
@@ -96,24 +85,24 @@ describe("JLPT migration", () => {
     expect(total).toBe(5321);
   });
 
-  it("preserves alternate readings, including multiple readings for one card", async () => {
+  it("preserves alternate readings, including multiple readings for one word", async () => {
     const result = await loadBuiltinContent();
     let alternateCards = 0;
 
     for (const level of JLPT_LEVELS) {
-      const deck = legacyDeck(level);
+      const entries = words(level);
       const collection = result.registry.get(collectionId(level));
       if (collection === undefined) {
-        throw new Error(`Missing migrated collection for ${level}.`);
+        throw new Error(`Missing collection for ${level}.`);
       }
 
       collection.items.forEach((item, index) => {
-        const card = deck.cards[index];
-        if (card === undefined || item.type !== "vocabulary") {
-          throw new Error(`Missing ${level} card ${index + 1}.`);
+        const entry = entries[index];
+        if (entry === undefined || item.type !== "vocabulary") {
+          throw new Error(`Missing ${level} word ${index + 1}.`);
         }
-        expect(item.data.readings).toEqual(card.answer);
-        if (card.answer.length > 1) {
+        expect(item.data.readings).toEqual(entry.readings);
+        if (entry.readings.length > 1) {
           alternateCards += 1;
         }
       });
@@ -123,7 +112,7 @@ describe("JLPT migration", () => {
 
     const cheek = result.registry.getItem("n1_2171");
     if (cheek === undefined || cheek.type !== "vocabulary") {
-      throw new Error("The last N1 card was not migrated.");
+      throw new Error("The last N1 word was not migrated.");
     }
     expect(cheek.data.readings).toEqual(["ほお", "ほほ"]);
     expect(cheek.data.meanings).toEqual([
@@ -158,45 +147,23 @@ describe("JLPT migration", () => {
 
   it.each([
     ["invalid JSON", "{"],
+    ["an object instead of an array", JSON.stringify({ word: "駅" })],
+    ["an empty array", JSON.stringify([])],
     [
-      "a missing cards array",
-      JSON.stringify({ uniqueId: "JLPT N5", name: "Test" }),
+      "a word without text",
+      JSON.stringify([{ readings: ["えき"], meanings: ["station"] }]),
     ],
     [
-      "an empty cards array",
-      JSON.stringify({ uniqueId: "JLPT N5", name: "Test", cards: [] }),
+      "a word without readings",
+      JSON.stringify([{ word: "駅", meanings: ["station"] }]),
     ],
     [
-      "a mismatched level",
-      JSON.stringify({
-        uniqueId: "JLPT N1",
-        name: "Test",
-        cards: [{ question: "駅", answer: ["えき"], meaning: "station" }],
-      }),
+      "a word with empty readings",
+      JSON.stringify([{ word: "駅", readings: [], meanings: ["station"] }]),
     ],
     [
-      "a card without a question",
-      JSON.stringify({
-        uniqueId: "JLPT N5",
-        name: "Test",
-        cards: [{ answer: ["えき"], meaning: "station" }],
-      }),
-    ],
-    [
-      "a card without readings",
-      JSON.stringify({
-        uniqueId: "JLPT N5",
-        name: "Test",
-        cards: [{ question: "駅", answer: [], meaning: "station" }],
-      }),
-    ],
-    [
-      "a card without a meaning",
-      JSON.stringify({
-        uniqueId: "JLPT N5",
-        name: "Test",
-        cards: [{ question: "駅", answer: ["えき"] }],
-      }),
+      "a word without meanings",
+      JSON.stringify([{ word: "駅", readings: ["えき"] }]),
     ],
   ])("rejects %s", (_name, raw) => {
     expect(() =>
@@ -204,7 +171,7 @@ describe("JLPT migration", () => {
     ).toThrow();
   });
 
-  it("rejects a card count that disagrees with the manifest", () => {
+  it("rejects a word count that disagrees with the manifest", () => {
     expect(() =>
       createJlptCollection(RAW_BY_LEVEL.N5, "N5", {
         ...jlptCollectionMeta.N5,

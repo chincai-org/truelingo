@@ -6,7 +6,7 @@ interface CalendarEntry {
   readonly reading: string;
   readonly meaning: string;
   readonly example: {
-    readonly japanese: string;
+    readonly text: string;
     readonly reading: string;
     readonly translation: string;
   };
@@ -18,7 +18,7 @@ const days: readonly CalendarEntry[] = [
     reading: "げつようび",
     meaning: "Monday",
     example: {
-      japanese: "月曜日に学校へ行きます。",
+      text: "月曜日に学校へ行きます。",
       reading: "げつようびにがっこうへいきます。",
       translation: "I go to school on Monday.",
     },
@@ -28,7 +28,7 @@ const days: readonly CalendarEntry[] = [
     reading: "かようび",
     meaning: "Tuesday",
     example: {
-      japanese: "火曜日に日本語を勉強します。",
+      text: "火曜日に日本語を勉強します。",
       reading: "かようびににほんごをべんきょうします。",
       translation: "I study Japanese on Tuesday.",
     },
@@ -38,7 +38,7 @@ const days: readonly CalendarEntry[] = [
     reading: "すいようび",
     meaning: "Wednesday",
     example: {
-      japanese: "水曜日に友達と会います。",
+      text: "水曜日に友達と会います。",
       reading: "すいようびにともだちとあいます。",
       translation: "I meet a friend on Wednesday.",
     },
@@ -48,7 +48,7 @@ const days: readonly CalendarEntry[] = [
     reading: "もくようび",
     meaning: "Thursday",
     example: {
-      japanese: "木曜日に映画を見ます。",
+      text: "木曜日に映画を見ます。",
       reading: "もくようびにえいがをみます。",
       translation: "I watch a movie on Thursday.",
     },
@@ -58,7 +58,7 @@ const days: readonly CalendarEntry[] = [
     reading: "きんようび",
     meaning: "Friday",
     example: {
-      japanese: "金曜日にレストランへ行きます。",
+      text: "金曜日にレストランへ行きます。",
       reading: "きんようびにレストランへいきます。",
       translation: "I go to a restaurant on Friday.",
     },
@@ -68,7 +68,7 @@ const days: readonly CalendarEntry[] = [
     reading: "どようび",
     meaning: "Saturday",
     example: {
-      japanese: "土曜日に公園へ行きました。",
+      text: "土曜日に公園へ行きました。",
       reading: "どようびにこうえんへいきました。",
       translation: "I went to the park on Saturday.",
     },
@@ -78,7 +78,7 @@ const days: readonly CalendarEntry[] = [
     reading: "にちようび",
     meaning: "Sunday",
     example: {
-      japanese: "日曜日に家でゆっくり休みます。",
+      text: "日曜日に家でゆっくり休みます。",
       reading: "にちようびにいえでゆっくりやすみます。",
       translation: "I relax at home on Sunday.",
     },
@@ -104,7 +104,7 @@ const items: readonly VocabularyLearningItem[] = days.map(
       partOfSpeech: ["noun"],
       examples: [
         {
-          japanese: example.japanese,
+          text: example.text,
           reading: example.reading,
           translation: example.translation,
         },

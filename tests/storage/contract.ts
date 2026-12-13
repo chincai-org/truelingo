@@ -121,6 +121,55 @@ export function describeStorageContract(
       expect(await adapter.count("notes")).toBe(1);
     });
 
+    it("skips a guarded record whose revision changed", async () => {
+      await adapter.put("studySets", {
+        ...recordFor("studySets", "kept"),
+        sync: { status: "pending", revision: 0 },
+      });
+      await adapter.put("studySets", {
+        ...recordFor("studySets", "changed"),
+        sync: { status: "pending", revision: 0 },
+      });
+      await adapter.put("studySets", {
+        ...recordFor("studySets", "changed", 2),
+        sync: { status: "pending", revision: 1 },
+      });
+
+      await adapter.writeAll(
+        {
+          studySets: [
+            {
+              ...recordFor("studySets", "kept", 2),
+              sync: { status: "synced", revision: 0 },
+            },
+            {
+              ...recordFor("studySets", "changed", 2),
+              sync: { status: "synced", revision: 0 },
+            },
+          ],
+        },
+        { expectedRevisions: { "studySets:kept": 0, "studySets:changed": 0 } },
+      );
+
+      await expectStoredRecord(adapter, "studySets", {
+        ...recordFor("studySets", "kept", 2),
+        sync: { status: "synced", revision: 0 },
+      });
+      // The concurrent edit stays pending instead of being overwritten.
+      await expectStoredRecord(adapter, "studySets", {
+        ...recordFor("studySets", "changed", 2),
+        sync: { status: "pending", revision: 1 },
+      });
+    });
+
+    it("treats a missing guarded record as revision -1", async () => {
+      await adapter.writeAll(
+        { notes: [recordFor("notes", "absent")] },
+        { expectedRevisions: { "notes:absent": -1 } },
+      );
+      expect(await adapter.count("notes")).toBe(1);
+    });
+
     it("rejects records without a usable ID", async () => {
       await expect(
         adapter.put("studySets", {

@@ -9,11 +9,28 @@ describe("built-in courses", () => {
     expect(validateCourses(builtinCourses, result.registry)).toEqual([]);
   });
 
-  it("ships two Russian courses", () => {
+  it("ships the Russian curriculum", () => {
     expect(
       builtinCourses
         .filter((course) => course.languageId === "ru")
         .map((c) => c.id),
-    ).toEqual(["ru-alphabet-starter", "ru-everyday-basics"]);
+    ).toEqual([
+      "ru-alphabet-starter",
+      "ru-everyday-basics",
+      "ru-everyday-life",
+      "ru-grammar-foundations",
+      "ru-cases",
+      "ru-conversation",
+      "ru-reading",
+    ]);
+  });
+
+  it("covers Russian with 65 lessons", () => {
+    const lessons = builtinCourses
+      .filter((course) => course.languageId === "ru")
+      .flatMap((course) =>
+        course.sections.flatMap((section) => section.lessons),
+      );
+    expect(lessons).toHaveLength(65);
   });
 });

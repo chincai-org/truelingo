@@ -82,6 +82,32 @@ function registry(): ContentRegistry {
   return result;
 }
 
+function bilingualRegistry(): ContentRegistry {
+  const result = registry();
+  result.register({
+    id: "ru-test",
+    languageId: "ru",
+    category: "vocabulary",
+    name: "Russian test",
+    source: "builtin",
+    version: "1.0.0",
+    items: [
+      {
+        id: "ru-1",
+        languageId: "ru",
+        type: "vocabulary",
+        collectionId: "ru-test",
+        tags: [],
+        data: {
+          word: "молоко",
+          meanings: ["milk"],
+        },
+      },
+    ],
+  });
+  return result;
+}
+
 function timestamp(month: number, day: number, hour = 12): string {
   return new Date(2026, month - 1, day, hour).toISOString();
 }
@@ -123,6 +149,9 @@ function history(
     itemId,
     reviewedAt,
     result,
+    deviceId: "legacy",
+    schedulingAlgorithm: "legacy",
+    schedulingVersion: 0,
   };
 }
 
@@ -266,6 +295,92 @@ describe("learning statistics", () => {
     expect(statistics.dueReviews).toBe(1);
     expect(statistics.seenItems).toBe(3);
     expect(statistics.newItems).toBe(0);
+  });
+
+  it("scopes reviews, streaks, and item totals to the active language", () => {
+    const { progress: progressRecords, history: historyRecords } = records();
+    const statistics = calculateStatistics({
+      content: bilingualRegistry(),
+      languageId: "ja",
+      progress: [
+        ...progressRecords,
+        progress("ru-progress", "ru-1", { dueAt: timestamp(1, 11) }),
+      ],
+      history: [
+        ...historyRecords,
+        history("ru-history", "ru-1", timestamp(1, 10), "incorrect"),
+      ],
+      now: NOW,
+      activityDays: 3,
+    });
+
+    expect(statistics).toMatchObject({
+      totalReviews: 5,
+      correctReviews: 4,
+      reviewedItems: 3,
+      totalItems: 3,
+      seenItems: 3,
+      newItems: 0,
+      activeDays: 5,
+      currentStreak: 4,
+    });
+    expect(
+      statistics.collections.map((collection) => collection.collectionId),
+    ).toEqual(["jlpt-n5", "ja-kanji-test"]);
+    expect(statistics.dailyActivity).toEqual([
+      { date: "2026-01-08", reviews: 1, correct: 0 },
+      { date: "2026-01-09", reviews: 1, correct: 1 },
+      { date: "2026-01-10", reviews: 1, correct: 1 },
+    ]);
+  });
+
+  it("shows only the active language's totals after switching", () => {
+    const statistics = calculateStatistics({
+      content: bilingualRegistry(),
+      languageId: "ru",
+      progress: [
+        progress("ja-progress", "n5-1", { dueAt: timestamp(1, 11) }),
+        progress("ru-progress", "ru-1", {
+          status: "incorrect",
+          dueAt: timestamp(1, 9),
+        }),
+      ],
+      history: [
+        history("ja-history", "n5-1", timestamp(1, 9), "correct"),
+        history("ru-history", "ru-1", timestamp(1, 10), "incorrect"),
+      ],
+      now: NOW,
+      activityDays: 2,
+    });
+
+    expect(statistics).toMatchObject({
+      totalReviews: 1,
+      correctReviews: 0,
+      accuracy: 0,
+      reviewedItems: 1,
+      totalItems: 1,
+      seenItems: 1,
+      newItems: 0,
+      activeDays: 1,
+      currentStreak: 1,
+      longestStreak: 1,
+      dueReviews: 1,
+    });
+    expect(statistics.collections).toEqual([
+      {
+        collectionId: "ru-test",
+        name: "Russian test",
+        category: "vocabulary",
+        total: 1,
+        seen: 1,
+        correct: 0,
+        due: 1,
+      },
+    ]);
+    expect(statistics.dailyActivity).toEqual([
+      { date: "2026-01-09", reviews: 0, correct: 0 },
+      { date: "2026-01-10", reviews: 1, correct: 0 },
+    ]);
   });
 
   it("returns an empty baseline instead of invented values", () => {

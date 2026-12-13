@@ -1,7 +1,12 @@
+import {
+  LEGACY_DEVICE_ID,
+  LEGACY_SCHEDULING_ALGORITHM,
+  LEGACY_SCHEDULING_VERSION,
+} from "./sync";
 import type { StoreName } from "./types";
 
 export const DATABASE_NAME = "truelingo";
-export const DATABASE_VERSION = 2;
+export const DATABASE_VERSION = 3;
 
 export interface StoreIndexDefinition {
   readonly name: string;
@@ -51,6 +56,11 @@ export const STORE_DEFINITIONS: readonly StoreDefinition[] = [
     name: "settings",
     keyPath: "id",
     indexes: [{ name: "updatedAt", keyPath: "updatedAt" }],
+  },
+  {
+    name: "syncState",
+    keyPath: "id",
+    indexes: [],
   },
   {
     name: "bookmarks",
@@ -108,8 +118,24 @@ export const STORE_DEFINITIONS: readonly StoreDefinition[] = [
 
 interface Migration {
   readonly version: number;
-  apply(database: IDBDatabase): void;
+  apply(database: IDBDatabase, transaction?: IDBTransaction): void;
 }
+
+/**
+ * Mutable records that participate in synchronization. Review events are
+ * immutable, and media bytes are synchronized separately when supported.
+ */
+export const SYNC_TRACKED_STORES = [
+  "studySets",
+  "progress",
+  "settings",
+  "bookmarks",
+  "notes",
+  "courseProgress",
+  "installedPacks",
+  "customCollections",
+  "customItems",
+] as const satisfies readonly StoreName[];
 
 function createStore(database: IDBDatabase, definition: StoreDefinition): void {
   const store = database.createObjectStore(definition.name, {
@@ -137,7 +163,10 @@ function requireStoreDefinition(name: StoreName): StoreDefinition {
  */
 function createInitialSchema(database: IDBDatabase): void {
   for (const definition of STORE_DEFINITIONS) {
-    if (definition.name === "courseProgress") {
+    if (
+      definition.name === "courseProgress" ||
+      definition.name === "syncState"
+    ) {
       continue;
     }
     createStore(database, definition);
@@ -148,6 +177,60 @@ function addCourseProgress(database: IDBDatabase): void {
   createStore(database, requireStoreDefinition("courseProgress"));
 }
 
+/**
+ * Adds synchronization metadata without touching scheduling values. Existing
+ * mutable records become pending uploads, and old review events get explicit
+ * legacy provenance because their original device and scheduler are unknown.
+ */
+function addSyncMetadata(
+  database: IDBDatabase,
+  transaction?: IDBTransaction,
+): void {
+  createStore(database, requireStoreDefinition("syncState"));
+  if (transaction === undefined) {
+    return;
+  }
+
+  for (const name of SYNC_TRACKED_STORES) {
+    const request = transaction.objectStore(name).openCursor();
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (cursor === null) {
+        return;
+      }
+      const record = cursor.value as Record<string, unknown>;
+      if (record.sync === undefined) {
+        cursor.update({ ...record, sync: { status: "pending", revision: 0 } });
+      }
+      cursor.continue();
+    };
+  }
+
+  const reviews = transaction.objectStore("reviewHistory").openCursor();
+  reviews.onsuccess = () => {
+    const cursor = reviews.result;
+    if (cursor === null) {
+      return;
+    }
+    const record = cursor.value as Record<string, unknown>;
+    if (
+      record.deviceId === undefined ||
+      record.schedulingAlgorithm === undefined ||
+      record.schedulingVersion === undefined
+    ) {
+      cursor.update({
+        ...record,
+        deviceId: record.deviceId ?? LEGACY_DEVICE_ID,
+        schedulingAlgorithm:
+          record.schedulingAlgorithm ?? LEGACY_SCHEDULING_ALGORITHM,
+        schedulingVersion:
+          record.schedulingVersion ?? LEGACY_SCHEDULING_VERSION,
+      });
+    }
+    cursor.continue();
+  };
+}
+
 const MIGRATIONS: readonly Migration[] = [
   {
     version: 1,
@@ -156,6 +239,10 @@ const MIGRATIONS: readonly Migration[] = [
   {
     version: 2,
     apply: addCourseProgress,
+  },
+  {
+    version: 3,
+    apply: addSyncMetadata,
   },
 ];
 
@@ -175,10 +262,11 @@ if (
 export function applyMigrations(
   database: IDBDatabase,
   oldVersion: number,
+  transaction?: IDBTransaction,
 ): void {
   for (const migration of MIGRATIONS) {
     if (migration.version > oldVersion) {
-      migration.apply(database);
+      migration.apply(database, transaction);
     }
   }
 }

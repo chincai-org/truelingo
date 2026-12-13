@@ -5,14 +5,15 @@ Japanese and Russian are available now; the language-neutral core can support mo
 
 For developers: TrueLingo builds as a static site with no account, backend, or mandatory remote service. Web builds use IndexedDB when available, a memory fallback otherwise, and a Service Worker for HTTP offline caching. The standalone `file://` build bundles its JavaScript and content, uses relative assets, and does not use a Service Worker; it uses IndexedDB when supported or session-only memory storage otherwise. Runtime, storage, and offline diagnostics are available in Settings.
 
-This repository implements **Phases 0–9** and most of **Phase 10** (polish):
-the repository audit, application foundation, storage, content system, the
-TrueKana migration (JLPT decks, Japanese answer checking, study sets, drilling
-UI, and scheduling), the offline runtime, the generalized exercise/session
-engine, JSON/ZIP content imports, Japanese learning categories, courses,
-dashboards, local statistics, advanced kanji/media/reading/pronunciation aids,
-theme and responsive polish, and audio lifecycle fixes. Release `v0.1.0` is
-tagged locally; publishing it is left to the repository owner.
+This repository implements **Phases 0–11**: the repository audit, application
+foundation, storage, content system, the JLPT deck migration (Japanese answer
+checking, study sets, drilling UI, and scheduling), the offline runtime, the
+generalized exercise/session engine, JSON/ZIP content imports,
+Japanese learning categories, courses, dashboards, local statistics, advanced
+kanji/media/reading/pronunciation aids, theme and responsive polish, audio
+lifecycle fixes, and optional encrypted synchronization over WebDAV, Google
+Drive, and Dropbox. Only publishing the `v0.2.0` release remains; the tag is
+created locally and publication is left to the repository owner.
 
 ## Status
 
@@ -25,15 +26,29 @@ Implemented:
 - Application shell, navigation, loading state, and fatal-error state.
 - Runtime configuration and storage initialization with memory fallback.
 - Storage abstraction with IndexedDB and in-memory adapters.
-- Versioned database schema (version 2), migrations, and eleven stores.
+- Versioned database schema (version 2), migrations, and twelve stores.
 - Versioned JSON backup export, validation, merge, and replacement.
+- Optional encrypted synchronization over WebDAV, Google Drive, and Dropbox:
+  passphrase-derived AES-GCM payloads, PKCE OAuth for Dropbox and Google
+  Identity Services for Drive, append-only delta segments, offline queue
+  retention, conflicts that never overwrite silently, and deterministic
+  review-history replay. See
+  [`docs/SYNC.md`](docs/SYNC.md).
 - Content manifest, validated collection/item models, registry, and async loader.
 - Category-specific schemas for kana, kanji, vocabulary, grammar, conjugation,
   counters, sentences, reading, and custom items.
 - Built-in content: full hiragana and katakana charts, katakana loanwords,
   small-tsu vocabulary, days of the week, numbers and counters, core grammar,
   conjugation, foundation sentences, reading passages, 20 Foundation Kanji, and
-  the five migrated JLPT decks (5,321 cards; 6,218 items across 20 collections).
+  the five migrated JLPT decks (5,321 cards).
+- Russian curriculum: all 33 Cyrillic letters, numbers 0–1000, 526 core words,
+  45 grammar points, 120 sentences, and 12 reading passages.
+- CEFR-graded Russian vocabulary from A1 to C2 (5,364 words in six decks). A1–B2
+  use SMARTool's CEFR-labelled lexicon; C1–C2 are frequency-banded from
+  OpenRussian and the Leipzig Corpora Collection, excluding core-deck and basic
+  corpus words. See [`docs/CONTENT-SOURCES.md`](docs/CONTENT-SOURCES.md).
+- Seven Russian courses hold 65 lessons; 6,139 Russian items across 12
+  collections bring the built-in total to 12,148 items in 29 collections.
 - Foundation Kanji reference data sourced from KANJIDIC2 (readings, meanings,
   stroke counts, radicals, and known components) with KanjiVG stroke-order
   diagrams and per-item attribution.
@@ -47,7 +62,12 @@ Implemented:
   requesting media data.
 - Local dictionary search across installed content with Japanese script folding,
   category filters, and links into item detail pages. The index is cached and
-  rebuilt only after content changes.
+  rebuilt only after content changes. Results with a reading offer on-device
+  pronunciation; playback errors appear in a dismissible notice.
+- Library collection pages show the same on-device pronunciation button for
+  every listed item whose language supplies speakable text. The button is
+  omitted when no reading is available, so kanji without a reading is never
+  spoken as raw characters.
 - Imported text-like media is gzip-compressed when that saves at least 10%.
   Already-compressed audio, video, and image formats keep their original bytes.
 - Manifest-driven catalog plus on-demand collection loading for web builds;
@@ -56,7 +76,8 @@ Implemented:
 - Command-line content validation.
 - Japanese language module with kana folding, romaji input, answer checking,
   verb and adjective conjugation, number/counter readings, and furigana parsing.
-- Study sets with collection membership and TrueKana-compatible settings.
+- Study sets with collection membership and review settings ported from the
+  original implementation.
 - Reusable exercise engine with typed, flashcard, multiple-choice, matching,
   fill-in-the-blank, cloze, translation, sentence-ordering, listening, dictation,
   audio and reading comprehension, writing, and recognition exercises.
@@ -86,9 +107,8 @@ Implemented:
   from local records.
 - Versioned Service Worker with shell, content, and media caching.
 - Offline cache readiness verification and update notification.
-- JSON collection import with a legacy TrueKana adapter, preview, conflict
-  policies, atomic installation, and per-collection enable, disable, remove, and
-  export.
+- JSON collection import with preview, conflict policies, atomic installation,
+  and per-collection enable, disable, remove, and export.
 - ZIP content-pack import and export with media storage, licensing metadata,
   path-traversal protection, CRC checks, and decompression limits.
 - Standalone classic-script (IIFE) build for `file://`.
@@ -99,8 +119,8 @@ Implemented:
 Not implemented yet:
 
 - Dedicated pause, summary, and retry controls in the study session view.
-- Built-in pronunciation recordings for vocabulary and sentences, and a
-  built-in pitch-accent dataset.
+- Bundled pronunciation recordings for vocabulary and sentences (the app uses
+  the offline eSpeak NG engine instead) and a built-in pitch-accent dataset.
 - Browser heap profiling and browser file-IO measurements for large imported
   packs. The current performance evidence comes from the Vitest Node
   environment.
@@ -111,8 +131,9 @@ Open limitations:
   WebAssembly, so kana, vocabulary, and sentences all have audio without a
   system voice and without any network call. The voice is deliberately robotic
   and is a spelling aid, not a model recording. The engine covers the languages
-  whose dictionaries are generated into `public/synth/` (`ja` and `en` by
-  default, extend with `SYNTH_LANGUAGES`). The standalone build opened over
+  whose dictionaries are generated into `public/synth/` (`en`, `ja`, and `ru`
+  by default, extend with `SYNTH_LANGUAGES`). The Russian voice dictionary is
+  about 4.7 MB, so the offline install is larger than a Japanese-only build. The standalone build opened over
   `file://` cannot fetch the engine assets, so it falls back to
   `speechSynthesis` and the voices installed on the device. On Linux, Chromium
   and Firefox usually need Speech Dispatcher plus a local voice engine before
@@ -134,10 +155,21 @@ Open limitations:
   5,000-item pack installed in 59.9 ms and restored in 65.2 ms, all built-in
   content used 8.6 MB of heap, and the full Japanese dictionary index used
   15.3 MB and built in 63.1 ms. Browser heap and file-IO profiling remain open.
-- The original TrueKana archive contains no license file. The source and
-  redistribution terms of the JLPT decks remain unverified.
 - Backup merge and export read stores before writing. Two tabs importing or
   exporting at the same moment can race; a single-tab workflow is verified.
+- Synchronization is optional and manual by default. An opt-in preference
+  synchronizes about 30 seconds after a local study change while the tab is
+  open, with a two-minute maximum wait, and flushes when the tab is hidden or
+  closed; it never runs in the background. OAuth tokens live in tab memory, so a
+  reload requires reconnecting. Google Drive needs a user-supplied public client
+  ID and the application origin registered as an authorized JavaScript origin;
+  it connects through Google Identity Services, so its token lasts about an
+  hour. Dropbox needs a public client ID and a registered redirect URI. The
+  client ID and last chosen provider are remembered in local storage; tokens and
+  the passphrase are not. Their adapters are covered by mocked transports, not a
+  live provider account.
+  Deletion tombstones expire after six months, so a device offline longer than
+  that can resurrect a deleted record.
 - Audio is not lazily loaded. Playback is stopped on navigation, but the app
   does not defer media requests until a user starts a clip.
 - The Service Worker waiting-worker and apply-update flow is implemented but has
@@ -282,7 +314,7 @@ Settings also provides JSON backup export and import:
 - Export refuses backups that exceed the import limit or contain values JSON
   would silently change.
 
-Backups are local files. TrueLingo has no account, server, or cloud sync.
+Backups are local files. TrueLingo has no account and no TrueLingo-owned backend. Optional encrypted synchronization can upload personal data to the user's own WebDAV server, Google Drive app data, or Dropbox as append-only encrypted segments; see [`docs/SYNC.md`](docs/SYNC.md). Synchronization is never required for local learning, backups, or imports.
 
 ## Content system
 
@@ -304,15 +336,16 @@ rest of the application.
 - `npm run validate:content` runs the same loader and validation outside the
   browser.
 
-The five JLPT decks are copied byte-for-byte into `src/content/builtin/jlpt/`
-and transformed at runtime. Every card keeps its original meaning and all
+The five JLPT word lists live in `src/content/builtin/jlpt/` and are turned
+into collections at runtime. Every entry keeps its original meaning and all
 alternate readings; item IDs use the original `n5_0001` format.
 
 The Japanese expansion collections are authored for TrueLingo; they are not
-migrated TrueKana content. They cover the full kana charts, katakana loanwords,
-small-tsu vocabulary, days of the week, numbers and counters, particles and
-grammar patterns, verb and adjective conjugation, foundation sentences, short
-reading passages with comprehension questions, and 20 Foundation Kanji.
+part of the migrated JLPT decks. They cover the full kana charts, katakana
+loanwords, small-tsu vocabulary, days of the week, numbers and counters,
+particles and grammar patterns, verb and adjective conjugation, foundation
+sentences, short reading passages with comprehension questions, and 20
+Foundation Kanji.
 Furigana uses `{base|reading}` or the trailing-kanji form `漢字[reading]`;
 malformed annotations are shown literally. The Foundation Kanji readings,
 meanings, stroke counts, and radicals are derived from KANJIDIC2, and the
@@ -343,12 +376,10 @@ A native collection file is a versioned envelope:
 }
 ```
 
-A bare collection object with an `items` array is also accepted. Legacy TrueKana
-decks (`uniqueId`, `name`, `cards`) are converted to vocabulary collections.
-Each card keeps its original meaning, its primary reading, and every alternate
-reading. Stable IDs are derived from the deck identity, so importing the same
-deck again targets the same collection. Single JSON files cannot reference media;
-use a ZIP pack for media.
+A bare collection object with an `items` array is also accepted. The legacy
+deck shape (`uniqueId`, `name`, `cards`) is not supported; convert it to a
+TrueLingo collection before importing. Single JSON files cannot reference
+media; use a ZIP pack for media.
 
 ### ZIP
 
@@ -442,7 +473,8 @@ Study sets are local, named selections of content collections.
   checking uses the finalized conversion. Matching answers auto-submit when the
   setting is enabled; Enter reveals the answer instead.
 - The SRS intervals, ease adjustments, retry delays, fixed-review behaviors,
-  and deferred next-session reviews are ported from the original TrueKana SQL.
+  and deferred next-session reviews are ported from the original SQL
+  migrations.
 - Imported delays, intervals, and ease factors are clamped to safe ranges so a
   malformed backup cannot break scheduling.
 - Resetting a set removes its progress records; deleting a set also removes its
@@ -524,8 +556,8 @@ TrueLingo source code is released under the GNU General Public License,
 version 3 or later. See `LICENSE`.
 
 Third-party data and media are covered by their own licenses. See
-`THIRD_PARTY_NOTICES.md`. The migrated TrueKana JLPT decks do **not** have a
-verified license and must not be redistributed until that is resolved.
+`THIRD_PARTY_NOTICES.md`. The original JLPT decks arrived without a license
+file; the repository owner confirmed that redistribution is permitted.
 
 ## Architecture constraints
 

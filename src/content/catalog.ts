@@ -1,4 +1,3 @@
-import { jlptLevelForCollectionId } from "./levels";
 import type {
   ContentCategory,
   ContentFilter,
@@ -31,7 +30,6 @@ export interface ContentCatalog {
 }
 
 function summaryOf(entry: ContentManifestEntry): CollectionSummary {
-  const level = jlptLevelForCollectionId(entry.id);
   return {
     id: entry.id,
     languageId: entry.languageId,
@@ -47,7 +45,7 @@ function summaryOf(entry: ContentManifestEntry): CollectionSummary {
       : { attribution: entry.attribution }),
     ...(entry.license === undefined ? {} : { license: entry.license }),
     itemCount: entry.itemCount ?? 0,
-    ...(level === undefined ? {} : { level }),
+    ...(entry.level === undefined ? {} : { level: entry.level }),
   };
 }
 

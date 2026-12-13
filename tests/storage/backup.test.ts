@@ -15,12 +15,20 @@ import {
 } from "../../src/storage/backup";
 import { createIndexedDbAdapter } from "../../src/storage/indexeddb";
 import { createMemoryAdapter } from "../../src/storage/memory";
+import {
+  getOrCreateDeviceId,
+  LEGACY_DEVICE_ID,
+  LEGACY_SCHEDULING_ALGORITHM,
+  LEGACY_SCHEDULING_VERSION,
+  SYNC_STATE_ID,
+} from "../../src/storage/sync";
 import type {
   MediaAssetRecord,
   ProgressRecord,
   StorageAdapter,
   StoreRecordMap,
 } from "../../src/storage/types";
+import { DEFAULT_STUDY_SETTINGS } from "../../src/study/types";
 import { recordFor } from "./fixtures";
 
 let databaseCounter = 0;
@@ -169,6 +177,72 @@ describe("backup export", () => {
     const parsed = parseBackup({ ...legacy, data });
 
     expect(parsed.data.courseProgress).toEqual([]);
+  });
+
+  it("round-trips synchronization and review-event metadata", async () => {
+    const adapter = createMemoryAdapter();
+    await adapter.put("studySets", {
+      ...recordFor("studySets", "synced"),
+      sync: {
+        status: "synced",
+        revision: 3,
+        remoteRevision: "etag-7",
+        lastSyncedAt: "2026-01-02T00:00:00.000Z",
+      },
+    });
+    await adapter.put("reviewHistory", {
+      ...recordFor("reviewHistory", "event"),
+      deviceId: "device_alpha",
+      schedulingAlgorithm: "truelingo-srs",
+      schedulingVersion: 1,
+      settings: DEFAULT_STUDY_SETTINGS,
+    });
+    await adapter.put("progress", {
+      ...progressRecord("progress-1", "set-1", "item-1"),
+      releasedAt: "2026-01-03T00:00:00.000Z",
+    });
+
+    const backup = await createBackup(adapter, { appVersion: "0.1.0" });
+    const parsed = parseBackupText(serializeBackup(backup));
+
+    expect(parsed).toEqual(backup);
+    expect(parsed.data.studySets[0]?.sync).toEqual({
+      status: "synced",
+      revision: 3,
+      remoteRevision: "etag-7",
+      lastSyncedAt: "2026-01-02T00:00:00.000Z",
+    });
+    expect(parsed.data.reviewHistory[0]).toMatchObject({
+      deviceId: "device_alpha",
+      schedulingAlgorithm: "truelingo-srs",
+      schedulingVersion: 1,
+      settings: DEFAULT_STUDY_SETTINGS,
+    });
+    expect(parsed.data.progress[0]?.releasedAt).toBe(
+      "2026-01-03T00:00:00.000Z",
+    );
+  });
+
+  it("normalizes review events from backups created before synchronization metadata", () => {
+    const legacy = backupWith({
+      reviewHistory: [
+        {
+          id: "legacy-review",
+          studySetId: "legacy-set",
+          itemId: "legacy-item",
+          reviewedAt: "2026-01-01T00:00:00.000Z",
+          result: "correct",
+        } as unknown as StoreRecordMap["reviewHistory"],
+      ],
+    });
+
+    const parsed = parseBackup(legacy);
+
+    expect(parsed.data.reviewHistory[0]).toMatchObject({
+      deviceId: LEGACY_DEVICE_ID,
+      schedulingAlgorithm: LEGACY_SCHEDULING_ALGORITHM,
+      schedulingVersion: LEGACY_SCHEDULING_VERSION,
+    });
   });
 
   it("refuses to serialize a backup that exceeds the import limit", () => {
@@ -437,6 +511,38 @@ describe("backup restoration", () => {
     );
   });
 
+  it.each(["merge", "replace"] as const)(
+    "stages restored synced records as pending in %s mode",
+    async (mode) => {
+      const adapter = createMemoryAdapter();
+      const backup = backupWith({
+        studySets: [
+          {
+            ...recordFor("studySets", "restored"),
+            sync: {
+              status: "synced",
+              revision: 3,
+              remoteRevision: "etag-7",
+              lastSyncedAt: "2026-01-02T00:00:00.000Z",
+            },
+          },
+        ],
+      });
+
+      await importBackup(
+        adapter,
+        backup,
+        mode === "replace"
+          ? { mode: "replace", confirmReplace: true }
+          : { mode: "merge" },
+      );
+
+      expect(await adapter.get("studySets", "restored")).toMatchObject({
+        sync: { status: "pending", revision: 4 },
+      });
+    },
+  );
+
   it("merges progress by study set and item even when IDs differ", async () => {
     databaseCounter += 1;
     const adapter = createIndexedDbAdapter({
@@ -510,5 +616,21 @@ describe("backup restoration", () => {
     expect(storedMedia?.id).toBe(media.id);
     expect(storedMedia?.mimeType).toBe(media.mimeType);
     expect(await storedMedia?.blob.text()).toBe(await media.blob.text());
+  });
+
+  it("keeps this install's device identity when a backup is restored", async () => {
+    const adapter = createMemoryAdapter();
+    const deviceId = await getOrCreateDeviceId(adapter);
+
+    await importBackup(adapter, backupWith(), {
+      mode: "replace",
+      confirmReplace: true,
+    });
+
+    expect(await getOrCreateDeviceId(adapter)).toBe(deviceId);
+    expect(await adapter.count("syncState")).toBe(1);
+    expect((await adapter.get("syncState", SYNC_STATE_ID))?.deviceId).toBe(
+      deviceId,
+    );
   });
 });

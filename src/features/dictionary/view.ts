@@ -9,6 +9,7 @@ import type { ReferenceEntry } from "../../reference/search";
 import { referenceIndex, searchReferences } from "../../reference/search";
 import { el, link } from "../../ui/dom";
 import { createPage } from "../../ui/page";
+import { createPronouncer, type Pronouncer } from "../../ui/pronounce";
 
 function isCategory(value: string | undefined): value is ContentCategory {
   return (CONTENT_CATEGORIES as readonly string[]).includes(value ?? "");
@@ -18,11 +19,17 @@ function itemHref(collectionId: string, itemId: string): string {
   return `#/library/${encodeURIComponent(collectionId)}/item/${encodeURIComponent(itemId)}`;
 }
 
-function resultCard(entry: ReferenceEntry): HTMLElement {
+function resultCard(
+  entry: ReferenceEntry,
+  pronouncer: Pronouncer,
+): HTMLElement {
   return el("article", { className: "reference-result" }, [
     el("div", { className: "reference-result__heading" }, [
-      el("h2", { className: "reference-result__title" }, [
-        link(itemHref(entry.item.collectionId, entry.item.id), entry.primary),
+      el("div", { className: "reference-result__title-row" }, [
+        el("h2", { className: "reference-result__title" }, [
+          link(itemHref(entry.item.collectionId, entry.item.id), entry.primary),
+        ]),
+        pronouncer.button(entry.item, entry.primary),
       ]),
       el("span", {
         className: "reference-result__kind",
@@ -120,6 +127,8 @@ export function createDictionaryView(
     ...(category === undefined ? {} : { category }),
   });
 
+  const pronouncer = createPronouncer();
+
   const status = el("p", {
     className: "muted",
     text:
@@ -149,7 +158,9 @@ export function createDictionaryView(
       ]),
     );
   } else {
-    results.append(...result.entries.map(resultCard));
+    results.append(
+      ...result.entries.map((entry) => resultCard(entry, pronouncer)),
+    );
   }
   if (result.truncated) {
     results.append(
@@ -169,6 +180,6 @@ export function createDictionaryView(
     eyebrow: "Reference",
     title: "Local dictionary",
     intro: `Search your installed ${context.language.name} content. Everything runs on this device; no remote API is used.`,
-    children: [form, status, results, clear],
+    children: [pronouncer.notice, form, status, results, clear],
   });
 }

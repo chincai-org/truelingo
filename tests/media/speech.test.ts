@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSpeechController } from "../../src/media/speech";
+import {
+  createSpeechController,
+  sharedLocalSynth,
+} from "../../src/media/speech";
 
 class FakeUtterance {
   readonly text: string;
@@ -72,6 +75,10 @@ afterEach(() => {
 });
 
 describe("speech controller", () => {
+  it("reuses one offline engine for every view", () => {
+    expect(sharedLocalSynth()).toBe(sharedLocalSynth());
+  });
+
   it("reports unsupported when the API is missing", async () => {
     const controller = createSpeechController({
       synthesis: undefined,
@@ -182,6 +189,65 @@ describe("speech controller", () => {
       });
       await expect(controller.speak("あ", "ja")).rejects.toThrow(message);
     }
+  });
+
+  it("cancels device speech before the offline engine starts", async () => {
+    const local = {
+      available: true,
+      engine: "eSpeak NG (offline)",
+      speak: vi.fn(async () => {}),
+      cancel: vi.fn(),
+      dispose: vi.fn(),
+    };
+    const fake = fakeSynthesis({ voices: [japaneseVoice] });
+    const controller = createSpeechController({
+      synthesis: fake.synthesis,
+      Utterance,
+      local,
+      voiceTimeoutMs: 0,
+    });
+
+    await controller.speak("あ", "ja");
+
+    expect(fake.synthesis.cancel).toHaveBeenCalled();
+    expect(local.speak).toHaveBeenCalledWith("あ", "ja", 1);
+  });
+
+  it("rejects an interrupted device utterance as canceled", async () => {
+    const utterances: SpeechSynthesisUtterance[] = [];
+    const synthesis = {
+      getVoices: () => [japaneseVoice],
+      cancel: vi.fn(),
+      speak: vi.fn((utterance: SpeechSynthesisUtterance) => {
+        utterances.push(utterance);
+      }),
+    } as unknown as SpeechSynthesis;
+    const local = {
+      available: false,
+      engine: "eSpeak NG (offline)",
+      speak: vi.fn(),
+      cancel: vi.fn(),
+      dispose: vi.fn(),
+    };
+    const controller = createSpeechController({
+      synthesis,
+      Utterance,
+      local,
+      voiceTimeoutMs: 0,
+    });
+
+    const first = controller.speak("あ", "ja");
+    const firstRejects = expect(first).rejects.toMatchObject({
+      name: "AbortError",
+    });
+    await vi.waitFor(() => expect(utterances).toHaveLength(1));
+
+    const second = controller.speak("い", "ja");
+    await firstRejects;
+    await vi.waitFor(() => expect(utterances).toHaveLength(2));
+
+    utterances[1]?.onend?.({} as SpeechSynthesisEvent);
+    await expect(second).resolves.toBeUndefined();
   });
 
   it("does nothing for blank text", async () => {

@@ -68,11 +68,13 @@ Update the documentation when an approved architectural decision changes.
 - Supabase.
 - Firebase.
 - PostgreSQL.
-- Backend APIs.
-- Authentication providers.
+- TrueLingo-owned backend APIs.
+- Mandatory authentication providers.
 - Server-side rendering.
 - Mandatory cloud services.
 - AI APIs required for core functionality.
+
+Optional provider authentication and cloud storage are permitted only for synchronization.
 
 Do not introduce a UI framework simply because it is familiar.
 
@@ -96,18 +98,25 @@ Avoid building a custom UI framework. Extract reusable UI components only when t
 
 ### 4.2 Language-neutral core
 
-The application core must not contain assumptions specific to Japanese.
+The application core must not contain assumptions specific to Japanese or Russian.
 
 Japanese-specific behavior belongs inside the Japanese language module.
+
+Russian-specific behavior belongs inside the Russian language module.
 
 Examples:
 
 - Romaji conversion belongs to Japanese.
 - Kana normalization belongs to Japanese.
 - Kanji stroke-order handling belongs to Japanese.
+- Cyrillic case folding and stress-mark handling belong to Russian.
 - Language-specific grammar rules belong to their respective language modules.
 
-Do not assume every language has kanji, readings, or conjugation systems.
+Do not assume every language has kanji, kana, romaji, Cyrillic, transliteration, readings, declension, or conjugation.
+
+Do not assume all languages share the same writing system, pronunciation system, grammar model, or answer-normalization rules.
+
+New languages must be implementable by adding a language module without redesigning the shared learning engine.
 
 ### 4.3 Separate learning concepts
 
@@ -146,6 +155,34 @@ This permits the application to use:
 
 Do not scatter database calls throughout UI components.
 
+### 4.5 Optional synchronization
+
+Synchronization is optional and must never be required for normal application functionality.
+
+The application remains local-first.
+
+Rules:
+
+- Never introduce a TrueLingo-owned backend as a synchronization dependency.
+- Never require a mandatory account.
+- Support Google Drive, Dropbox, and WebDAV.
+- Keep provider-specific API and authentication code inside provider adapters.
+- Use a provider-independent synchronization engine.
+- Encrypt user data on the client before uploading it.
+- Never upload plaintext learning data through synchronization.
+- Never hardcode provider client secrets.
+- Never log plaintext authentication tokens, encryption keys, or sensitive learning data.
+- Use secure provider authentication and OAuth Authorization Code with PKCE where appropriate.
+- Ensure synchronization operations are idempotent.
+- Prevent duplicate review events.
+- Preserve review history.
+- Handle concurrent changes without silently overwriting valid user data.
+- Preserve queued changes while offline.
+- Never delete local data because synchronization failed or a provider was disconnected.
+- Do not assume background synchronization is guaranteed.
+- Keep manual synchronization available.
+- Keep `file://` local learning and manual backup/import functionality working.
+
 ## 5. Execution Environment Requirements
 
 ### 5.1 Standalone mode
@@ -162,6 +199,9 @@ Mandatory constraints:
 - Do not load mandatory external resources.
 - Do not use absolute asset paths.
 - Do not require environment variables.
+- Do not require cloud synchronization.
+
+Cloud synchronization may be unavailable under `file://`. Local learning, import, export, and manual backup/restore must still work.
 
 Bundle application JavaScript into a classic browser script.
 
@@ -224,8 +264,9 @@ All execution environments must use the same:
 - Content models.
 - UI behavior.
 - Import/export logic.
+- Synchronization engine.
 
-Only the build entry point, resource loading, and storage adapter may differ.
+Only the build entry point, resource loading, storage adapter, and provider adapter may differ.
 
 ## 6. Offline Requirements
 
@@ -394,6 +435,23 @@ Do not introduce overly permissive answer normalization.
 
 Two different Japanese words must not accidentally become equivalent.
 
+### Russian-specific rules
+
+Russian-specific normalization must be implemented in the Russian module.
+
+Be particularly careful with:
+
+- Cyrillic uppercase and lowercase letters.
+- `ё` and `е` folding for answer comparison.
+- Stress marks, which are display-only and must be stripped before speech and comparison.
+- Noun gender, grammatical cases, and declension.
+- Verb conjugation and grammatical aspect.
+- Adjective agreement and sentence construction.
+
+Do not apply romaji conversion, kana normalization, kanji handling, furigana, or Japanese conjugation rules to Russian.
+
+Do not introduce overly permissive answer normalization. Two different Russian words must not accidentally become equivalent.
+
 ## 9. Import and Export Requirements
 
 Support both:
@@ -542,6 +600,9 @@ Required testing areas:
 - Whitespace.
 - Invalid answers.
 - Language-specific rules.
+- Cyrillic uppercase and lowercase normalization.
+- Russian stress-mark stripping before comparison and speech.
+- Japanese long vowels, small tsu, dakuten, handakuten, and alternate readings.
 
 ### Scheduling
 
@@ -576,6 +637,18 @@ Required testing areas:
 - Missing media.
 - Unsupported versions.
 - Path traversal.
+
+### Synchronization
+
+- Interrupted uploads.
+- Expired or revoked authentication.
+- Repeated synchronization without duplicate review events.
+- Conflicting changes from two devices.
+- Provider disconnection without local data loss.
+- Offline queue retention and later synchronization.
+- Encryption round-trip, wrong-key rejection, and tampered payload rejection.
+- Manual synchronization remaining available without background execution.
+- `file://` local learning and manual backup/restore.
 
 ### Runtime
 
@@ -661,6 +734,6 @@ TrueLingo is a static, framework-free, offline-capable language-learning applica
 
 Do not compromise these requirements for implementation convenience.
 
-The language-neutral core, language-specific modules, declarative content, reusable exercise engine, and local-first persistence are the foundations of this project.
+The language-neutral core, language-specific modules, declarative content, reusable exercise engine, local-first persistence, and optional encrypted synchronization are the foundations of this project.
 
 All implementation decisions must preserve these foundations.

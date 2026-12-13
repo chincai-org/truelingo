@@ -36,7 +36,7 @@ describe("language registry", () => {
 });
 
 describe("Russian content", () => {
-  it("registers alphabet, numbers, and vocabulary", async () => {
+  it("registers alphabet, numbers, vocabulary, grammar, sentences, and reading", async () => {
     const result = await loadBuiltinContent();
     const ids = result.registry
       .list({ languageId: "ru" })
@@ -44,19 +44,48 @@ describe("Russian content", () => {
       .sort();
 
     expect(ids).toEqual([
+      "ru-grammar-core",
       "ru-numbers",
+      "ru-reading-core",
+      "ru-sentences-core",
+      "ru-vocabulary-a1",
+      "ru-vocabulary-a2",
       "ru-vocabulary-alphabet",
+      "ru-vocabulary-b1",
+      "ru-vocabulary-b2",
+      "ru-vocabulary-c1",
+      "ru-vocabulary-c2",
       "ru-vocabulary-core",
     ]);
   });
 
-  it("ships 33 letters, 21 numbers, and 155 words", async () => {
+  it("ships the full Russian course content", async () => {
     const result = await loadBuiltinContent();
     expect(result.registry.listItems("ru-vocabulary-alphabet")).toHaveLength(
       33,
     );
-    expect(result.registry.listItems("ru-numbers")).toHaveLength(21);
-    expect(result.registry.listItems("ru-vocabulary-core")).toHaveLength(155);
+    expect(result.registry.listItems("ru-numbers")).toHaveLength(39);
+    expect(result.registry.listItems("ru-vocabulary-core")).toHaveLength(526);
+    expect(result.registry.listItems("ru-grammar-core")).toHaveLength(45);
+    expect(result.registry.listItems("ru-sentences-core")).toHaveLength(120);
+    expect(result.registry.listItems("ru-reading-core")).toHaveLength(12);
+  });
+
+  it("ships CEFR vocabulary decks from A1 to C2", async () => {
+    const result = await loadBuiltinContent();
+    const expected: Readonly<Record<string, number>> = {
+      "ru-vocabulary-a1": 481,
+      "ru-vocabulary-a2": 478,
+      "ru-vocabulary-b1": 763,
+      "ru-vocabulary-b2": 1642,
+      "ru-vocabulary-c1": 1000,
+      "ru-vocabulary-c2": 1000,
+    };
+    for (const [collectionId, count] of Object.entries(expected)) {
+      const items = result.registry.listItems(collectionId);
+      expect(items).toHaveLength(count);
+      expect(items.every((item) => item.type === "vocabulary")).toBe(true);
+    }
   });
 
   it("marks every Russian item with the Russian language", async () => {

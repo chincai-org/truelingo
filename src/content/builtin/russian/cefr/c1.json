@@ -1,0 +1,4807 @@
+[
+  {
+    "word": "аванга́рд",
+    "meanings": ["advance-guard", "advanced guard", "van", "vanguard"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "авиа́ция",
+    "meanings": ["aviation", "aircraft"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "авиакомпа́ния",
+    "meanings": ["airline"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "академи́ческий",
+    "meanings": ["academic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "альтернати́ва",
+    "meanings": ["alternative"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "алья́нс",
+    "meanings": ["alliance", "union"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ана́лог",
+    "meanings": ["analogue"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "анали́тика",
+    "meanings": ["analytic geometry"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "аналоги́чный",
+    "meanings": ["analogous"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "аппара́т",
+    "meanings": ["machine", "machinery", "apparatus", "bodies"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "арсена́л",
+    "meanings": ["arsenal", "armoury", "a store", "stores"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "арти́стка",
+    "meanings": ["artiste", "actress"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "артилле́рия",
+    "meanings": ["artillery"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ассортиме́нт",
+    "meanings": ["assortment", "set"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ассоциа́ция",
+    "meanings": ["association"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "астро́лог",
+    "meanings": ["astrologer"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ата́ка",
+    "meanings": ["attack", "assault"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "атакова́ть",
+    "meanings": ["attack", "charge", "assault"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "аэродро́м",
+    "meanings": ["airfield", "aerodrome", "airdrome"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ба́ррель",
+    "meanings": ["barrel"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "бала́нс",
+    "meanings": ["balance", "balance-sheet", "pulpwood", "paper wood"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "бедро́",
+    "meanings": ["thigh", "hip", "leg", "round"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "бла́го",
+    "meanings": ["blessing", "boon", "good", "since"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "благода́рность",
+    "meanings": ["gratitude", "thanks"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "благополу́чие",
+    "meanings": ["prosperity", "well-being", "happiness"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "благоустро́йство",
+    "meanings": ["equipping with services and utilities", "improvement"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ближа́йший",
+    "meanings": ["nearest", "closest", "next"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "блоки́ровать",
+    "meanings": ["blockade", "block"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "бо́льший", "meanings": ["greater"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "бое́ц",
+    "meanings": ["fighting-man", "fighter", "man", "private"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "боево́й",
+    "meanings": ["fighting", "martial", "bellicose", "militant"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "боеприпа́сы",
+    "meanings": ["ammunition"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "борт",
+    "meanings": ["aboard", "side", "coat-breast", "lapel"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "брига́да",
+    "meanings": ["brigade", "team", "subdivision", "crew"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "бро́сить",
+    "meanings": ["to throw", "to send urgently", "to give up", "to quit"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "брони́рование",
+    "meanings": ["reservation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "бухга́лтер",
+    "meanings": ["book-keeper", "accountant"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "ве́дение",
+    "meanings": ["authority", "conducting"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ве́домство",
+    "meanings": ["department"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  { "word": "ве́то", "meanings": ["veto"], "partOfSpeech": ["noun", "neuter"] },
+  {
+    "word": "верхо́вный",
+    "meanings": ["supreme"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "вес",
+    "meanings": ["weight", "influence", "authority"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "весово́й",
+    "meanings": ["sold by weight", "sold loose"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "взаимоде́йствовать",
+    "meanings": ["interact", "act reciprocally", "co-operate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "взыска́ть",
+    "meanings": ["exact", "recover", "make answer"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "ви́дение",
+    "meanings": ["vision", "sight", "apparition", "phantom"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "викто́рия",
+    "meanings": ["pine strawberries"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "вина́",
+    "meanings": ["fault", "guilt"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "вице-президе́нт",
+    "meanings": ["vice-president"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "вмеша́тельство",
+    "meanings": ["interference", "intervention", "meddling"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "внедре́ние",
+    "meanings": ["inculcation", "intrusion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "внести́",
+    "meanings": ["bring in", "carry in", "pay in", "deposit"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "внешнеполити́ческий",
+    "meanings": ["foreign-policy", "of foreign policy"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "во́инский",
+    "meanings": ["military", "martial"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "вод",
+    "meanings": ["waters", "medicinal waters", "watering-place", "spa"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "водоём",
+    "meanings": ["reservoir"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "военкома́т",
+    "meanings": ["military registration and enlistment office"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "военнослу́жащий",
+    "meanings": ["serviceman"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "воз",
+    "meanings": ["cart", "cart-load", "cartful", "a heap"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "возвра́т",
+    "meanings": ["return", "repayment", "restitution", "reimbursement"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "возвраще́ние",
+    "meanings": ["return", "recurrence"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "возгора́ние",
+    "meanings": ["fire", "ignition"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "возде́йствие",
+    "meanings": ["influence"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "воздержа́ться",
+    "meanings": ["abstain", "refrain", "decline", "forbear"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вознагражде́ние",
+    "meanings": ["reward", "recompense", "remuneration", "fee"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "возни́кнуть",
+    "meanings": ["arise", "spring up", "crop up", "appear"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "возобнови́ть",
+    "meanings": ["renew", "resume", "recommence", "revive"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "волонтёр", "meanings": ["volunteer"], "partOfSpeech": ["noun"] },
+  {
+    "word": "вооруже́ние",
+    "meanings": ["arming", "armament", "arms", "equipment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "вооружённый",
+    "meanings": ["armed", "possessed", "in possession"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "воспале́ние",
+    "meanings": ["inflammation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "воспринима́ть",
+    "meanings": ["take", "perceive", "apprehend"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "восстановле́ние",
+    "meanings": ["restoration", "renewal", "reinstatement", "reduction"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "вра́жеский",
+    "meanings": ["enemy", "hostile"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "временно́й",
+    "meanings": ["temporal"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "встать",
+    "meanings": ["get up", "stand up", "rise"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "встре́тить", "meanings": ["meet"], "partOfSpeech": ["verb"] },
+  {
+    "word": "встре́титься",
+    "meanings": ["meet", "encounter", "see", "be found"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вступи́ть",
+    "meanings": ["enter", "march", "join", "start"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вторже́ние",
+    "meanings": ["invasion", "incursion", "encroachment", "intrusion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "въезд",
+    "meanings": ["entry", "enterance"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "вы́браться", "meanings": ["get out"], "partOfSpeech": ["verb"] },
+  {
+    "word": "вы́вести",
+    "meanings": ["take out", "lead out", "help out", "make go out"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́дать",
+    "meanings": ["to issue", "give out", "reveal", "give up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́делить",
+    "meanings": ["pick out", "choose", "single out", "allot"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́езд",
+    "meanings": ["departure", "exit", "egress", "turn-out"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "вы́жить", "meanings": ["survive"], "partOfSpeech": ["verb"] },
+  { "word": "вы́играть", "meanings": ["win", "gain"], "partOfSpeech": ["verb"] },
+  {
+    "word": "вы́пить",
+    "meanings": ["drink", "take a drink"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́плата",
+    "meanings": ["payment"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "вы́платить",
+    "meanings": ["pay", "pay off", "pay in full"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́полнить",
+    "meanings": ["implement", "fulfil", "carry out", "execute"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "вы́пустить", "meanings": ["let out"], "partOfSpeech": ["verb"] },
+  {
+    "word": "вы́разить",
+    "meanings": ["express", "convey", "voice", "give voice"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́расти",
+    "meanings": ["grow", "grow up", "increase"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́ручка",
+    "meanings": ["gain", "receipts", "earnings", "rescue"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "вы́ставка",
+    "meanings": ["exhibition", "show", "exposition", "display"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "вы́ступить",
+    "meanings": ["step forth", "step forward", "protrude", "jut out"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́ход",
+    "meanings": ["exit", "way out", "emergence", "withdrawal"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "вы́чет",
+    "meanings": ["deduction"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "вы́явить",
+    "meanings": ["expose", "unmask", "show up", "reveal"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "вы́яснить",
+    "meanings": ["find out", "find", "determine"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "выделе́ние",
+    "meanings": ["apportionment", "isolation", "secretion", "excretion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "выпла́чивать",
+    "meanings": ["pay", "pay off", "pay in full"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "выполне́ние",
+    "meanings": [
+      "implementation",
+      "fulfilment",
+      "carrying-out",
+      "accomplishment"
+    ],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "высокопоста́вленный",
+    "meanings": ["high", "of high rank", "of high standing"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "глоба́льный",
+    "meanings": ["global"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "го́рдость",
+    "meanings": ["pride"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "годово́й",
+    "meanings": ["annual", "yearly"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "головно́й",
+    "meanings": ["head", "encephalic", "cerebral", "leading"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "голосова́ние",
+    "meanings": ["voting", "poll"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "голосова́ть",
+    "meanings": ["vote", "put to the vote", "vote on", "hitch a lift"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "горожа́не",
+    "meanings": ["townspeople", "townsfolk"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "гороско́п",
+    "meanings": ["horoscope"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "гото́вность",
+    "meanings": ["readiness", "preparedness", "willingness"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "гра́фик",
+    "meanings": ["schedule", "graph", "diagram", "graphic artist"],
+    "partOfSpeech": ["noun"]
+  },
+  { "word": "грози́ть", "meanings": ["threaten"], "partOfSpeech": ["verb"] },
+  {
+    "word": "грузово́й",
+    "meanings": ["cargo", "freight"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "группиро́вка",
+    "meanings": ["grouping", "classification", "group", "alignment"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "гэс",
+    "meanings": ["hydroelectric power station"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "да́льность",
+    "meanings": ["distance", "range"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "дави́ть",
+    "meanings": ["press", "lie heavy", "crush", "squeeze"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "дви́гатель",
+    "meanings": ["motor", "engine", "mover"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "дворе́ц",
+    "meanings": ["palace"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "де́йствие",
+    "meanings": ["action", "operation", "effect", "activity"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "де́йствующий",
+    "meanings": ["active", "valid", "functioning"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "де́нежный",
+    "meanings": ["money", "monetary", "pecuniary"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "де́тская",
+    "meanings": ["child's room", "children's room"],
+    "partOfSpeech": ["noun"]
+  },
+  { "word": "деба́ты", "meanings": ["debate"], "partOfSpeech": ["noun"] },
+  {
+    "word": "департа́мент",
+    "meanings": ["department"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "деся́тка",
+    "meanings": ["ten", "ten-rouble note", "ten-oared boat"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "дието́лог",
+    "meanings": ["dietitian"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "диза́йн",
+    "meanings": ["design"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "дина́мика",
+    "meanings": ["dynamics", "the dynamic", "movement", "action"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "дина́мо",
+    "meanings": ["dynamo"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "диплома́т",
+    "meanings": ["diplomat", "diplomatist"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "дли́тельный",
+    "meanings": ["long", "protracted", "prolonged", "lingering"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "добра́ться", "meanings": ["reach"], "partOfSpeech": ["verb"] },
+  {
+    "word": "довести́",
+    "meanings": ["lead there", "lead", "accompany", "reduce"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "договори́ться",
+    "meanings": ["negotiate", "agree", "arrange matters", "make arrangements"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "договорённость",
+    "meanings": ["agreement", "understanding", "arrangement"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "дожда́ться",
+    "meanings": ["wait till", "end"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "дойти́",
+    "meanings": ["reach", "arrive", "get to", "amount"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "доказа́ть",
+    "meanings": ["prove", "demonstrate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "донести́",
+    "meanings": ["carry", "bring", "be able to carry as far as"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "дополне́ние",
+    "meanings": ["addition", "addendum", "supplement", "object"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "допусти́ть",
+    "meanings": ["allow", "permit", "let", "acknowledge"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "доста́вить",
+    "meanings": ["deliver", "supply", "furnish"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "досту́пность",
+    "meanings": [
+      "accessibility",
+      "availability",
+      "simplicity",
+      "approachability"
+    ],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "доце́нт",
+    "meanings": ["senior lecturer", "reader", "assistant professor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "дух",
+    "meanings": ["spirit", "courage", "heart", "breath"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "еди́нство",
+    "meanings": ["unity"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "жар",
+    "meanings": ["heat", "ardour", "fever", "embers"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "жела́ющий",
+    "meanings": ["one who wishes", "persons interested", "those who so desire"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "железа́",
+    "meanings": ["gland"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "жи́дкость",
+    "meanings": ["liquid", "fluid"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "жи́ла",
+    "meanings": ["tendon", "sinew", "vein", "lode"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "жи́тельство",
+    "meanings": ["residence", "stay", "sojourn"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "жи́ться",
+    "meanings": ["to be able to live"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "жюри́",
+    "meanings": ["judges", "adjudicators"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "за́ла",
+    "meanings": ["hall", "audience chamber", "reception-room"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "за́морозки",
+    "meanings": ["light frosts"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "за́пись",
+    "meanings": ["record", "writing down", "booking", "entry"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "за́пуск",
+    "meanings": ["launching"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "заблужде́ние",
+    "meanings": ["error", "delusion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "заболева́ние",
+    "meanings": ["disease", "illness", "falling ill", "contracting a disease"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "забра́ть",
+    "meanings": ["pick up", "collect"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "заведе́ние",
+    "meanings": ["institution", "establishment", "custom", "habit"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "заверше́ние",
+    "meanings": ["completion", "end"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "заверши́ть",
+    "meanings": ["complete", "conclude", "crown"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "завести́",
+    "meanings": ["to get", "acquire", "have"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "зави́симость",
+    "meanings": ["addiction"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "зада́ть",
+    "meanings": ["give", "set", "pose", "ask"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "задава́ть",
+    "meanings": ["to set", "assign", "to ask"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "задержа́ние",
+    "meanings": ["detention", "arrest"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "задержа́ть",
+    "meanings": ["detain", "delay", "keep", "arrest"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "задо́лженность",
+    "meanings": ["debts", "liabilities", "arrears"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "заду́маться",
+    "meanings": ["consider", "ponder", "wonder", "to be lost in thought"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "зае́хать",
+    "meanings": ["call in on the way", "get", "reach", "fetch"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "зака́зчик",
+    "meanings": ["customer", "client"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "заключи́ть", "meanings": ["sign up"], "partOfSpeech": ["verb"] },
+  {
+    "word": "заключённая",
+    "meanings": ["female prisoner", "female convict"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "заключённый",
+    "meanings": ["prisoner", "convict"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "зако́нчить",
+    "meanings": ["finish", "end"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "законода́тельство",
+    "meanings": ["legislation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "закры́тие",
+    "meanings": ["closing", "shutting", "close", "cover"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "закры́ть",
+    "meanings": ["shut", "close", "shut off", "turn off"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "зало́г",
+    "meanings": ["collateral", "deposit", "pledge", "security"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "заме́тить",
+    "meanings": ["notice", "note", "observe", "sight"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "замени́ть", "meanings": ["replace"], "partOfSpeech": ["verb"] },
+  {
+    "word": "зампре́д",
+    "meanings": ["vice chairman"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "занима́ть",
+    "meanings": ["to occupy", "take up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "заня́ться",
+    "meanings": ["set - busy oneself", "take up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "запа́с",
+    "meanings": ["stock", "supply", "reserve", "double seams"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "запере́ть",
+    "meanings": ["lock", "lock in", "close up", "bar"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "запо́лнить",
+    "meanings": ["fill", "pack"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "запрети́ть",
+    "meanings": ["forbid", "prohibit", "ban"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "запрещённый",
+    "meanings": ["foul"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "запро́с",
+    "meanings": ["inquiry", "overcharging", "Request"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "запро́сы",
+    "meanings": ["needs", "requirements"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "запуска́ть",
+    "meanings": ["launch", "neglect", "allow to deteriorate", "let slide"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "запусти́ть",
+    "meanings": ["launch", "neglect", "allow to deteriorate", "let slide"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "заслу́женный",
+    "meanings": ["deserved", "well-earned", "celebrated", "distinguished"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "заста́вить",
+    "meanings": ["force", "cram", "fill", "block up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "захва́т",
+    "meanings": ["seizure", "capture", "usurpation", "claw"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "захвати́ть",
+    "meanings": ["capture", "seize", "to bring along", "take along"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "защищённый",
+    "meanings": ["protected"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "заяви́ть",
+    "meanings": ["declare", "announce"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "заёмщик",
+    "meanings": ["borrower", "debtor"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "зва́ние",
+    "meanings": ["rank", "title", "status"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "звёздный",
+    "meanings": ["star", "sidereal", "starry", "starlit"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "здравоохране́ние",
+    "meanings": ["health protection", "public health"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "зени́т",
+    "meanings": ["zenith"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "зерно́",
+    "meanings": ["grain", "seed", "core", "kernel"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "злоумы́шленник",
+    "meanings": ["malefactor", "deliberate criminal"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "зна́чимость",
+    "meanings": ["meaningfulness", "significance", "importance"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "знамени́тость",
+    "meanings": ["celebrity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "значи́тельный",
+    "meanings": ["considerable", "sizeable", "substantial", "significant"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "зо́на",
+    "meanings": ["zone"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "и́збранный",
+    "meanings": ["select", "the elite"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "и́мпульс",
+    "meanings": ["impulse", "impetus", "urge", "pulse"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "игнори́ровать",
+    "meanings": ["ignore", "disregard"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "игро́к",
+    "meanings": ["player", "gambler"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "игрово́й", "meanings": ["playing"], "partOfSpeech": ["adjective"] },
+  { "word": "изба́виться", "meanings": ["get rid"], "partOfSpeech": ["verb"] },
+  { "word": "избега́ть", "meanings": ["avoid"], "partOfSpeech": ["verb"] },
+  {
+    "word": "избежа́ние",
+    "meanings": ["avoidance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  { "word": "измени́ться", "meanings": ["change"], "partOfSpeech": ["verb"] },
+  {
+    "word": "изучи́ть",
+    "meanings": ["study", "learn", "examine"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "импортёр",
+    "meanings": ["importer"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "инвестицио́нный",
+    "meanings": ["investment"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ино́й",
+    "meanings": ["different", "other", "some"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "интелле́кт",
+    "meanings": ["intellect"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "интенси́вность",
+    "meanings": ["intensity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "инфраструкту́ра",
+    "meanings": ["infrastructure", "framework", "support network"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "инциде́нт",
+    "meanings": ["incident"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "иск",
+    "meanings": ["action", "suit"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "исключи́ть",
+    "meanings": ["exclude", "except", "rule out", "eliminate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "иску́сство",
+    "meanings": ["art", "skill", "proficiency", "craftsmanship"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "исполне́ние",
+    "meanings": ["fulfilment", "execution", "discharge", "performance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "исполни́тель",
+    "meanings": ["executor", "performer"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "исполни́тельница",
+    "meanings": ["executor", "performer"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "исполни́тельный",
+    "meanings": ["executive", "industrious", "painstaking", "careful"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "испра́вить",
+    "meanings": ["correct", "repair", "mend", "reform"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "испы́тывать",
+    "meanings": ["try", "test", "put to the test", "experience"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "исхо́д",
+    "meanings": ["outcome", "result", "end"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ка́дровый",
+    "meanings": ["regular"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ка́мера",
+    "meanings": ["cell", "chamber", "bladder", "inner tube"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ка́нцлер",
+    "meanings": ["chancellor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "кадр",
+    "meanings": ["sequence", "still", "shot"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "капита́л",
+    "meanings": ["capital"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "капита́льный",
+    "meanings": ["capital"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "кварта́л",
+    "meanings": ["quarter", "block"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "кий", "meanings": ["cue"], "partOfSpeech": ["noun", "masculine"] },
+  {
+    "word": "кла́дбище",
+    "meanings": ["cemetery", "burial-ground", "graveyard", "church yard"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ко́да",
+    "meanings": ["code", "barcoded"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ко́декс",
+    "meanings": ["code", "codex"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ко́шки",
+    "meanings": ["cat-of-nine-tails"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "коали́ция",
+    "meanings": ["coalition"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "кома́ндование",
+    "meanings": ["command", "headquarters"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "кома́ндующий",
+    "meanings": ["commander"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "команди́р",
+    "meanings": ["commander", "commanding officer", "captain"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "коммента́рий",
+    "meanings": ["comment"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "комфо́рт",
+    "meanings": ["comfort"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "конта́кт",
+    "meanings": ["contact"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "конте́нт",
+    "meanings": ["content"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "конце́пция",
+    "meanings": ["conception", "idea"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "координа́тор",
+    "meanings": ["co-ordinator"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "корпора́ция",
+    "meanings": ["corporation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "косну́ться",
+    "meanings": ["touch", "concern", "apply"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "край",
+    "meanings": ["border", "edge", "brim", "brink"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "кремль",
+    "meanings": ["citadel", "the Kremlin"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "крупне́йший",
+    "meanings": ["largest", "biggest"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "круше́ние",
+    "meanings": ["wreck", "ruin", "downfall"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ку́бок",
+    "meanings": ["goblet", "bowl", "beaker", "cup"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ла́герь",
+    "meanings": ["camp"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ле́ди",
+    "meanings": ["lady"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ле́нта",
+    "meanings": ["ribbon", "fillet", "band", "tape"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "леса́",
+    "meanings": ["scaffold", "falsework", "fishing-line"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ли́дерство",
+    "meanings": ["leadership", "the lead"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "лими́т",
+    "meanings": ["limit"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "лично́й",
+    "meanings": ["face", "facial"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "лише́ние",
+    "meanings": ["deprivation", "privation", "hardship"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "лиши́ть",
+    "meanings": ["deprive", "rob", "bereave"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "лишённый",
+    "meanings": ["void", "lacking"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "лу́чший",
+    "meanings": ["better", "best", "the best", "the better"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "лука́",
+    "meanings": ["pommel", "bend"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "лёгкое",
+    "meanings": ["lung", "lights"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "лёгкость",
+    "meanings": ["lightness", "easiness"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ма́ксима",
+    "meanings": ["maxim"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ма́лый",
+    "meanings": ["small", "the little", "fellow", "boy"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ма́ска",
+    "meanings": ["mask", "deathmask"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ма́сса",
+    "meanings": ["mass", "paste", "a lot", "lots"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ма́ссы",
+    "meanings": ["the masses"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "макия́ж",
+    "meanings": ["make-up"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "максима́льный",
+    "meanings": ["maximum", "highest possible"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "марафо́н",
+    "meanings": ["marathon"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "мари́на",
+    "meanings": ["sea-scape", "sea-piece", "marine"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "мастерство́",
+    "meanings": ["handicraft", "trade", "skill", "craftsmanship"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "масшта́бный",
+    "meanings": ["large scale", "extensive"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ме́дик",
+    "meanings": ["medical man", "doctor", "physician", "medical student"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ме́ра",
+    "meanings": ["measure", "step"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "медици́нский",
+    "meanings": ["medical"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "меню́",
+    "meanings": ["menu", "bill of fare"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  { "word": "мере́ть", "meanings": ["die", "perish"], "partOfSpeech": ["verb"] },
+  {
+    "word": "механи́зм",
+    "meanings": ["mechanism", "gear", "machinery"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ми́ссия",
+    "meanings": ["mission", "legation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "миллиарде́р",
+    "meanings": ["billionaire"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "миллио́н",
+    "meanings": ["million"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "миномёт",
+    "meanings": ["mortar", "trench mortar"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "митрополи́т",
+    "meanings": ["metropolitan"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "миф",
+    "meanings": ["myth"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "мо́дуль",
+    "meanings": ["modulus", "module"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "мо́щность",
+    "meanings": ["power", "capacity", "horse-power", "output"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "мобилиза́ция",
+    "meanings": ["mobilization"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "мобилизова́ть",
+    "meanings": ["mobilize", "raise", "enlist the efforts"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "модерниза́ция",
+    "meanings": ["modernization"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "молодые",
+    "meanings": ["the newly-married couple", "newly-weds"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "молодёжный",
+    "meanings": ["youth"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "монта́ж",
+    "meanings": ["assembling", "mounting", "erection", "installing"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "моше́нничество",
+    "meanings": ["swindle", "fraud", "cheating"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "музыка́льный",
+    "meanings": ["musical"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "набо́р",
+    "meanings": ["kit", "set", "assortment", "recruitment"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "набра́ть",
+    "meanings": ["dial", "gain", "accumulate", "put on"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "навреди́ть",
+    "meanings": ["hurt", "harm", "damage"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "награждённый",
+    "meanings": ["recipient"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "нагру́зка",
+    "meanings": ["loading", "load"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "надёжность",
+    "meanings": ["reliability", "trustworthiness"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "надёжный",
+    "meanings": ["reliable", "dependable", "trustworthy", "trusty"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "назва́ть", "meanings": ["name", "call"], "partOfSpeech": ["verb"] },
+  {
+    "word": "назначе́ние",
+    "meanings": ["fixing", "setting", "appointment", "assignment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "наибо́льший",
+    "meanings": ["the greatest", "the largest"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "нала́дить",
+    "meanings": ["put right", "adjust", "regulate", "repair"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "нали́чные",
+    "meanings": ["cash"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "налёт",
+    "meanings": ["raid", "robbery", "thin coating", "film"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "нанести́",
+    "meanings": ["inflict", "deal", "apply", "put-on"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "наноси́ть",
+    "meanings": ["inflict", "deal", "apply", "pay"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "напада́ющий",
+    "meanings": ["forward"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "нападе́ние",
+    "meanings": ["attack", "assault", "aggression", "forwards"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "напо́мнить",
+    "meanings": ["remind", "resemble"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "напра́вить",
+    "meanings": ["direct", "turn", "aim", "level"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "направля́ть",
+    "meanings": ["direct", "turn", "aim", "level"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "напряжённость",
+    "meanings": ["tensity", "tenseness", "tension"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "нара́щивать",
+    "meanings": ["grow", "develop", "lengthen", "augment"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "нарасти́ть",
+    "meanings": ["grow", "develop", "lengthen", "augment"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "наря́д",
+    "meanings": ["outfit", "costume", "attire", "apparel"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "населённый",
+    "meanings": ["populated"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "наслади́ться", "meanings": ["enjoy"], "partOfSpeech": ["verb"] },
+  {
+    "word": "наслажда́ться",
+    "meanings": ["revel", "enjoy"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "насле́дие",
+    "meanings": ["legacy", "heritage"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "настро́ить",
+    "meanings": ["tune", "tune up", "tune in", "adjust"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "научи́ться", "meanings": ["learn"], "partOfSpeech": ["verb"] },
+  { "word": "нача́ться", "meanings": ["begin"], "partOfSpeech": ["verb"] },
+  {
+    "word": "наёмник",
+    "meanings": ["hireling", "mercenary", "free lance"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "недви́жимость",
+    "meanings": ["property", "real estate", "realty"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "недово́льство",
+    "meanings": ["dissatisfaction", "discontent", "displeasure", "resentment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "неизве́стный",
+    "meanings": ["unknown"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "немо́й",
+    "meanings": ["dumb", "mute"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "неопределённость",
+    "meanings": ["uncertainty"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "непросто́й",
+    "meanings": ["not easy"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "нехва́тка",
+    "meanings": ["shortage"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "никако́й",
+    "meanings": ["no...at all", "no...whatsoever", "none"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "но́рма",
+    "meanings": ["standard", "norm", "rate", "quota"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "о́вощи",
+    "meanings": ["vegetables"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "о́тдых",
+    "meanings": ["rest", "relaxation"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "о́трасль",
+    "meanings": ["field of industry"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "облегчи́ть",
+    "meanings": ["facilitate", "lighten", "ease", "relieve"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "обнару́жить",
+    "meanings": ["discover", "find out", "find", "detect"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "обнови́ть", "meanings": ["update"], "partOfSpeech": ["verb"] },
+  {
+    "word": "обновле́ние",
+    "meanings": ["renewal", "renovation", "update"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "обойти́",
+    "meanings": ["go around", "travel around", "get around", "evade"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "обойти́сь",
+    "meanings": ["do without", "cost", "treat"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "оборо́т",
+    "meanings": ["turn", "revolution", "rotation", "turnover"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "обрести́",
+    "meanings": ["find", "realize"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "обсле́дование",
+    "meanings": ["inspection", "inquiry", "investigation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "обслу́живать",
+    "meanings": ["attend", "serve", "supply", "cater"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "обстре́л",
+    "meanings": ["firing", "fire"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "обсуди́ть",
+    "meanings": ["discuss", "talk over"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "обсужде́ние",
+    "meanings": ["discussion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "обхо́д",
+    "meanings": ["round", "roundabout way", "turning movement", "evasion"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "объедини́ть",
+    "meanings": ["unite", "consolidate", "amalgamate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "объединённый",
+    "meanings": ["united", "amalgamated"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "объяви́ть",
+    "meanings": ["to declare", "to announce"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "объясни́ть",
+    "meanings": ["explain", "account"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "объёмный",
+    "meanings": ["voluminous"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ограни́чить",
+    "meanings": ["limit", "restrict"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "одноимённый",
+    "meanings": ["of the same name"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ожида́ть",
+    "meanings": ["expect", "anticipate", "await"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "означа́ть",
+    "meanings": ["mean", "signify", "stand"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "оказа́ние",
+    "meanings": ["rendering"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "оказа́ть",
+    "meanings": ["render", "show"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "оказа́ться",
+    "meanings": ["to turn out to be", "to be found to be"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "окруже́ние",
+    "meanings": ["environment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "опера́тор",
+    "meanings": ["operator", "operative", "surgeon", "space flight controller"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "опла́та",
+    "meanings": ["payment", "pay", "remuneration"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "оплати́ть",
+    "meanings": ["pay", "repay", "return"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "определённый",
+    "meanings": ["specific"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "опро́с",
+    "meanings": ["survey", "poll", "questioning"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "оре́шник",
+    "meanings": ["nut-tree", "hazel", "hazel-grove"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "оса́дки",
+    "meanings": ["precipitation", "rainfall"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "осведомлённость",
+    "meanings": ["knowledge", "possession of information"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "осво́ить",
+    "meanings": ["master", "assimilate", "cope"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "освободи́ть",
+    "meanings": ["free", "liberate", "emancipate", "set free"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "освобожде́ние",
+    "meanings": ["liberation", "emancipation", "release", "discharge"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "осмо́тр",
+    "meanings": ["examination", "inspection", "survey"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "оснащённый",
+    "meanings": ["equipped", "rigged"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "осознава́ть", "meanings": ["realize"], "partOfSpeech": ["verb"] },
+  { "word": "оста́нки", "meanings": ["remains"], "partOfSpeech": ["noun"] },
+  {
+    "word": "оста́ться",
+    "meanings": ["remain", "stay", "be left"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "останови́ться",
+    "meanings": ["to stop", "stay"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "осуждённый",
+    "meanings": ["convict", "convicted person"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "осуществи́ть",
+    "meanings": ["carry out", "realize", "bring about", "fulfil"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "отбо́р",
+    "meanings": ["selection"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "отдалённый",
+    "meanings": ["remote", "distant"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "отде́л",
+    "meanings": ["department", "section"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "отде́льный",
+    "meanings": ["separated", "detached", "independent"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "отдохну́ть",
+    "meanings": ["rest", "be resting", "be on holiday"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "оте́ль",
+    "meanings": ["hotel"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "отложи́ть",
+    "meanings": ["set aside", "postpone", "delay", "put off"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "отмени́ть", "meanings": ["cancel"], "partOfSpeech": ["verb"] },
+  {
+    "word": "отойти́",
+    "meanings": ["to go away", "go aside", "move away", "move aside"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "отпра́виться",
+    "meanings": ["start", "leave", "depart", "go"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "отсле́живать",
+    "meanings": ["track", "trace", "track down"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "отчётность",
+    "meanings": ["book-keeping", "accounts"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "отчётный",
+    "meanings": ["report", "current", "accountable"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "отёк",
+    "meanings": ["oedema"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "офо́рмить",
+    "meanings": ["mount", "put into shape", "get up", "design"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "оце́нка",
+    "meanings": ["grade"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "очи́стить",
+    "meanings": ["clean", "cleanse", "clear", "free"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "па́мятник",
+    "meanings": ["monument", "memorial", "tombstone", "statue"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "па́рень",
+    "meanings": ["boy", "guy", "fellow", "lad"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "па́рка",
+    "meanings": ["steaming", "parka"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "парламента́рий",
+    "meanings": ["parliamentarian"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "партнёр", "meanings": ["partner"], "partOfSpeech": ["noun"] },
+  {
+    "word": "пацие́нт",
+    "meanings": ["patient"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пена́льти",
+    "meanings": ["eleven-metre penalty kick"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пенсионе́р",
+    "meanings": ["pensioner", "متقاعد"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пенсионе́рка",
+    "meanings": ["pensioner"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "пере́даваться",
+    "meanings": ["be inherited", "go over"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "передвига́ться",
+    "meanings": ["move", "shift", "travel"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "передово́й",
+    "meanings": ["foremost", "headmost", "forward", "advanced"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "пережи́ть", "meanings": ["survive"], "partOfSpeech": ["verb"] },
+  {
+    "word": "перейти́",
+    "meanings": ["get across", "get over", "cross", "get"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "перелёт",
+    "meanings": ["transmigration", "flight", "shot over the target"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "переме́нная",
+    "meanings": ["variable"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "пересе́чь",
+    "meanings": ["cross", "traverse", "intersect", "cut"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "переселе́нец",
+    "meanings": ["migrant", "migrator", "settler", "immigrant"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пересмотре́ть",
+    "meanings": ["rewatch", "reconsider", "rethink", "review"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "перехо́д",
+    "meanings": ["passage", "transition", "change", "crossing"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "персона́л",
+    "meanings": ["personnel", "staff"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пик",
+    "meanings": ["peak", "pinnacle"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пило́т",
+    "meanings": ["pilot"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пита́ние",
+    "meanings": ["nourishment", "nutrition", "food", "supply"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "питьево́й",
+    "meanings": ["drinkable"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "пищево́й", "meanings": ["food"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "пла́та",
+    "meanings": ["pay", "fee", "card", "cardboard"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "плани́рование",
+    "meanings": ["planning", "glide", "gliding"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "платфо́рма",
+    "meanings": ["platform", "goods truck", "flatcar"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "платёж",
+    "meanings": ["payment"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "платёжный", "meanings": ["pay"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "площа́дка",
+    "meanings": ["ground", "landing", "platform", "the end of the corridor"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "по́иск",
+    "meanings": ["search", "raid", "trench-raid", "sweep"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "по́иски",
+    "meanings": ["search"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "по́лка",
+    "meanings": ["shelf", "berth", "weeding"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "по́лый",
+    "meanings": ["hollow", "cored"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "по́льзователь",
+    "meanings": ["user"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "по́яс",
+    "meanings": ["belt", "girdle", "sash", "waistband"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "победи́тель",
+    "meanings": ["winner", "victor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "победи́ть",
+    "meanings": ["win", "triumph", "prevail", "defeat"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "повле́чь",
+    "meanings": ["entail", "bring about"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "повреди́ть",
+    "meanings": ["to damage", "injure", "hurt"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "повтори́ть",
+    "meanings": ["repeat", "reiterate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "пода́ча",
+    "meanings": ["giving", "presenting", "feed", "feeding"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "подвести́",
+    "meanings": ["υπονομεύει bring", "place", "let down", "do an ill"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подгото́виться",
+    "meanings": ["prepare", "get ready"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подже́чь",
+    "meanings": ["set fire", "set on fire", "burn slightly"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подня́ть",
+    "meanings": ["lift", "raise", "lift up", "heave"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подня́ться",
+    "meanings": ["to climb", "come up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подо́бный",
+    "meanings": ["similar", "like", "such as"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "подобра́ть",
+    "meanings": ["pick up", "tuck up", "sort out", "select"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "подожда́ть", "meanings": ["wait"], "partOfSpeech": ["verb"] },
+  {
+    "word": "подозрева́емый",
+    "meanings": ["suspected", "suspect"],
+    "partOfSpeech": ["noun"]
+  },
+  { "word": "подойти́", "meanings": ["approach"], "partOfSpeech": ["verb"] },
+  {
+    "word": "подорва́ть",
+    "meanings": ["undermine", "sap", "blow up", "blast"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подписа́ние",
+    "meanings": ["signing"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "подписа́ть",
+    "meanings": ["sign", "add", "subscribe"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подразделе́ние",
+    "meanings": ["subdivision", "sub-unit", "element"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "подря́дчик",
+    "meanings": ["contractor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "подсчёт",
+    "meanings": ["calculation"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "подтверди́ть",
+    "meanings": ["confirm", "corroborate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подтвержде́ние",
+    "meanings": ["confirmation", "corroboration"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "подчеркну́ть",
+    "meanings": ["underline", "underscore", "emphasize", "accentuate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "подчинённый",
+    "meanings": ["under", "under the command of", "subordinate"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "подчёркивать",
+    "meanings": ["underline", "underscore", "emphasize", "accentuate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "поеди́нок",
+    "meanings": ["duel", "single combat"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "позво́лить",
+    "meanings": ["allow", "permit"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "пока́з",
+    "meanings": ["show", "demonstration"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "поки́нуть",
+    "meanings": ["leave", "abandon", "desert", "forsake"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "покида́ть",
+    "meanings": ["leave", "abandon", "desert", "forsake"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "покры́тие",
+    "meanings": ["covering", "coating", "discharge", "payment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "покуше́ние",
+    "meanings": ["attempt", "encroachment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "пола́",
+    "meanings": ["skirt", "flap", "lap"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "полго́да",
+    "meanings": ["half a year", "six months"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "положи́ть",
+    "meanings": ["lay", "put", "place"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "полуго́дие",
+    "meanings": ["half-year", "six months"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "полузащи́тник",
+    "meanings": ["half-back"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "полуфина́л",
+    "meanings": ["semi-final"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "помо́щник",
+    "meanings": ["assistant", "help", "helper"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "поня́тие",
+    "meanings": ["idea", "notion", "conception", "concept"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "пообща́ться",
+    "meanings": ["communicate", "interact"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "попада́ние",
+    "meanings": ["hit"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "популя́рность",
+    "meanings": ["popularity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "порабо́тать",
+    "meanings": ["work", "do some work"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "поро́г",
+    "meanings": ["threshold", "rapids", "doorstep"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "порта́л",
+    "meanings": ["portal", "gantry"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "поруче́ние",
+    "meanings": ["commission", "errand", "assignment", "mission"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "посети́ть",
+    "meanings": ["visit", "attend"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "посеще́ние",
+    "meanings": ["visit", "visitation", "attendance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "посла́ние",
+    "meanings": ["message", "epistle"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "посо́бие",
+    "meanings": ["grant", "allowance", "grant-in-aid", "gratuity"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "поставленный",
+    "meanings": ["posed", "raised", "set"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "поставля́ть",
+    "meanings": ["supply", "purvey"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "постановле́ние",
+    "meanings": ["decision", "resolution", "decree", "enactment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "пострада́вший",
+    "meanings": ["injured", "victim"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "постро́ить",
+    "meanings": ["build", "construct"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "поступи́ть",
+    "meanings": ["enter", "join", "matriculate", "enroll"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "посёлок",
+    "meanings": ["settlement", "small town", "large village"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "поте́ря",
+    "meanings": ["loss", "waste", "losses"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "потепле́ние",
+    "meanings": ["rise in temperature", "getting warmer"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "потерпе́вший",
+    "meanings": ["injured", "victim"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "потребле́ние",
+    "meanings": ["consumption", "use"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "поуча́ствовать",
+    "meanings": ["to participate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "похуде́ть",
+    "meanings": ["lose weight", "grow thin"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "почу́вствовать",
+    "meanings": ["feel", "have a sensation", "sense"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "появи́ться",
+    "meanings": ["appear", "show up", "emerge"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "появле́ние",
+    "meanings": ["appearance", "apparition"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "пра́вильный",
+    "meanings": ["correct", "true", "regular", "proper"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "пра́здничный",
+    "meanings": ["holiday", "festal", "festive"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "правово́й", "meanings": ["legal"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "пребыва́ние",
+    "meanings": ["stay", "sojourn"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "преврати́ть",
+    "meanings": ["turn", "convert", "transmute", "reduce"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "превыша́ть", "meanings": ["exceed"], "partOfSpeech": ["verb"] },
+  {
+    "word": "превыше́ние",
+    "meanings": ["exceeding", "excess"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "предоставле́ние",
+    "meanings": ["assignment", "allotment", "placing at disposal"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "предоставля́ть",
+    "meanings": ["let", "give", "grant", "provide"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "предположи́ть",
+    "meanings": ["suppose", "conjecture", "surmise", "assume"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "предпочте́ние",
+    "meanings": ["preference", "predilection"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "предпринима́тель",
+    "meanings": ["entrepreneur", "businessman"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "предприня́ть",
+    "meanings": ["undertake"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "представи́тельство",
+    "meanings": ["representation", "election", "sending of representatives"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "представле́ние",
+    "meanings": ["presentation", "handing-in", "performance", "idea"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "представля́ть",
+    "meanings": ["represent", "imagine"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "предупрежде́ние",
+    "meanings": ["notice", "warning", "prevention"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "предыду́щий",
+    "meanings": ["previous", "preceding", "the foregoing"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "прекраще́ние",
+    "meanings": ["stopping", "cessation", "ceasing", "discontinuance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "премье́р",
+    "meanings": ["prime minister", "premier", "leading actor", "leading man"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "премье́ра",
+    "meanings": ["premiere", "new production"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "преодоле́ть",
+    "meanings": ["overcome", "get the better", "get over", "surmount"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "преступле́ние",
+    "meanings": ["crime", "offence", "felony"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "претендова́ть",
+    "meanings": ["pretend", "lay claim", "aspire", "put in a claim"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "при́знак",
+    "meanings": ["sign", "indication"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "при́нцип",
+    "meanings": ["principle"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "приве́рженность",
+    "meanings": ["adherence", "devotion", "fidelity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "привезти́", "meanings": ["bring"], "partOfSpeech": ["verb"] },
+  {
+    "word": "привлече́ние",
+    "meanings": ["attraction"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "приглаше́ние",
+    "meanings": ["invitation", "invitation card", "offer"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "пригото́вить",
+    "meanings": ["prepare", "make ready", "train", "cook"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "придава́ть",
+    "meanings": ["attribute", "attach", "assign", "give"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "приде́рживаться",
+    "meanings": ["hold", "keep", "stick", "confine oneself"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "придти́сь",
+    "meanings": ["to fit", "fall", "have to"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "прие́хать",
+    "meanings": ["arrive", "come"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "приз",
+    "meanings": ["prize"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "призна́ть", "meanings": ["admit"], "partOfSpeech": ["verb"] },
+  { "word": "признава́ть", "meanings": ["admit"], "partOfSpeech": ["verb"] },
+  {
+    "word": "признава́ться",
+    "meanings": ["confess", "admit"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "призы́в",
+    "meanings": ["call", "appeal", "slogan", "levy"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "призёр",
+    "meanings": ["prize-winner", "prizeman"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "прийти́сь",
+    "meanings": ["have to", "to come"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "прика́з",
+    "meanings": ["order", "command", "department", "office"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "приложи́ть",
+    "meanings": ["put", "invest", "spend"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "примене́ние",
+    "meanings": ["application", "use"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "примени́ть",
+    "meanings": ["apply", "employ", "start using", "put"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "применя́ться",
+    "meanings": ["adapt oneself", "conform"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "приня́тие",
+    "meanings": ["adoption", "acceptance", "approval", "passage"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "приобрете́ние",
+    "meanings": ["acquisition", "purchase", "gain", "bargain"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "приорите́т",
+    "meanings": ["priority"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "приостанови́ть",
+    "meanings": ["hold up", "stop", "call a halt", "check"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "приро́ст",
+    "meanings": ["increase", "accretion"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "присоедини́ться", "meanings": ["join"], "partOfSpeech": ["verb"] },
+  {
+    "word": "приступи́ть",
+    "meanings": ["set about", "start", "proceed", "to begin"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "прису́тствие",
+    "meanings": ["presence", "office"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "прису́тствовать",
+    "meanings": ["be present", "assist", "attend"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "прича́стность",
+    "meanings": ["participation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "причёска",
+    "meanings": ["haircut", "coiffure", "hair style", "hair-do"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "приёмный",
+    "meanings": ["receiving", "reception", "foster", "adoptive"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "про́шлое",
+    "meanings": ["the past"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "прове́рка",
+    "meanings": ["check-up", "control", "examination"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "проводи́ться", "meanings": ["hold"], "partOfSpeech": ["verb"] },
+  { "word": "проголосова́ть", "meanings": ["vote"], "partOfSpeech": ["verb"] },
+  {
+    "word": "продава́ться",
+    "meanings": ["sell oneself"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продви́нуться",
+    "meanings": ["to advance", "to move forward"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продвига́ть",
+    "meanings": ["move", "push", "promote", "further"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продвига́ться",
+    "meanings": ["advance", "move", "push", "forge ahead"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продвиже́ние",
+    "meanings": ["advancement", "progress", "advance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "продемонстри́ровать",
+    "meanings": ["show", "display", "demonstrate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продли́ть",
+    "meanings": ["prolong", "extend"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продо́лжить",
+    "meanings": ["continue", "go on", "proceed", "keep on"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "продолже́ние",
+    "meanings": ["continuation", "sequel", "prolongation", "extension"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "продолжи́тельность",
+    "meanings": ["duration"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "проду́кция",
+    "meanings": ["production", "produce", "output"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "прое́зд",
+    "meanings": ["journey", "passage", "thoroughfare"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "прожива́ние",
+    "meanings": ["living"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "произвести́",
+    "meanings": ["produce", "execute", "carry out", "implement"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "производи́тель",
+    "meanings": ["producer", "sire", "stud-horse", "bull"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "производи́тельность",
+    "meanings": ["performance"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "произойти́",
+    "meanings": ["happen", "occur", "take place", "be going on"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "происходя́щее",
+    "meanings": ["what is going on", "happening"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "происше́ствие",
+    "meanings": ["incident", "event", "accident"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "прокуро́р",
+    "meanings": ["public prosecutor", "procurator"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "пропага́нда",
+    "meanings": ["information", "teaching", "propaganda", "popularization"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "пропусти́ть", "meanings": ["skip"], "partOfSpeech": ["verb"] },
+  {
+    "word": "проры́в",
+    "meanings": ["break", "break-through", "breach", "hitch"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "просмотре́ть",
+    "meanings": ["overlook", "miss"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "проспе́кт",
+    "meanings": ["avenue", "prospectus", "booklet", "folder"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "противостоя́ние",
+    "meanings": ["opposition"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "противостоя́ть",
+    "meanings": ["resist", "withstand", "be opposed", "oppose"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "протоко́л",
+    "meanings": [
+      "report",
+      "record of proceedings",
+      "record of evidence",
+      "proceedings"
+    ],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "протяжённость",
+    "meanings": ["extent", "length"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "профессиона́льный",
+    "meanings": ["professional"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "процеду́ра",
+    "meanings": ["procedure", "treatment"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "прояви́ть",
+    "meanings": ["show", "display", "manifest", "reveal"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "проявля́ть",
+    "meanings": ["show", "display", "manifest", "reveal"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "пряма́я",
+    "meanings": ["straight line", "straight"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "путёвка",
+    "meanings": ["voucher", "schedule of duties"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "пя́тый", "meanings": ["fifth"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "ра́да",
+    "meanings": ["glad"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ра́дио",
+    "meanings": ["radio", "radio set", "wireless"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ра́ка",
+    "meanings": ["shrine"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ра́унд",
+    "meanings": ["round"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "рабо́тник",
+    "meanings": ["worker", "farm-hand"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "рабо́тодатель",
+    "meanings": ["employer"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "разбира́ться",
+    "meanings": ["manage", "deal", "come apart", "unpack"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "разве́дка",
+    "meanings": [
+      "secret service",
+      "intelligence service",
+      "intelligence",
+      "reconnaissance"
+    ],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "развёрнутый",
+    "meanings": ["unfolded", "extensive", "large-scale", "full-scale"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "развёртывание",
+    "meanings": ["unrolling", "unwinding", "unfolding", "unwrapping"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "разде́л",
+    "meanings": ["division", "partition", "allotment", "section"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "раздели́ть", "meanings": ["divide"], "partOfSpeech": ["verb"] },
+  {
+    "word": "размести́ть",
+    "meanings": ["post", "place", "put", "accommodate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "размеща́ть",
+    "meanings": ["place", "put", "accommodate", "house"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "размеще́ние",
+    "meanings": ["placing", "accommodation", "investment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "разобра́ть",
+    "meanings": ["disassemble", "dismantle", "take to pieces", "pull down"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "разобра́ться",
+    "meanings": ["figure it out"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "разрабо́тать",
+    "meanings": ["design", "develop", "devise", "draw up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "разрабо́тка",
+    "meanings": ["cultivation", "working", "exploitation", "mine workings"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "разреше́ние",
+    "meanings": ["permission", "permit", "authorization", "licence"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "разреши́ть",
+    "meanings": ["allow", "permit", "authorize", "resolve"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "разрешённый",
+    "meanings": ["permitted", "allowed"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "разры́в",
+    "meanings": ["break", "gap", "rupture of blood-vessel", "burst"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "райо́нный",
+    "meanings": ["district", "area"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "раке́та",
+    "meanings": ["rocket", "missile", "flare", "hydrofoil"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "раке́тный", "meanings": ["rocket"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "ране́ние",
+    "meanings": ["wounding", "wound", "injury"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "раскры́ть",
+    "meanings": ["open", "expose", "reveal", "disclose"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "раскрыва́ть",
+    "meanings": ["open", "expose", "reveal", "disclose"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "расположе́ние",
+    "meanings": ["disposition", "arrangement", "situation", "location"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "распоряже́ние",
+    "meanings": ["order", "instruction", "direction", "decree"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "распростране́ние",
+    "meanings": ["spreading", "diffusion", "dissemination"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "распространя́ться",
+    "meanings": ["spread", "enlarge", "expatiate", "dilate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "распространённый",
+    "meanings": ["widespread"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "рассмотре́ние",
+    "meanings": ["examination", "consideration", "scrutiny", "discussion"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "рассмотре́ть",
+    "meanings": ["examine", "consider"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "расстоя́ние",
+    "meanings": ["distance", "space"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "рассчи́тывать",
+    "meanings": ["count on", "rely on", "expect", "calculate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "расте́ние",
+    "meanings": ["plant"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "расчёт",
+    "meanings": [
+      "calculation",
+      "estimate",
+      "settlement of accounts",
+      "payment"
+    ],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "расчётный",
+    "meanings": ["rated", "calculated", "designed", "design"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "расши́рить", "meanings": ["extend"], "partOfSpeech": ["verb"] },
+  {
+    "word": "расшире́ние",
+    "meanings": ["broadening", "expansion", "dilation", "distension"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "расширя́ть",
+    "meanings": ["widen", "broaden", "increase", "enlarge"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "рацио́н",
+    "meanings": ["ration", "food allowance"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ре́йтинг",
+    "meanings": ["rating", "value", "ranking"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "реа́кция",
+    "meanings": ["reaction"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "реа́льность",
+    "meanings": ["reality"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "реа́льный",
+    "meanings": ["real", "realizable", "practicable", "workable"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "реаги́ровать",
+    "meanings": ["react", "respond"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "реализа́ция",
+    "meanings": ["realization", "sale"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "реализова́ть",
+    "meanings": ["realize", "sell"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "региона́льный",
+    "meanings": ["regional"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "регистра́ция",
+    "meanings": ["registration"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "регуля́тор",
+    "meanings": ["regulator", "governor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "реда́ктор", "meanings": ["editor"], "partOfSpeech": ["noun"] },
+  {
+    "word": "рее́стр",
+    "meanings": ["list", "roll", "register"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "резе́рв",
+    "meanings": ["reserve"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "резюме́",
+    "meanings": ["summary", "resume", "CV"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "рейс",
+    "meanings": ["trip", "run", "voyage", "passage"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "рекла́ма",
+    "meanings": ["publicity", "advertising", "advertisement"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "реко́рд",
+    "meanings": ["record"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "реконстру́кция",
+    "meanings": ["reconstruction"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "республика́нский",
+    "meanings": ["republican"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ресу́рс",
+    "meanings": ["resources", "resort", "resource"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "решётка",
+    "meanings": ["grating", "lattice", "fender", "fireguard"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "ро́зыск",
+    "meanings": ["search", "investigation"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ро́лик",
+    "meanings": ["roller", "insulator", "roller skates", "Videoclip"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "родины",
+    "meanings": ["celebration of birth of child"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "россия́нин",
+    "meanings": ["citizen of the Russian Federation"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "рубе́ж",
+    "meanings": ["boundary", "border", "line"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "руль",
+    "meanings": ["rudder", "helm", "wheel", "handlebars"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "са́льдо", "meanings": ["balance"], "partOfSpeech": ["noun"] },
+  {
+    "word": "сбива́ть",
+    "meanings": ["cause to fall", "shake down", "put out", "knock together"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сбить",
+    "meanings": ["cause to fall", "shake down", "put out", "knock together"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сбо́рная",
+    "meanings": ["combined team", "the national team"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сбой",
+    "meanings": [
+      "losing the step",
+      "falling out of step",
+      "head",
+      "legs and entrails"
+    ],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сбор",
+    "meanings": ["collection", "takings", "tax", "duty"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "свиде́тельство",
+    "meanings": ["evidence", "testimony", "illustration", "certificate"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "связа́ться",
+    "meanings": ["communicate", "have to do"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "свято́й",
+    "meanings": ["saint", "holy one"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "свёкла",
+    "meanings": ["beet", "beetroot"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "сдать",
+    "meanings": ["rent out", "let out", "take an exam", "pass an exam"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сде́лка",
+    "meanings": ["transaction", "deal", "bargain"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сде́рживать",
+    "meanings": ["hold in", "keep back", "restrain", "hold in check"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "се́ктор",
+    "meanings": ["sector", "department"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "се́рвис",
+    "meanings": ["service"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "се́рия",
+    "meanings": ["series"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "секре́т",
+    "meanings": ["secret", "listening post", "secretion"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "село́",
+    "meanings": ["village"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "семе́йный",
+    "meanings": ["domestic", "family"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "семёрка",
+    "meanings": ["seven", "number seven"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сена́тор",
+    "meanings": ["senator"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сериа́л",
+    "meanings": ["series", "TV series", "show"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сертифика́т",
+    "meanings": ["certificate"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сино́птик",
+    "meanings": ["weather forecaster", "weather-chart maker"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "сканда́л",
+    "meanings": ["scandal", "row", "brawl"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "склад",
+    "meanings": ["storehouse", "depot", "store", "a lot of"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "скры́ться",
+    "meanings": ["hide", "disappear"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "скрыть",
+    "meanings": ["hide", "conceal", "dissemble", "keep back"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сла́бость",
+    "meanings": ["weakness", "feebleness", "debility", "asthenia"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сла́ва",
+    "meanings": ["glory", "fame", "name", "reputation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сле́довать",
+    "meanings": ["should", "had better", "follow"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сле́дственный",
+    "meanings": ["investigation", "investigatory"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "сле́дствие",
+    "meanings": ["consequence", "corollary", "investigation", "inquest"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сле́дующее",
+    "meanings": ["the following"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "след",
+    "meanings": ["track", "footprint", "footstep", "trace"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "слеза́",
+    "meanings": ["tear"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "слой",
+    "meanings": ["layer", "stratum", "coat"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сме́на",
+    "meanings": ["shift", "session", "shift at work", "changing"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "смени́ть",
+    "meanings": ["change", "supersede", "replace", "relieve"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "смесь",
+    "meanings": ["mixture", "blend", "medley"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "снаря́д",
+    "meanings": ["projectile", "shell", "contrivance", "gear"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "снижа́ть",
+    "meanings": ["bring down", "lower", "reduce", "cut"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "снижа́ться",
+    "meanings": ["descend", "lose height", "be reduced", "sink"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сня́тый",
+    "meanings": ["shot", "taken", "filmed", "photographed"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "снять",
+    "meanings": ["take off", "rent", "take a photograph", "make a video"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "со́бственник",
+    "meanings": ["owner", "proprietor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "со́бственность",
+    "meanings": ["property", "ownership"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "со́бственный", "meanings": ["own"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "собесе́дница",
+    "meanings": ["interlocutress", "interlocutrix"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "соблюде́ние",
+    "meanings": ["observance", "maintenance"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сове́тник",
+    "meanings": ["adviser", "counsellor", "councillor"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "соверша́ть",
+    "meanings": ["accomplish", "perform", "commit", "perpetrate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "соверше́ние",
+    "meanings": ["accomplishment", "fulfilment", "perpetration"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "соверши́ть",
+    "meanings": ["accomplish", "perform", "commit", "perpetrate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "совеща́ние",
+    "meanings": ["conference", "meeting", "deliberation", "consultation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "совме́стный",
+    "meanings": ["joint", "combined"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "согла́сие",
+    "meanings": ["consent", "assent", "accord", "concord"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "соде́йствие",
+    "meanings": ["assistance", "help", "good offices"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "содержа́ть",
+    "meanings": ["to contain", "to hold", "keep", "maintain"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "соединённый",
+    "meanings": ["united", "joint"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "создава́ться",
+    "meanings": ["be created", "arise", "spring up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "созна́ние",
+    "meanings": ["consciousness", "realization", "perception", "awareness"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сократи́ть",
+    "meanings": ["shorten", "curtail", "reduce", "abbreviate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сокраще́ние",
+    "meanings": ["shortening", "abridgement", "cutting down", "curtailment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сомне́ние",
+    "meanings": ["doubt"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "соо́бщество",
+    "meanings": ["association", "community"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сообщи́ть",
+    "meanings": ["report", "let know", "communicate", "impart"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "соотве́тствие",
+    "meanings": ["accordance", "conformity", "compliance", "correspondence"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "соотве́тствующий",
+    "meanings": ["proper", "appropriate", "suitable"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "соотноше́ние",
+    "meanings": ["correlation", "ratio"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сопе́рник",
+    "meanings": ["rival"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "сопротивле́ние",
+    "meanings": ["resistance", "opposition"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сорва́ть",
+    "meanings": ["tear away", "tear down", "tear off", "pick"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сосредото́читься",
+    "meanings": ["concentrate", "focus"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "соста́вить",
+    "meanings": ["amount to", "compose", "produce", "create"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "состоя́ться",
+    "meanings": ["take place"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сотру́дничать",
+    "meanings": [
+      "collaborate",
+      "co-operate",
+      "contribute",
+      "work on newspaper"
+    ],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сохране́ние",
+    "meanings": ["preservation", "conservation", "reservation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сочета́ние",
+    "meanings": ["combination", "lock combination"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "спад",
+    "meanings": ["downturn", "slump", "abatement"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "спектр",
+    "meanings": ["spectrum"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "споко́йствие",
+    "meanings": ["calm", "calmness", "quiet", "tranquillity"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "спортсме́нка",
+    "meanings": ["sportswoman"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "спосо́бность",
+    "meanings": ["ability", "aptitude", "faculty", "capacity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "спра́виться",
+    "meanings": ["cope", "do", "get along", "accomplish"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "справедли́вость",
+    "meanings": ["justice", "equity", "fairness", "truth"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "справля́ться",
+    "meanings": ["cope", "manage", "get the better"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "спровоци́ровать",
+    "meanings": ["provoke"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сравни́ть",
+    "meanings": ["compare", "equal", "level"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сре́дство",
+    "meanings": ["way", "means", "resource"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ста́вка",
+    "meanings": ["rate", "salary", "bet", "stakes"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "стаби́льность",
+    "meanings": ["stability"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "стаж",
+    "meanings": ["length of service"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "старт",
+    "meanings": ["start", "take-off", "starting line"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "стати́стика",
+    "meanings": ["statistics"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сте́пень",
+    "meanings": ["degree", "extent", "power"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "стекло́",
+    "meanings": ["glass", "glassware", "pane", "window"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "стен",
+    "meanings": ["sthene", "obsolete unit of measure"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "стиль",
+    "meanings": ["style"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "стимули́ровать",
+    "meanings": ["stimulate"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "стихи́", "meanings": ["poetry"], "partOfSpeech": ["noun"] },
+  {
+    "word": "сто́ящий",
+    "meanings": ["worthwhile", "worth doing", "standing", "not seated"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "столи́чный",
+    "meanings": ["capital", "metropolitan"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "столкнове́ние",
+    "meanings": ["collision", "clash"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "столкну́ться",
+    "meanings": ["bump into", "run into", "come across paths"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "страте́гия",
+    "meanings": ["strategy", "strategics"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "стратеги́ческий",
+    "meanings": ["strategic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "страхово́й",
+    "meanings": ["insurance"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "стремле́ние",
+    "meanings": ["aspiration", "striving", "yearning", "urge"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "стресс",
+    "meanings": ["stress"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "структу́ра",
+    "meanings": ["structure"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "су́дно",
+    "meanings": ["boat", "ship", "vessel", "craft"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "суверените́т",
+    "meanings": ["sovereignty"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "суде́бный",
+    "meanings": ["judicial", "legal", "forensic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "судья́",
+    "meanings": ["judge", "referee", "umpire"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "супру́га",
+    "meanings": ["wife"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "суть",
+    "meanings": ["essence", "gist", "point"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "существова́ние",
+    "meanings": ["existence", "life"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сфе́ра",
+    "meanings": ["sphere", "realm"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сформирова́ть",
+    "meanings": ["form", "mould", "raise"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "схе́ма",
+    "meanings": ["scheme", "system", "pattern", "framework"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "сцена́рий",
+    "meanings": ["script", "screenplay", "scenario"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "съесть", "meanings": ["eat", "eat up"], "partOfSpeech": ["verb"] },
+  {
+    "word": "съёмка",
+    "meanings": ["photo or video shoot", "instance of filming", "removal"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "съёмочный",
+    "meanings": ["survey"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "сыгра́ть",
+    "meanings": ["play", "act", "perform", "sparkle"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сырьё",
+    "meanings": ["raw materials"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "сэконо́мить",
+    "meanings": ["economize", "use sparingly", "husband", "save"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "сюже́т",
+    "meanings": ["subject", "topic", "plot"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "та́ктика",
+    "meanings": ["tactics"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "танк",
+    "meanings": ["tank", "container"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тари́ф",
+    "meanings": ["tariff"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тво́рческий",
+    "meanings": ["creative", "креативный"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "твой",
+    "meanings": ["your", "yours", "thy", "thine"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "те́сто",
+    "meanings": ["dough", "pastry", "paste"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "текст",
+    "meanings": ["text", "words"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "теку́щий",
+    "meanings": ["current", "present-day", "everyday", "routine"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "телефо́нный",
+    "meanings": ["telephone", "telephonic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "темп",
+    "meanings": ["rate", "speed", "pace", "time"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тенде́нция",
+    "meanings": ["tendency", "bias"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "тепло́",
+    "meanings": ["heat", "warmth", "cordiality", "warmly"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "тера́кт",
+    "meanings": ["act of terrorism"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "терапе́вт",
+    "meanings": ["therapeutist", "physician", "general practitioner"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "тере́ть",
+    "meanings": ["rub", "polish", "rub sore", "chafe"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "тест",
+    "meanings": ["test"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тести́рование",
+    "meanings": ["testing"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "техни́ческий",
+    "meanings": ["technical"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "техноло́гия",
+    "meanings": ["technology"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ти́тул",
+    "meanings": ["title"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тип",
+    "meanings": ["type", "model", "character", "man"],
+    "partOfSpeech": ["noun"]
+  },
+  {
+    "word": "ткань",
+    "meanings": ["cloth", "fabric", "material", "textile"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "то́пливо",
+    "meanings": ["fuel"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "торги́",
+    "meanings": ["auction"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "традицио́нный",
+    "meanings": ["traditional"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "транзи́т",
+    "meanings": ["transit"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тре́бование",
+    "meanings": ["demand", "request", "claim", "requirement"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "трево́га",
+    "meanings": ["alarm", "anxiety", "uneasiness", "alert"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "треть", "meanings": ["one third"], "partOfSpeech": ["noun"] },
+  {
+    "word": "три́дцать",
+    "meanings": ["thirty"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "трудово́й",
+    "meanings": ["working", "labour"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "тур",
+    "meanings": ["turn", "round", "gabion", "aurochs"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тура́",
+    "meanings": ["rook", "castle"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "тури́зм",
+    "meanings": ["tourism", "hiking"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "туристи́ческий",
+    "meanings": ["tourist-", "touristic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "турни́р",
+    "meanings": ["tournament"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "тёмно-се́рый",
+    "meanings": ["dark grey"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "у́сик",
+    "meanings": ["barbel", "feeler", "antenna", "tendril"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "убеди́ть",
+    "meanings": ["convince", "persuade"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "убеди́ться", "meanings": ["make sure"], "partOfSpeech": ["verb"] },
+  {
+    "word": "убеждённый",
+    "meanings": ["convinced"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "уби́йство",
+    "meanings": ["murder", "assassination"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уби́ть",
+    "meanings": ["kill", "murder", "assassinate", "slay"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "убра́ть",
+    "meanings": ["clean", "tidy", "clean up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уваже́ние",
+    "meanings": ["respect", "esteem"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уве́ренность",
+    "meanings": ["confidence", "certainty"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "уведомле́ние",
+    "meanings": ["information", "notification"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "увели́чивать",
+    "meanings": ["increase", "enlarge", "extend", "augment"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "увольне́ние",
+    "meanings": ["release", "discharge", "dismissal"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "угро́за",
+    "meanings": ["threat", "menace"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "угрожа́ть",
+    "meanings": ["threaten", "menace"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уда́рить",
+    "meanings": ["strike", "hit", "stab", "lash"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "удали́ть",
+    "meanings": ["delete", "remove", "dismiss", "make leave"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "удалённый",
+    "meanings": ["remote", "removed", "deleted"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "уде́рживать",
+    "meanings": ["retain", "hold", "not let fast", "hold back"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "удели́ть",
+    "meanings": ["spare", "give"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уделя́ть",
+    "meanings": ["to allot", "allocate", "spare"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "удержа́ть",
+    "meanings": ["retain", "hold", "not let fast", "hold back"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "удостовере́ние",
+    "meanings": ["certification", "attestation", "certificate"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ука́з",
+    "meanings": ["decree", "edict", "ukase"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ука́занный",
+    "meanings": ["stated", "mentioned", "indicated"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "указа́ть",
+    "meanings": ["show", "indicate", "point", "point out"],
+    "partOfSpeech": ["verb"]
+  },
+  { "word": "указыва́ть", "meanings": ["tell"], "partOfSpeech": ["verb"] },
+  {
+    "word": "укрепи́ть",
+    "meanings": ["strengthen", "consolidate", "fortify", "fix"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "укрепле́ние",
+    "meanings": [
+      "strengthening",
+      "consolidation",
+      "fortifying",
+      "fortification"
+    ],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "укры́тие",
+    "meanings": ["cover", "shelter"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "улучше́ние",
+    "meanings": ["improvement", "amelioration"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уме́ние",
+    "meanings": ["ability", "skill", "know-how"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уме́ньшить",
+    "meanings": ["diminish", "decrease", "lessen", "reduce"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уменьше́ние",
+    "meanings": ["diminution", "decrease", "lessening", "reduction"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уничто́жить",
+    "meanings": ["annihilate", "destroy", "obliterate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уничтожа́ть",
+    "meanings": ["destroy", "do away", "annihilate", "obliterate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "уничтоже́ние",
+    "meanings": ["destruction", "annihilation", "extermination", "abolishment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уполномо́ченный",
+    "meanings": ["commissioner", "plenipotentiary", "representative"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "упоминаться",
+    "meanings": ["be mentioned"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "употребле́ние",
+    "meanings": ["use", "usage", "application", "consumption"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "управля́ть",
+    "meanings": ["govern", "rule", "control", "manage"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "управля́ющий",
+    "meanings": ["manager", "steward"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "уроже́нец",
+    "meanings": ["native"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "уси́лить",
+    "meanings": ["strengthen", "reinforce", "intensify", "amplify"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "усиле́ние",
+    "meanings": [
+      "reinforcement",
+      "strengthing",
+      "aggravation",
+      "intensification"
+    ],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уско́рить",
+    "meanings": ["hasten", "quicken", "accelerate", "expedite"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "услу́га",
+    "meanings": ["service", "favor"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "уста́лость",
+    "meanings": ["tiredness", "weariness", "fatigue"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "устана́вливать",
+    "meanings": ["place", "mount", "install", "rig up"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "устано́вка",
+    "meanings": ["putting", "placing", "arrangement", "mounting"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "устано́вленный",
+    "meanings": ["established", "fixed", "prescribed"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "установле́ние",
+    "meanings": ["establishment", "ascertainment"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "усто́йчивость",
+    "meanings": ["steadiness", "firmness", "stability"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  { "word": "устрани́ть", "meanings": ["eliminate"], "partOfSpeech": ["verb"] },
+  {
+    "word": "устро́ить",
+    "meanings": ["arrange", "organize", "establish", "make"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "устро́йство",
+    "meanings": ["device", "organization", "equipment", "facilities"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "утвержде́ние",
+    "meanings": ["assertion", "statement", "affirmation", "asseveration"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  { "word": "уточни́ть", "meanings": ["clarify"], "partOfSpeech": ["verb"] },
+  {
+    "word": "ухо́д",
+    "meanings": ["leaving", "departure", "resignation", "retiring"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "ухудше́ние",
+    "meanings": ["worsening", "change for the worse", "deterioration"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "уча́стник",
+    "meanings": ["participant", "participator", "sharer", "accomplice"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "уче́сть",
+    "meanings": [
+      "take into account",
+      "take into consideration",
+      "bear in mind"
+    ],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "учётный",
+    "meanings": ["discount", "Account"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "фа́ктор", "meanings": ["factor"], "partOfSpeech": ["noun"] },
+  { "word": "фас", "meanings": ["front"], "partOfSpeech": ["noun"] },
+  {
+    "word": "фаса́д",
+    "meanings": ["facade", "front"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "федера́льный",
+    "meanings": ["federal"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "федера́ция",
+    "meanings": ["federation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "фигура́нт",
+    "meanings": ["super", "extra", "figurant"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "филиа́л",
+    "meanings": ["branch", "subsidiary"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "фина́л",
+    "meanings": ["finale", "ending", "denouement", "final"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "фина́нсовый",
+    "meanings": ["financial"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "флот",
+    "meanings": ["fleet", "Navy"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "фо́рвард",
+    "meanings": ["forward"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "фо́рум",
+    "meanings": ["forum"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "фон",
+    "meanings": ["background"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "форма́т",
+    "meanings": ["size", "format"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "форми́ровать",
+    "meanings": ["form", "mould", "raise"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "формирова́ние",
+    "meanings": ["forming", "unit", "formation"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "фу́нкция",
+    "meanings": ["function"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "футболи́ст",
+    "meanings": ["football-player", "footballer"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "хо́бби",
+    "meanings": ["hobby"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ход",
+    "meanings": ["motion", "run", "speed", "way"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "хода́тайство",
+    "meanings": ["application", "solicitation", "petition", "intercession"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "холл",
+    "meanings": ["hall", "lobby"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "хране́ние",
+    "meanings": ["keeping", "custody", "storing", "storage"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "храни́ть",
+    "meanings": ["keep", "save", "guard"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "ху́же",
+    "meanings": ["worse", "it is worse"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "це́лостность",
+    "meanings": ["integrity"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "це́нность",
+    "meanings": ["value", "valuables", "values"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "церемо́ния",
+    "meanings": ["ceremony"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "ци́фра",
+    "meanings": ["figure", "cipher"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "цикл",
+    "meanings": ["cycle"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "цифрово́й",
+    "meanings": ["digital"],
+    "partOfSpeech": ["adjective"]
+  },
+  { "word": "ча́стный", "meanings": ["private"], "partOfSpeech": ["adjective"] },
+  { "word": "чей", "meanings": ["whose"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "чемпио́н",
+    "meanings": ["champion", "title-holder"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "чесно́к",
+    "meanings": ["garlic"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "четвёртый",
+    "meanings": ["fourth"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "чи́сленность",
+    "meanings": ["number", "quantity", "strength"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "чино́вник",
+    "meanings": ["official", "functionary", "bureaucrat"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "чле́нство",
+    "meanings": ["membership"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "чёткий",
+    "meanings": ["clear", "clear-cut", "legible", "accurate"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "шанс",
+    "meanings": ["chance"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "шахтёр",
+    "meanings": ["miner"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  { "word": "шесто́й", "meanings": ["sixth"], "partOfSpeech": ["adjective"] },
+  {
+    "word": "штаб",
+    "meanings": ["staff", "headquarters"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "штат",
+    "meanings": ["state", "staff", "establishment", "list of members of staff"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "штурм",
+    "meanings": ["assault", "storm"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "штурмово́й",
+    "meanings": ["assault"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "эвакуа́ция",
+    "meanings": ["evacuation"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "эвакуи́ровать",
+    "meanings": ["evacuate"],
+    "partOfSpeech": ["verb"]
+  },
+  {
+    "word": "экипа́ж",
+    "meanings": ["carriage", "crew"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "экономи́ст",
+    "meanings": ["economist"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "эксперти́за",
+    "meanings": ["examination", "commission of experts"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "экспози́ция",
+    "meanings": ["exposition", "display", "exposure"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "экспортёр",
+    "meanings": ["exporter"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "электро́нный",
+    "meanings": ["electronic"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "элеме́нт",
+    "meanings": ["element", "cell"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "эроти́ческий",
+    "meanings": ["erotic", "sensual"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "эфи́р",
+    "meanings": ["ether", "live stream"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "эффекти́вность",
+    "meanings": ["effectiveness", "efficiency", "efficacy", "efficaciousness"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "эффекти́вный",
+    "meanings": ["effective", "efficacious"],
+    "partOfSpeech": ["adjective"]
+  },
+  {
+    "word": "ю́ноша",
+    "meanings": ["young man", "youth"],
+    "partOfSpeech": ["noun", "masculine"]
+  },
+  {
+    "word": "я́вка",
+    "meanings": ["appearance", "presence", "attendance", "secret address"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "я́рмарка",
+    "meanings": ["fair"],
+    "partOfSpeech": ["noun", "feminine"]
+  },
+  {
+    "word": "явле́ние",
+    "meanings": ["phenomenon"],
+    "partOfSpeech": ["noun", "neuter"]
+  },
+  {
+    "word": "ёмкость",
+    "meanings": ["capacity", "cubic capacity"],
+    "partOfSpeech": ["noun", "feminine"]
+  }
+]

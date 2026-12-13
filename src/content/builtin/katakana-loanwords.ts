@@ -6,7 +6,7 @@ interface Loanword {
   readonly meanings: readonly string[];
   readonly related?: readonly string[];
   readonly example?: {
-    readonly japanese: string;
+    readonly text: string;
     readonly reading: string;
     readonly translation: string;
   };
@@ -18,7 +18,7 @@ const words: readonly Loanword[] = [
     meanings: ["coffee"],
     related: ["ja:vocabulary:katakana:0014"],
     example: {
-      japanese: "毎朝コーヒーを飲みます。",
+      text: "毎朝コーヒーを飲みます。",
       reading: "まいあさコーヒーをのみます。",
       translation: "I drink coffee every morning.",
     },
@@ -28,7 +28,7 @@ const words: readonly Loanword[] = [
     meanings: ["bread"],
     related: ["ja:vocabulary:katakana:0007"],
     example: {
-      japanese: "朝ごはんにパンを食べます。",
+      text: "朝ごはんにパンを食べます。",
       reading: "あさごはんにパンをたべます。",
       translation: "I eat bread for breakfast.",
     },
@@ -38,7 +38,7 @@ const words: readonly Loanword[] = [
     meanings: ["television"],
     related: ["ja:vocabulary:katakana:0019", "ja:vocabulary:katakana:0020"],
     example: {
-      japanese: "夜はテレビを見ます。",
+      text: "夜はテレビを見ます。",
       reading: "よるはテレビをみます。",
       translation: "I watch television at night.",
     },
@@ -48,7 +48,7 @@ const words: readonly Loanword[] = [
     meanings: ["camera"],
     related: ["ja:vocabulary:katakana:0006"],
     example: {
-      japanese: "新しいカメラを買いました。",
+      text: "新しいカメラを買いました。",
       reading: "あたらしいカメラをかいました。",
       translation: "I bought a new camera.",
     },
@@ -67,7 +67,7 @@ const words: readonly Loanword[] = [
     meanings: ["restaurant"],
     related: ["ja:vocabulary:katakana:0002"],
     example: {
-      japanese: "駅の近くにレストランがあります。",
+      text: "駅の近くにレストランがあります。",
       reading: "えきのちかくにレストランがあります。",
       translation: "There is a restaurant near the station.",
     },
@@ -87,7 +87,7 @@ const words: readonly Loanword[] = [
     meanings: ["bus"],
     related: ["ja:vocabulary:katakana:0009"],
     example: {
-      japanese: "バスで学校へ行きます。",
+      text: "バスで学校へ行きます。",
       reading: "バスでがっこうへいきます。",
       translation: "I go to school by bus.",
     },
@@ -161,7 +161,7 @@ const items: readonly VocabularyLearningItem[] = words.map(
         : {
             examples: [
               {
-                japanese: example.japanese,
+                text: example.text,
                 reading: example.reading,
                 translation: example.translation,
               },

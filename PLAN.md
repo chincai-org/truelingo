@@ -2,8 +2,8 @@
 
 # TrueLingo — Implementation Plan
 
-**Version:** 1.9
-**Status:** Phases 0–9 are complete, and every Phase 10 task except publishing the release is implemented and verified; live GitHub Pages deployment and offline behavior passed verification on 2026-12-11, and release `v0.1.0` is tagged locally. Publishing the release and migrated-dataset licensing remain open, and browser heap/file-IO profiling plus a built-in pitch-accent dataset are still unverified; pronunciation runs on an on-device eSpeak NG engine instead of bundled recordings.
+**Version:** 2.0
+**Status:** Phases 0–6 and 9–11 are complete. Phase 7 (Cross-Device Synchronization) now includes encrypted foundations, WebDAV, Google Drive, and Dropbox synchronization with append-only delta segments, OAuth PKCE for Dropbox plus Google Identity Services for Drive, an offline-safe merge engine, persisted conflicts with keep-local/use-remote actions, per-install enable/disable, optional change-driven in-session synchronization, and a settings UI for WebDAV, Google Drive, and Dropbox (P7.1–P7.10). Deletion propagation, bounded tombstone retention, and deterministic progress replay (including resets and session releases) are implemented. Phase 8 is complete. Every Phase 11 task except publishing the release is implemented and verified; live GitHub Pages deployment and offline behavior passed verification on 2026-12-11, and release `v0.2.0` is tagged locally. Publishing the release remains open; dataset redistribution licensing was confirmed by the repository owner, and browser heap/file-IO profiling plus a built-in pitch-accent dataset are still unverified; pronunciation runs on an on-device eSpeak NG engine instead of bundled recordings.
 **Project type:** Framework-free, static language-learning application
 
 ---
@@ -18,13 +18,15 @@ The first release must provide:
 - Localhost execution.
 - GitHub Pages deployment.
 - Persistent local learning progress where supported.
-- Japanese learning functionality.
+- Japanese and Russian learning functionality.
 - Reusable study and exercise engines.
 - Custom learning material imports.
 - JSON and ZIP content packs.
 - Data backup and restoration.
 
-The project must not depend on authentication, a backend, or a cloud database.
+The first release does not require cloud synchronization. Optional encrypted cross-device synchronization is planned after the local-first foundation is complete.
+
+The project must not require authentication, a TrueLingo-owned backend, or a cloud database. Optional provider authentication and cloud storage are permitted only for synchronization.
 
 ---
 
@@ -95,7 +97,7 @@ Every completed task must have verification evidence.
 - [x] Identify duplicate entries.
 - [x] Check alternate readings.
 - [x] Record original metadata.
-- [x] Document dataset provenance and licensing status. _(Provenance recorded; the reference archive contains no license file, so redistribution licensing remains unverified.)_
+- [x] Document dataset provenance and licensing status. _(Provenance recorded; the reference archive contains no license file. The repository owner later confirmed that redistribution is permitted.)_
 
 Expected card counts:
 
@@ -110,7 +112,7 @@ Expected card counts:
 
 **Acceptance criteria:**
 
-- Dataset counts match. **Verified: 218 + 390 + 1,251 + 1,291 + 2,171 = 5,321.** Any anomalies are documented. **Verified: 299 cards carry alternate readings; all fields are present; IDs are deterministic.** Original files remain recoverable. **Verified: byte-for-byte copies are stored in `src/content/builtin/jlpt/`.**
+- Dataset counts match. **Verified: 218 + 390 + 1,251 + 1,291 + 2,171 = 5,321.** Any anomalies are documented. **Verified: 299 cards carry alternate readings; all fields are present; IDs are deterministic.** Original files remain recoverable. **Verified: the original files were copied byte-for-byte into `src/content/builtin/jlpt/`; in v0.2.0 they were rewritten as native word lists, preserving every word, reading, and meaning.**
 
 ## P0.3 — Prepare the new project
 
@@ -125,7 +127,7 @@ Expected card counts:
 **Milestone M0: Project preparation completed.**
 
 > The reference audit, dataset verification, and migration are complete. The
-> only Phase 0 limitation is unverified dataset licensing.
+> only Phase 0 limitation was dataset licensing, later confirmed by the repository owner.
 
 ---
 
@@ -339,7 +341,7 @@ npm run typecheck
 - [x] Test memory fallback. _(Browser test with IndexedDB removed: warning shown, import and export still work.)_
 - [x] Show persistent-storage status. _(Settings reports mode, whether data survives reload, and the storage detail.)_
 - [x] Test browser reload. _(IndexedDB data survived reload at HTTP root and `file://`.)_
-- [x] Test storage migration. _(Initial schema creation and migration version selection are unit-tested. Phase 8 later added schema version 2; the v1→v2 upgrade is unit-tested but has not been exercised in a real browser.)_
+- [x] Test storage migration. _(Initial schema creation and migration version selection are unit-tested. Phase 9 later added schema version 2; the v1→v2 upgrade is unit-tested but has not been exercised in a real browser.)_
 
 **Acceptance criteria:**
 
@@ -351,7 +353,7 @@ npm run typecheck
 
 > Local persistence, backup/restore, and memory fallback are implemented and
 > verified. Live GitHub Pages IndexedDB storage also passed: a new study set
-> survived reload. Backup merge and export are not atomic across tabs; single-tab behavior is verified.
+> survived reload. Backup merge and export are not atomic across tabs; single-tab behavior is verified. P2.5 below is complete and does not block local use.
 
 ### Phase 2 verification evidence
 
@@ -371,6 +373,32 @@ npm run typecheck
   - IndexedDB import surviving a reload and exporting again;
   - memory fallback with usable backup import/export;
   - standalone `file://` IndexedDB persistence across reload.
+- `npm run build` and `npm run build:standalone` — passed.
+
+## P2.5 — Synchronization-ready storage metadata
+
+This task added metadata only and does not implement cloud synchronization or provider integrations.
+
+- [x] Add a stable device identifier. **Verified: one lazy `syncState` record per install (`getOrCreateDeviceId`), stable across adapter reopen; separate installs stay independent.**
+- [x] Add globally unique review event identifiers. **Verified: review events keep `createUniqueId("review")`; repeated reviews produce distinct IDs.**
+- [x] Record review event timestamps and scheduling algorithm version. **Verified: new events store `reviewedAt`, `deviceId`, `schedulingAlgorithm` (`truelingo-srs` / `truelingo-simple`), and `schedulingVersion`.**
+- [x] Add synchronization status metadata to mutable records. **Verified: `sync: { status, revision }` written on study sets, progress, settings, course progress, and installed content; new writes start `pending`.**
+- [x] Add remote revision or version metadata. **Verified: `remoteRevision` and `lastSyncedAt` round-trip through backup; `pendingSyncMetadata` preserves the remote base.**
+- [x] Add fields needed for idempotent upload and conflict detection. **Verified: event IDs + `deviceId` make replay idempotent; local `revision` plus `remoteRevision` expose conflicting writes.**
+- [x] Migrate existing records without changing progress or scheduling meaning. **Verified: database v2→v3 upgrade preserves study sets, progress, and review scheduling fields; legacy events get explicit `legacy` provenance.**
+- [x] Keep backups and restores compatible with the added metadata. **Verified: current backups round-trip `sync` metadata, and pre-synchronization review events import with legacy defaults.**
+
+The goal is a synchronization-ready data model, not provider integration. **Status: data model complete; no sync engine, provider adapter, encryption, network call, or sync UI exists yet.**
+
+### P2.5 verification evidence
+
+- `npm run typecheck` — passed.
+- `npm run check` — passed for changed source and test files.
+- `npm test` — 698 tests passed across 47 files (memory benchmark skipped without `--expose-gc`).
+  - `tests/storage/sync.test.ts`: device-ID stability and install isolation; v2→v3 upgrade preserving records; unique event IDs; review provenance; `pendingSyncMetadata` revision behavior.
+  - `tests/storage/backup.test.ts`: current-backup `sync` round-trip; legacy review-event normalization; restored synced records staged as pending in both import modes.
+  - Migration unit test covers the new `syncState` store.
+- Playwright `storage`, `runtime`, and `study` specs — 20 tests passed.
 - `npm run build` and `npm run build:standalone` — passed.
 
 ---
@@ -605,7 +633,7 @@ Four review findings were fixed test-first:
 
 **Milestone M4: Original TrueKana functionality works in TrueLingo.**
 
-> Known limitation: dataset licensing is unverified. The standalone build is a
+> Dataset licensing was later confirmed by the repository owner. The standalone build is a
 > single classic script and requires no external chunks or runtime module loading.
 
 ---
@@ -714,7 +742,7 @@ Four review findings were fixed test-first:
 - [x] Define versioning. _(`formatVersion: 1`; unsupported versions are rejected.)_
 - [x] Implement JSON parsing.
 - [x] Implement schema validation. _(Reuses `validateCollection`, including safe IDs and media references.)_
-- [x] Implement legacy TrueKana adapter. _(Cards become vocabulary items; all alternate readings and original meanings are kept.)_
+- [x] Implement legacy TrueKana adapter. _(Removed in v0.2.0; JSON import now accepts native collections only.)_
 - [x] Implement collection preview.
 - [x] Implement conflict resolution. _(Skip, replace imported content, or copy with rewritten IDs.)_
 - [x] Implement installation.
@@ -777,17 +805,179 @@ Four review findings were fixed test-first:
 
 ---
 
-# 10. Phase 7 — Japanese Learning Expansion
+# 10. Phase 7 — Cross-Device Synchronization
+
+**Priority:** Optional
+
+**Goal:** Let users synchronize encrypted learning data between devices without a TrueLingo-owned backend.
+
+**Non-goals:** Mandatory accounts, a hosted TrueLingo service, background synchronization guarantees, or provider integrations outside the adapters.
+
+Local-first behavior must remain intact throughout this phase.
+
+## P7.1 — Synchronization foundations
+
+- [x] Define a provider-independent synchronization adapter interface. **Verified: `src/sync/provider.ts` transports revision-guarded opaque payloads and exposes optional append-only object storage; `createMemorySyncProvider` and `createMemorySyncObjectProvider` implement it for tests.**
+- [x] Define a versioned remote synchronization document format. **Verified: `createSyncDocument` / `parseSyncDocument` stamp and validate version 2 (deletions) and still accept version 1 documents.**
+- [x] Add a stable device identifier. **Verified in P2.5: one `syncState` record per install.**
+- [x] Add globally unique review event identifiers. **Verified in P2.5: IDs never collide across repeated reviews.**
+- [x] Add event timestamps and synchronization status metadata. **Verified in P2.5: `reviewedAt` plus per-record `sync.status`.**
+- [x] Add remote revision or version metadata. **Verified in P2.5: `remoteRevision` and `lastSyncedAt`.**
+- [x] Define idempotent synchronization operations. **Verified: review events union by ID; repeated merge is a no-op; vendor writes require the current revision.**
+- [x] Define deterministic replay or merge for concurrent review events. **Verified: all concurrent events are preserved and ordered by `reviewedAt` then ID.**
+- [x] Define conflict detection for study sets, notes, and settings. **Verified: `detectRecordConflicts` reports same-ID records changed on both sides without overwriting either.**
+
+## P7.2 — Encryption and key management
+
+- [x] Encrypt synchronization payloads on the client. **Verified: provider payloads are AES-GCM ciphertext envelopes.**
+- [x] Use authenticated encryption. **Verified: tampered ciphertext, salt, or IV is rejected.**
+- [x] Derive keys from a user-controlled secret or passphrase. **Verified: PBKDF2-HMAC-SHA-256 with per-payload salt; default 600,000 iterations.**
+- [x] Keep plaintext keys and passphrases out of provider requests and logs. **Verified: providers receive opaque encrypted strings; tests assert neither plaintext nor passphrase appears in the provider payload.**
+- [x] Handle wrong-passphrase and tampered-payload failures. **Verified: both throw `SyncCryptoError` without exposing key material.**
+- [x] Warn that a lost passphrase makes remote data unrecoverable. **Verified: the settings panel states there is no password recovery and that losing the passphrase on every device makes the remote document undecryptable.**
+
+### P7.1–P7.2 verification evidence
+
+- `npm run typecheck` — passed.
+- `npm test` — 934 tests passed, 1 skipped, across 70 files (memory benchmark skipped without `--expose-gc`).
+  - `tests/sync/merge.test.ts`: event union, idempotent replay, deterministic ordering, duplicate-ID rejection, conflict detection for study sets, notes, and settings, document version validation.
+  - `tests/sync/memory-provider.test.ts`: revision-guarded uploads and stale-revision rejection.
+  - `tests/sync/crypto.test.ts`: AES-GCM round-trip, unique salt/IV, wrong passphrase, tampered ciphertext/salt/IV, version rejection, default PBKDF2 iterations.
+  - `tests/sync/flow.test.ts`: encrypt → provider → decrypt → parse, with no plaintext or passphrase in the provider payload.
+- Remaining for Phase 7: none; all planned synchronization work is implemented.
+
+## P7.3 — Authentication
+
+- [x] Implement OAuth Authorization Code with PKCE for providers that support it. **Verified in `src/sync/oauth.ts`: S256 challenge, state, authorization URL, and code exchange without a client secret. Dropbox uses this redirect flow. Google rejects a secret-less web-client exchange, so Google Drive connects through Google Identity Services and keeps a one-hour token in page memory (`src/sync/google-identity.ts`).**
+- [x] Implement WebDAV authentication without hardcoded credentials. **Verified in P7.6: runtime username/password are sent only as a Basic Authorization header over HTTPS and are never stored or logged.**
+- [x] Store tokens in the most restricted storage available. **Verified: tokens live only in `createOAuthConnection` page memory; nothing is persisted, and a reload requires reconnecting.**
+- [x] Handle token expiry and refresh. **Verified: the token manager refreshes shortly before expiry and reuses the refresh token when the response omits it.**
+- [x] Handle revoked access and provider disconnection. **Verified: a rejected refresh clears the session; `disconnect()` forgets tokens and pending authorization, and provider 401/403 responses map to authentication errors.**
+- [x] Never log plaintext tokens or encryption keys. **Verified: the OAuth and provider modules never log tokens, and a test asserts no token text reaches `console` during a connection.**
+
+## P7.3–P7.5 verification evidence
+
+- `tests/sync/oauth.test.ts` — PKCE challenge, authorization URL, code exchange, refresh, rejected refresh, disconnect, and no client secret.
+- `tests/sync/connection.test.ts` — callback state validation, expiry, single use, provider errors, disconnect, and no token logging.
+- `tests/sync/google-drive-provider.test.ts` — app-data lookup, create/update, ETag guards, stale-revision conflicts, empty-document recovery, auth/network mapping, custom file names, and object list/read/create/duplicate/delete behavior.
+- `tests/sync/dropbox-provider.test.ts` — download by path, upload modes, revision guards, stale-revision conflicts, empty-document recovery, auth/network mapping, path validation, and object list/read/add-mode/duplicate/delete behavior.
+- `tests/sync/oauth-providers.test.ts` — Dropbox OAuth connection composed with its adapter, fixed public endpoints, PKCE configuration, absent authorization scope, and connection reuse.
+- `tests/sync/google-identity.test.ts` — Google Identity Services consent, Drive app-data scope, empty client ID rejection, consent errors, and token expiry.
+- `tests/sync/oauth-session.test.ts` — redirect start, callback exchange, state/expiry rejection, callback message consumption, and in-memory session disconnect.
+- The settings UI supports WebDAV, Google Drive, and Dropbox. Both OAuth providers ask for a public client ID; Google shows the origin to register and connects through Google Identity Services, while Dropbox shows the exact redirect URI. Tokens stay in tab memory and a reload requires reconnecting.
+
+## P7.4 — Google Drive adapter
+
+- [x] Implement the provider adapter. **Verified: `createGoogleDriveSyncProvider` stores one encrypted legacy document and append-only `segment_*` / `snapshot_*` object files in `appDataFolder`.**
+- [x] Implement connect and disconnect. **Verified: `createGoogleDriveOAuthProvider` composes `createOAuthConnection` with the adapter; tokens are in-memory and `disconnect()` clears them.**
+- [x] Implement upload, download, and revision lookup. **Verified: list, media download, create, and media update use ETag revisions with `If-Match` guards.**
+- [x] Map provider errors to synchronization errors. **Verified: 401/403 → auth, 409/412 → conflict, other statuses → provider error, transport failure → network error.**
+
+## P7.5 — Dropbox adapter
+
+- [x] Implement the provider adapter. **Verified: `createDropboxSyncProvider` stores one encrypted legacy document at a validated Dropbox path plus append-only objects under `<path>.objects/`.**
+- [x] Implement connect and disconnect. **Verified: `createDropboxOAuthProvider` composes `createOAuthConnection` with the adapter; tokens are in-memory and `disconnect()` clears them.**
+- [x] Implement upload, download, and revision lookup. **Verified: download and upload use Dropbox `rev` values; update mode rejects a stale revision. Missing parent folders are created recursively with `files/create_folder_v2` before the document or object folder is written.**
+- [x] Map provider errors to synchronization errors. **Verified: 401/403 → auth, 409 → conflict, other statuses → provider error, transport failure → network error.**
+
+## P7.6 — WebDAV adapter
+
+- [x] Implement the provider adapter. **Verified: `createWebDavSyncProvider` implements `SyncProvider` with GET/PUT/HEAD and revision-guarded uploads, plus append-only object PROPFIND/MKCOL/GET/PUT/DELETE.**
+- [x] Implement connect and disconnect. **Not applicable to WebDAV: it is stateless here, so credentials are supplied per provider instance and there is no persisted session to connect or revoke. OAuth connect/disconnect is implemented for Google Drive and Dropbox in P7.3–P7.5.**
+- [x] Implement upload, download, and revision lookup. **Verified: ETag revisions come from GET/PUT, with a HEAD fallback; stale `If-Match` uploads map to a conflict.**
+- [x] Require HTTPS and document server requirements. **Verified: non-HTTPS and URL-embedded credentials are rejected; the adapter documents GET/PUT/HEAD plus ETag requirements.**
+- [x] Map server errors to synchronization errors. **Verified: 401/403 → auth, 409/412 → conflict, other statuses → provider error, transport failure → network error.**
+
+### P7.6 verification evidence
+
+- `npm run typecheck` — passed.
+- `tests/sync/webdav-provider.test.ts` — 21 tests: HTTPS and credential validation, 404 absence, ETag reads, HEAD fallback, missing-ETag rejection, auth/network mapping, guarded uploads, stale-revision conflicts, empty-payload rejection, and object-store PROPFIND/MKCOL/PUT/GET/DELETE behavior.
+- Mocked `fetch` only; no network calls or real credentials.
+
+## P7.7 — Offline queue and incremental synchronization
+
+- [x] Queue local changes while offline. **Verified: unsynced mutable records stay `pending` and review events stay stored; a failed provider call never clears the queue.**
+- [x] Preserve queued changes across reloads. **Verified: the queue is derived from persisted records, and a new engine instance over the same storage uploads it.**
+- [x] Synchronize pending changes when connectivity and authorization return. **Verified: offline and expired-auth failures leave pending data intact; a later run uploads it.**
+- [x] Send only changed data where practical. **Verified: the first run on WebDAV, Google Drive, or Dropbox writes a full encrypted snapshot; later runs write changes-only segments containing pending records, new review events, and new tombstones. Eight segments trigger a merged snapshot.**
+- [x] Recover from interrupted uploads and downloads. **Verified: if the local apply fails after a successful upload, the next run re-merges and retries without duplicates. Document reads are atomic payloads; in object mode a missing or empty segment is ignored and a full snapshot is rebuilt when needed.**
+- [x] Retry safely without duplicating data. **Verified: review events dedupe by ID and a stale-revision upload retries once after re-reading the remote document.**
+
+## P7.8 — Conflict resolution and data integrity
+
+- [x] Prevent duplicate review events during repeated synchronization. **Verified: event IDs are unioned; repeated sync leaves one copy.**
+- [x] Preserve review history during merging and replay. **Verified: merges never drop events and ordering is deterministic.**
+- [x] Preserve concurrent reviews from different devices. **Verified: engine test keeps events from both devices.**
+- [x] Avoid last-write-wins progress overwrites. **Verified: reviews carry a settings snapshot, session starts record `releasedAt`, and `replayProgress` rebuilds progress from merged events (including after resets) instead of trusting the newest record. Events written before the snapshot field existed keep the conflict-aware record merge.**
+- [x] Preserve unresolved conflicts for user review. **Verified: conflicts are persisted on the install `syncState` record with both versions, listed in the settings UI, and resolvable by keeping this device or adopting the remote copy.**
+- [x] Preserve local data when synchronization fails. **Verified: network/auth failures leave records pending and untouched.**
+- [x] Preserve local data when a provider is disconnected. **Verified: no code path deletes local data on provider failure; the failed run is retryable.**
+
+### P7.7–P7.8 verification evidence
+
+- `npm run typecheck` — passed.
+- `npm test` — 934 tests passed, 1 skipped, across 70 files (memory benchmark skipped without `--expose-gc`).
+  - `tests/sync/engine.test.ts`: pending upload, idempotent repeat, remote adoption, normal local edit, remote-newer edit adoption, concurrent events, conflict preservation, persisted conflict details, conflict clearing after reconciliation, offline and expired-auth queue retention, interrupted local apply, truncated-download preservation, stale-revision retry, local-only preference preservation, uploaded and remote deletions, expired-tombstone application before pruning, reset replay, deterministic replay over a contradictory newer record, and a post-review session release.
+  - `tests/sync/deletions.test.ts`: latest-tombstone union, study-set cascade to progress and review history, reset boundary, recreated records, and deleted-set resets.
+  - `tests/sync/replay.test.ts`: empty resets, reset boundary, replay parity with live scheduling, missing sets or invalid timestamps, full replay with settings snapshots, legacy-event fallback, and session-release handling.
+  - `tests/sync/object-store.test.ts`: changes-only segment upload, idempotent no-op, multi-segment record/event merge, deterministic same-record selection, compaction at the segment limit, cross-device deletion propagation, legacy-document migration and stale-legacy isolation, missing-remote upload of synced records, unreadable-object snapshot rebuild, unsupported-object fallback, and install-preference preservation.
+  - `tests/sync/resolve.test.ts`: keep-local upload, remote adoption without upload, and rejection of stale conflicts.
+  - `tests/storage/sync.test.ts`: tombstone defaults, replacement, retention-window pruning, invalid-timestamp preservation, preservation of preferences and conflicts, and invalid-target rejection.
+  - `tests/sync/manual.test.ts`: encrypted WebDAV upload, idempotent second run, wrong-passphrase rejection with queued local data preserved, passphrase requirement, and generic encrypted provider synchronization.
+  - `tests/sync/codec.test.ts`: encrypted codec round-trip and wrong-passphrase rejection.
+  - `tests/sync/webdav-provider.test.ts`: legacy document reads/writes plus object PROPFIND parsing, MKCOL creation, If-None-Match uploads, object reads/removes, and duplicate-key conflicts.
+- `npm run build` and `npm run build:standalone` — passed.
+- `npx playwright test e2e/sync.spec.ts` — 4 tests passed: settings form, provider chooser swapping WebDAV fields for OAuth client ID and connect, intercepted WebDAV object upload, ciphertext-only payload, last-sync status, keep-local conflict resolution, and enable/disable persistence across reload.
+- Remaining: none for Phase 7. Progress replay covers reviews and resets; only events written before settings snapshots fall back to record merge. Optional automatic repetition is implemented and off by default.
+
+### P7.9 verification evidence
+
+- `e2e/sync.spec.ts` — manual synchronization from the settings page over mocked WebDAV; asserts the uploaded document does not contain the study-set name or passphrase.
+- `e2e/sync.spec.ts` — seeded conflict renders keep-local/use-remote actions; keep-local removes the conflict and marks the record to win the next upload.
+- `e2e/sync.spec.ts` — the enable toggle disables the form and remains disabled after a reload.
+- `tests/sync/auto-sync.test.ts` — coalesced debounced runs, a two-minute maximum wait under continuous activity, no overlapping runs, follow-up after changes during a run, flush on demand, error reporting, and disarm/stop.
+- `tests/storage/changes.test.ts` — storage change notifications, failed-write silence, listener isolation, unsubscribe, and inner-adapter unwrapping.
+- `tests/storage/sync.test.ts` — per-install preference defaults, persistence, and preservation of unrelated install data.
+- The panel warns that a lost passphrase is unrecoverable, that automatic runs follow local changes only while the tab is open, and that background synchronization is not guaranteed.
+
+## P7.9 — Synchronization user interface
+
+- [x] Enable and disable synchronization. **Verified: a per-install toggle disables the form, stops automatic runs, and persists without being uploaded or backed up.**
+- [x] Connect and disconnect a provider. **Verified in the settings UI: choosing Google Drive or Dropbox shows an OAuth client ID field, the exact redirect URI to register, and Connect/Disconnect actions. The public client ID and last provider are remembered in local storage; tokens and passphrases never are. `completeOAuthRedirect` exchanges the code on boot, the session lives in tab memory, and pending state expires after ten minutes. WebDAV remains stateless with per-run credentials.**
+- [x] Run manual synchronization. **Verified: the settings page runs an encrypted WebDAV, Google Drive, or Dropbox synchronization through the same provider-independent engine and reports uploaded/downloaded counts.**
+- [x] Run optional synchronization while the application is open. **Verified: an opt-in controller runs once about thirty seconds after a local study change (with a two-minute maximum wait under continuous activity); runs never overlap, a change during a run schedules one follow-up, and a flush runs on `visibilitychange` to hidden and on `pagehide`. It never runs in the background.**
+- [x] Show last successful synchronization. **Verified: the settings page reads `lastSyncedAt` from the install `syncState` record.**
+- [x] Show actionable errors and conflict status. **Verified: provider/crypto errors are announced with `role="alert"`; conflicts offer keep-this-device and use-remote actions.**
+- [x] Explain that background synchronization is not guaranteed. **Verified: the settings page states that automatic runs follow local changes while the tab is open and never in the background.**
+
+## P7.10 — Synchronization testing
+
+- [x] Test each provider adapter independently with mocks. **Verified: WebDAV, Google Drive, and Dropbox each have mocked-transport suites covering revisions, errors, and recovery.**
+- [x] Test repeated synchronization for idempotency. **Verified in `tests/sync/engine.test.ts` and `tests/sync/manual.test.ts`.**
+- [x] Test interrupted uploads and downloads. **Verified: empty remote documents are treated as absent for WebDAV, Google Drive, and Dropbox; a failed local apply re-merges safely; an undecodable remote payload leaves queued local records pending.**
+- [x] Test expired and revoked authentication. **Verified: expired tokens refresh, a rejected refresh clears the session, and provider 401/403 responses map to retryable authentication errors.**
+- [x] Test conflicting changes from two devices. **Verified: same-ID conflicts keep both versions and persist both copies.**
+- [x] Test provider disconnection without local data loss. **Verified: failed runs leave records pending and retryable.**
+- [x] Test offline queue retention and later synchronization. **Verified: network and auth failures preserve the queue; a later run uploads it.**
+- [x] Test encryption round-trip and tamper rejection. **Verified: codec and crypto tests cover round-trip, wrong passphrase, and tampered envelope fields.**
+- [x] Test `file://` manual backup and restore with cloud synchronization unavailable. **Verified: `e2e/storage.spec.ts` imports and exports a backup from a standalone `file://` origin without any provider call.**
+- [x] Document provider setup and runtime limitations. **Verified: `docs/SYNC.md` documents delta segments for WebDAV, Google Drive, and Dropbox, object-directory requirements, encryption, deletion and reset tombstones, conflict behavior, and the fallback/background/`file://` limitations.**
+
+**Milestone M7: Optional encrypted cross-device synchronization is available for Google Drive, Dropbox, and WebDAV.**
+
+---
+
+# 11. Phase 8 — Language Expansion
 
 **Priority:** High
 
-Implement the additional Japanese learning categories.
+Implement the additional Japanese learning categories and the Russian language module.
 
 Do not implement all categories as independent applications.
 
 Reuse the language module, content system, exercise engine, and scheduling engine.
 
-## P7.1 — Hiragana
+## P8.1 — Hiragana
 
 - [x] Basic hiragana chart.
 - [x] Dakuten.
@@ -800,7 +990,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Writing exercises. Typed writing targets; canvas/stroke order is not
       implemented.
 
-## P7.2 — Katakana
+## P8.2 — Katakana
 
 - [x] Basic katakana chart.
 - [x] Dakuten.
@@ -811,7 +1001,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Reading exercises.
 - [x] Writing exercises.
 
-## P7.3 — Vocabulary
+## P8.3 — Vocabulary
 
 - [x] Vocabulary model.
 - [x] Word readings.
@@ -824,7 +1014,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Related-word references. `relatedItemIds` is validated globally; the
       katakana loanword collection and foundation sentences use it.
 
-## P7.4 — Grammar
+## P8.4 — Grammar
 
 - [x] Grammar model.
 - [x] Pattern explanations.
@@ -836,7 +1026,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
       fill-in-the-blank and cloze generators.
 - [x] Grammar exercises.
 
-## P7.5 — Conjugation
+## P8.5 — Conjugation
 
 - [x] Verb classification.
 - [x] Godan verbs.
@@ -852,7 +1042,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Causative forms.
 - [x] Conditional forms.
 
-## P7.6 — Numbers and counters
+## P8.6 — Numbers and counters
 
 - [x] Number reading.
 - [x] Dates.
@@ -862,7 +1052,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Irregular readings.
 - [x] Practice exercises.
 
-## P7.7 — Sentences and reading
+## P8.7 — Sentences and reading
 
 - [x] Sentence model.
 - [x] Furigana display. Rendered as ruby without HTML injection.
@@ -874,19 +1064,61 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Comprehension questions.
 - [x] Sentence construction. Sentence-ordering exercises use item tokens.
 
+## P8.8 — Russian language module
+
+- [x] Define the Russian module with Cyrillic writing-system metadata.
+- [x] Normalize uppercase and lowercase Cyrillic input.
+- [x] Fold `ё` and `е` for answer comparison.
+- [x] Strip display-only stress marks before speech and comparison.
+- [x] Keep different Russian words different after normalization.
+- [x] Provide Cyrillic search folding.
+- [x] Leave romaji, kana, kanji, furigana, counters, and Japanese conjugation absent instead of stubbing them.
+- [x] Add the 33-letter alphabet collection.
+- [x] Add numbers from 0 through 1000, including the compound forms from 21 to 29.
+- [x] Add 526 high-frequency vocabulary items with stress-marked display forms and meanings.
+- [x] Add 45 grammar points with examples and cloze practice.
+- [x] Add 120 everyday sentences with translations and generated blanks.
+- [x] Add 12 reading passages with comprehension questions.
+- [x] Add six CEFR-graded vocabulary decks (A1–C2, 5,364 words) with level badges and dashboard cards.
+- [x] Add seven courses with 65 lessons covering alphabet, vocabulary, grammar, cases, conversation, and reading.
+- [x] Persist the active language selection without deleting existing progress.
+
+Evidence: `tests/languages/russian.test.ts` covers normalization, stress stripping,
+answer checking, speech text, and capability metadata. `tests/content/russian.test.ts`
+covers item totals, unique IDs, alphabet and number coverage, sentence blanks,
+grammar cloze, reading answer indices, and course references. `npm run
+validate:content` includes all twelve Russian collections. `tests/content/levels.test.ts`
+covers both JLPT and CEFR metadata, and the Russian content test asserts that every
+Russian item carries a supported CEFR level. It also verifies the manifest
+declares a level for every graded deck and that C1/C2 contain no core-deck or
+basic corpus words. The browser runtime test verifies Russian language switching
+and the A1–C2 dashboard decks.
+
+## P8.9 — Shared infrastructure integration
+
+- [x] Use one language-neutral module interface for Japanese and Russian.
+- [x] Keep Japanese-specific and Russian-specific rules inside their modules.
+- [x] Use the shared exercise engine for language-specific content.
+- [x] Use shared progress tracking, review history, and scheduling.
+- [x] Keep language selection local and non-destructive.
+- [x] Add a Russian-specific spaced-repetition integration test through the study service. **Verified: `tests/study/service.test.ts` drives Russian vocabulary through the shared queue, language-module answer checking, session evaluation, SRS intervals, lapses, review-history snapshots, and retry scheduling.**
+
 **Acceptance criteria:**
 
 - [x] All implemented categories use the shared learning infrastructure.
 - [x] Content can be extended through data imports.
 - [x] Japanese-specific processing stays in the Japanese module.
+- [x] Russian-specific processing stays in the Russian module.
+- [x] Neither language module assumes the other language's writing system, transliteration, grammar, or answer-validation rules.
 
-**Milestone M7: Comprehensive Japanese learning foundations are available.**
+**Milestone M8: Comprehensive Japanese and Russian learning foundations are available.**
 
 **Verification evidence:**
 
-- `npm run validate:content` — 16 collections and 5,987 items (Phase 7
-  baseline; Phase 9 adds the Foundation Kanji collection and two reading
-  passages for a current total of 17 collections and 6,009 items).
+- `npm run validate:content` — 16 collections and 5,987 items (Phase 8
+  baseline; Phase 10 adds the Foundation Kanji collection and two reading
+  passages. The current total is 29 collections and 12,148 items, including 6,139
+  Russian items).
   - Full hiragana and katakana charts: 104 items each across basic, dakuten,
     handakuten, and combination groups.
   - Katakana loanwords: 20 items; small-tsu/long-sound vocabulary: 15 items;
@@ -896,9 +1128,17 @@ Reuse the language module, content system, exercise engine, and scheduling engin
   - Conjugation: 219 items across verbs and adjectives.
   - Foundation sentences: 14 items; reading passages: 4 items.
   - Migrated JLPT decks: 5,321 items, unchanged.
+  - Russian: 33 letters, 39 numbers, 526 core words, 45 grammar points, 120
+    sentences, and 12 readings, plus CEFR decks of 481 (A1), 478 (A2), 763 (B1),
+    1,642 (B2), 1,000 (C1), and 1,000 (C2) words — 6,139 items across 12
+    collections.
 - `npm test` — 537 tests passed across 25 files, including conjugation,
   number/counter readings, furigana parsing, new-category validation,
-  comprehension/writing generation, and built-in content integrity.
+  comprehension/writing generation, and built-in content integrity. The current
+  suite also includes the Russian spaced-repetition integration test in
+  `tests/study/service.test.ts`, which exercises case folding, `ё` folding,
+  stress-mark stripping, SRS intervals, lapses, review-history settings, and
+  retry scheduling through the shared study service.
 - `npm run test:e2e` — 18 Playwright tests passed for root, subpath, offline,
   standalone `file://`, JSON/ZIP import and export, storage fallback, study
   sessions, and reading-comprehension furigana rendering.
@@ -908,8 +1148,8 @@ Reuse the language module, content system, exercise engine, and scheduling engin
   the synchronous startup path still requests all built-in collections, which
   remains a known limitation.
 
-> Known limitations at Phase 7: writing was typed rather than canvas-based.
-> Phase 9 adds canvas tracing with optional stroke-order guides, but handwriting
+> Known limitations at Phase 8: writing was typed rather than canvas-based.
+> Phase 10 adds canvas tracing with optional stroke-order guides, but handwriting
 > is still self-assessed. Pronunciation runs on an offline eSpeak NG engine; pitch-accent data
 > remains absent. Number readings above 999,999,999,999 are rejected instead of
 > guessed. Counter support is limited to the counters listed in the built-in
@@ -918,11 +1158,11 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 
 ---
 
-# 11. Phase 8 — Courses, Dashboard, and Statistics
+# 12. Phase 9 — Courses, Dashboard, and Statistics
 
 **Priority:** Medium
 
-## P8.1 — Course system
+## P9.1 — Course system
 
 - [x] Define course model.
 - [x] Define lesson model.
@@ -932,7 +1172,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Reference shared learning items.
 - [x] Integrate exercises into lessons.
 
-## P8.2 — Dashboard
+## P9.2 — Dashboard
 
 - [x] Continue learning.
 - [x] Due reviews.
@@ -941,7 +1181,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Course progression.
 - [x] Learning recommendations.
 
-## P8.3 — Statistics
+## P9.3 — Statistics
 
 - [x] Total reviews.
 - [x] Accuracy.
@@ -957,7 +1197,7 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 - [x] Course progression is separate from SRS progress.
 - [x] Statistics are derived from actual local records.
 
-**Milestone M8: Learning management experience is complete.**
+**Milestone M9: Learning management experience is complete.**
 
 **Verification evidence:**
 
@@ -998,11 +1238,11 @@ Reuse the language module, content system, exercise engine, and scheduling engin
 
 ---
 
-# 12. Phase 9 — Advanced Learning
+# 13. Phase 10 — Advanced Learning
 
 **Priority:** Medium
 
-## P9.1 — Kanji enhancements
+## P10.1 — Kanji enhancements
 
 - [x] Radicals.
 - [x] Character components.
@@ -1016,7 +1256,7 @@ components where confidently known. Each item links a KanjiVG stroke-order SVG.
 Item detail pages render the reference fields and a canvas tracing surface.
 Writing practice is self-assessed; it does not grade stroke order or shape.
 
-## P9.2 — Listening
+## P10.2 — Listening
 
 - [x] Audio player.
 - [x] Playback speed.
@@ -1033,7 +1273,7 @@ WebAssembly engine, so any built-in or imported item with speech text can be
 spoken; listening exercises still appear only when the content provides audio
 media.
 
-## P9.3 — Pronunciation
+## P10.3 — Pronunciation
 
 - [x] Pronunciation recordings.
 - [x] Pitch-accent references.
@@ -1055,7 +1295,7 @@ schema accepts an optional `pitchAccent` field; the Japanese module parses H/L
 notation into an accessible contour shown on item pages. No built-in pitch-accent
 dataset exists.
 
-## P9.4 — Advanced reading
+## P10.4 — Advanced reading
 
 - [x] Furigana controls.
 - [x] Vocabulary lookup.
@@ -1082,11 +1322,12 @@ and furigana toggling.
 
 **Verification evidence (current):**
 
-- `npm run validate:content` — 20 collections and 6,218 items, including all
-  5,321 migrated JLPT cards unchanged, 20 Foundation Kanji, and the Russian
-  alphabet, numbers, and core vocabulary.
-- `npm test` — 688 tests across 47 files (the memory benchmark is skipped unless Node runs with --expose-gc).
-- `npm run test:e2e` — 34 Playwright tests, including media, kanji, dictionary,
+- `npm run validate:content` — 29 collections and 12,148 items, including all
+  5,321 migrated JLPT cards unchanged, 20 Foundation Kanji, and 6,139 Russian
+  items across alphabet, numbers, vocabulary, grammar, sentences, reading, and
+  the A1–C2 CEFR decks.
+- `npm test` — 934 tests passed, 1 skipped, across 70 files (the memory benchmark is skipped unless Node runs with --expose-gc).
+- `npm run test:e2e` — 40 Playwright tests, including media, kanji, dictionary,
   kana detail, offline eSpeak NG pronunciation, the missing-audio-source
   message, furigana toggle, offline stroke-order image, offline imported audio,
   and syllabic-n typing. Lazy collection loading has unit coverage for the
@@ -1096,15 +1337,15 @@ and furigana toggling.
 - Biome excludes the third-party KanjiVG SVG sources because their XML entity
   declarations are valid SVG but are not supported by Biome's parser.
 
-**Milestone M9: Advanced Japanese features are available.**
+**Milestone M10: Advanced Japanese features are available.**
 
 ---
 
-# 13. Phase 10 — Polish and Release
+# 14. Phase 11 — Polish and Release
 
 **Priority:** High
 
-## P10.1 — UI polish
+## P11.1 — UI polish
 
 - [x] Responsive layouts.
 - [x] Dark mode.
@@ -1124,7 +1365,7 @@ styles cover keyboard use, and the shared CSS keeps the reduced-motion override.
 Loading, error, and storage-status surfaces were already present and remain
 covered by the dashboard, settings, and storage tests.
 
-## P10.2 — Performance
+## P11.2 — Performance
 
 - [x] Optimize application bundle.
 - [x] Optimize content loading.
@@ -1161,7 +1402,7 @@ Evidence (2026-12-11):
   the Vitest Node environment. Browser file IO and browser heap profiling are
   still not measured.
 
-## P10.3 — Reliability
+## P11.3 — Reliability
 
 - [x] Test all execution environments. _(GitHub Pages and repository-subpath smoke test passed live.)_
 - [x] Test backup and restoration.
@@ -1174,7 +1415,7 @@ Evidence (2026-12-11):
 Evidence: backup export/merge/replace, browser storage fallback, corrupted JSON and ZIP rejection, cached offline reloads, and the waiting-worker update flow have automated coverage. `e2e/runtime.spec.ts` rewrites `dist/sw.js`, confirms the settings panel reports an update, reloads through `SKIP_WAITING`, and verifies the cache returns to Ready. `e2e/content.spec.ts` deletes the stored `mediaAssets` records of an installed pack and confirms the item reports that the reference audio cannot be played instead of silently borrowing another file. The migration suite replays version 1 to version 2.
 The live GitHub Pages deployment and repository-subpath routing, persisted IndexedDB study-set reload, 58-file offline-cache readiness, offline reload, and Russian language switching have been browser-verified. The database migration suite replays version 1 to version 2, but a database from a real version-1 browser session remains unverified.
 
-## P10.4 — Documentation
+## P11.4 — Documentation
 
 - [x] Complete README.
 - [x] Document standalone usage.
@@ -1186,26 +1427,28 @@ The live GitHub Pages deployment and repository-subpath routing, persisted Index
 - [x] Document backup format.
 - [x] Document contribution workflow.
 
-## P10.5 — Release
+## P11.5 — Release
 
 - [x] Final production build.
 - [x] Final standalone build.
 - [x] Final deployment test. _(Production GitHub Pages browser smoke test passed: landing page, repository-subpath hash reload, IndexedDB study-set persistence, 58/58 offline cache readiness, offline reload, and Russian language selection.)_
 - [x] Verify GitHub Pages. _(Workflow 48779013125 succeeded for commit `7748510da59b7297615afedd1305fc852e332999`; live site returned HTTP 200.)_
 - [x] Verify offline behavior.
-- [x] Tag the first release. _(Local annotated tag `v0.1.0` created from the current commit; pushing the tag is left to the repository owner.)_
-- [ ] Publish release notes. _(Release notes are written in the `v0.1.0` tag message; publishing them on GitHub requires pushing the tag.)_
+- [x] Tag the first release. _(Local annotated tag `v0.2.0` created from the release commit; pushing the tag is left to the repository owner.)_
+- [ ] Publish release notes. _(Release notes are written in the `v0.2.0` tag message, including synchronization; publishing them on GitHub requires pushing the tag.)_
 
 **Verification evidence (current):**
 
-- `npm run validate:content` — 20 collections and 6,218 items, including all
-  5,321 migrated JLPT cards unchanged, 20 Foundation Kanji, and Russian content.
-- `npm test` — 688 tests across 47 files (the memory benchmark is skipped unless Node runs with --expose-gc).
-- `npm run test:e2e` — 34 Playwright tests pass, including theme persistence,
+- `npm run validate:content` — 29 collections and 12,148 items, including all
+  5,321 migrated JLPT cards unchanged, 20 Foundation Kanji, and 6,139 Russian
+  items across 12 collections.
+- `npm test` — 939 tests passed, 1 skipped, across 70 files (the memory benchmark is skipped unless Node runs with --expose-gc).
+- `npm run test:e2e` — 42 Playwright tests pass, including theme persistence,
   responsive overflow, JLPT level navigation, offline eSpeak NG pronunciation,
-  audio lifecycle, missing-audio messaging, stored-media loss, the
-  waiting-worker update flow, repository-subpath hosting, and standalone
-  `file://`.
+  dictionary pronunciation and its dismissible error notice, audio lifecycle,
+  missing-audio messaging, stored-media loss, the waiting-worker update flow,
+  repository-subpath hosting, standalone `file://`, encrypted WebDAV
+  synchronization, provider selection, and conflict resolution.
 - Production GitHub Pages smoke test (2026-12-11): dashboard rendered,
   `/truelingo/` deep link and refresh worked, an IndexedDB study set survived
   reload, the Service Worker cached 58/58 files, an offline reload rendered the
@@ -1215,15 +1458,18 @@ The live GitHub Pages deployment and repository-subpath routing, persisted Index
 - The standalone HTML applies the saved theme before the stylesheet loads and
   was exercised from `file://` with JavaScript modules blocked.
 
-**Known release blockers:** release tagging and publishing are not done. The
-migrated JLPT data still has unresolved licensing/provenance. A real browser
-database created by schema version 1 has not been upgraded in place.
+**Known release blockers:** publishing is not done. The local signed tag `v0.2.0`
+points at the release commit and must be pushed. Dataset redistribution licensing
+was confirmed by the repository owner. A real browser database created by schema
+version 1 has not been upgraded in place. Google Drive and Dropbox have
+mocked-transport coverage only, not a live provider account; Google's token also
+expires after about an hour. Browser heap and file-IO profiling remain open.
 
-**Milestone M10: TrueLingo initial public release.**
+**Milestone M11: TrueLingo initial public release.**
 
 ---
 
-# 14. Definition of Done
+# 15. Definition of Done
 
 A task is complete only when:
 
@@ -1238,9 +1484,11 @@ A task is complete only when:
 
 Do not mark tasks complete based solely on code generation.
 
+Synchronization work additionally requires tests for offline queues, interrupted transfers, expired authentication, repeated synchronization, conflicting changes, and provider disconnection.
+
 ---
 
-# 15. Recommended Development Order
+# 16. Recommended Development Order
 
 The recommended implementation order is:
 
@@ -1266,16 +1514,19 @@ M5  Generalized learning engine
 M6  Import and export
  |
  v
-M7  Japanese learning expansion
+M7  Optional encrypted cross-device synchronization
  |
  v
-M8  Courses and statistics
+M8  Language expansion (Japanese and Russian)
  |
  v
-M9  Advanced learning
+M9  Courses and statistics
  |
  v
-M10 Polish and release
+M10 Advanced learning
+ |
+ v
+M11 Polish and release
 ```
 
 The project should be usable after each meaningful milestone.
@@ -1284,7 +1535,7 @@ Do not postpone all testing until the end.
 
 ---
 
-# 16. First Development Milestone
+# 17. First Development Milestone
 
 The first practical objective is not to implement the complete language-learning platform.
 

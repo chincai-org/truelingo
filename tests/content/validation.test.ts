@@ -84,6 +84,18 @@ describe("content manifest validation", () => {
     expect(parsed.collections).toEqual([entry()]);
   });
 
+  it("carries a graded deck level through the manifest", () => {
+    const parsed = validateManifest(
+      manifest([
+        entry({ level: "A1" }),
+        entry({ id: "other", contentPath: "builtin/other" }),
+      ]),
+    );
+
+    expect(parsed.collections[0]?.level).toBe("A1");
+    expect(parsed.collections[1]?.level).toBeUndefined();
+  });
+
   it("rejects an unsupported manifest version", () => {
     const issues = issuesOf(() =>
       validateManifest({ ...manifest([entry()]), version: 99 }),
@@ -180,7 +192,7 @@ describe("content collection validation", () => {
           partOfSpeech: ["noun"],
           examples: [
             {
-              japanese: "私は学生です。",
+              text: "私は学生です。",
               reading: "わたしはがくせいです。",
               translation: "I am a student.",
             },
@@ -196,7 +208,7 @@ describe("content collection validation", () => {
           comparison: "が marks the subject.",
           examples: [
             {
-              japanese: "私は学生です。",
+              text: "私は学生です。",
               translation: "I am a student.",
             },
           ],
@@ -216,7 +228,7 @@ describe("content collection validation", () => {
           valueReading: "かいて",
           examples: [
             {
-              japanese: "手紙を書いてください。",
+              text: "手紙を書いてください。",
               translation: "Please write a letter.",
             },
           ],
@@ -668,9 +680,9 @@ describe("content collection validation", () => {
 
   it("preserves valid collection metadata", () => {
     const metadata = {
-      uniqueId: "JLPT N5",
+      sourceDeck: "JLPT N5",
       instructions: "Type the reading!",
-      answerCompareStrategy: "CONVERT_KANA",
+      answerStrategy: "KANA",
     };
     const collection = validateCollection({
       ...kanaCollection(),
@@ -753,6 +765,75 @@ describe("content collection validation", () => {
     expect(item.data.examples).toEqual([
       { word: "а", translation: "А lowercase" },
     ]);
+  });
+
+  it("accepts language-neutral grammar examples", () => {
+    const base = {
+      ...kanaCollection(),
+      languageId: "ru",
+      category: "grammar" as const,
+    };
+    const collection = validateCollection({
+      ...base,
+      category: "grammar",
+      items: [
+        {
+          id: "ru:grammar:0001",
+          languageId: "ru",
+          type: "grammar",
+          collectionId: base.id,
+          tags: [],
+          data: {
+            pattern: "consonant = masculine",
+            meaning: "Masculine nouns",
+            examples: [
+              { text: "Это мой брат.", translation: "This is my brother." },
+            ],
+            cloze: { text: "Это мой ___.", answer: "брат" },
+          },
+        },
+      ],
+    });
+
+    const item = collection.items[0];
+    if (item === undefined || item.type !== "grammar") {
+      throw new Error("The grammar fixture is missing its item.");
+    }
+    expect(item.data.examples).toEqual([
+      { text: "Это мой брат.", translation: "This is my brother." },
+    ]);
+  });
+
+  it("rejects a grammar example with no example text", () => {
+    const base = {
+      ...kanaCollection(),
+      languageId: "ru",
+      category: "grammar" as const,
+    };
+    const issues = issuesOf(() =>
+      validateCollection({
+        ...base,
+        category: "grammar",
+        items: [
+          {
+            id: "ru:grammar:0002",
+            languageId: "ru",
+            type: "grammar",
+            collectionId: base.id,
+            tags: [],
+            data: {
+              pattern: "consonant = masculine",
+              meaning: "Masculine nouns",
+              examples: [{ translation: "This is my brother." }],
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(issues.some((issue) => issue.path.endsWith("examples[0]"))).toBe(
+      true,
+    );
   });
 
   it("rejects a vocabulary example with no example text", () => {

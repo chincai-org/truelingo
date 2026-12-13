@@ -191,9 +191,6 @@ export function calculateStatistics(input: StatisticsInput): StudyStatistics {
     input.languageId === undefined
       ? content.list()
       : content.list({ languageId: input.languageId });
-  const activity = activityByDate(history);
-  const streaks = calculateStreaks(activity, now);
-  const latest = latestProgressByItem(input.progress);
 
   const itemCollection = new Map<string, string>();
   for (const collection of scope) {
@@ -201,6 +198,17 @@ export function calculateStatistics(input: StatisticsInput): StudyStatistics {
       itemCollection.set(item.id, collection.id);
     }
   }
+
+  // History, streaks, and activity follow the same language scope as the
+  // collections they are shown beside. Without this, switching to Russian
+  // would still report Japanese reviews and streaks.
+  const scopedHistory =
+    input.languageId === undefined
+      ? history
+      : history.filter((record) => itemCollection.has(record.itemId));
+  const activity = activityByDate(scopedHistory);
+  const streaks = calculateStreaks(activity, now);
+  const latest = latestProgressByItem(input.progress);
 
   const dueByCollection = new Map<string, number>();
   let dueReviews = 0;
@@ -260,7 +268,7 @@ export function calculateStatistics(input: StatisticsInput): StudyStatistics {
   const reviewTotals = new Map<string, { reviews: number; correct: number }>();
   const reviewedItemIds = new Set<string>();
   let correctReviews = 0;
-  for (const record of history) {
+  for (const record of scopedHistory) {
     reviewedItemIds.add(record.itemId);
     if (record.result === "correct") {
       correctReviews += 1;
@@ -310,15 +318,16 @@ export function calculateStatistics(input: StatisticsInput): StudyStatistics {
     dailyActivity.push(activity.get(date) ?? { date, reviews: 0, correct: 0 });
   }
 
-  const totalItems = content.itemCount();
+  const totalItems = itemCollection.size;
   const seenItems = [...latest.keys()].filter((itemId) =>
     itemCollection.has(itemId),
   ).length;
 
   return {
-    totalReviews: history.length,
+    totalReviews: scopedHistory.length,
     correctReviews,
-    accuracy: history.length === 0 ? null : correctReviews / history.length,
+    accuracy:
+      scopedHistory.length === 0 ? null : correctReviews / scopedHistory.length,
     reviewedItems: reviewedItemIds.size,
     activeDays: activity.size,
     currentStreak: streaks.current,

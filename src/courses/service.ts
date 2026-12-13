@@ -1,5 +1,6 @@
 import type { ContentRegistry } from "../content/registry";
 import type { ContentItem } from "../content/types";
+import { pendingSyncMetadata } from "../storage/sync";
 import type { CourseProgressRecord, StorageAdapter } from "../storage/types";
 import {
   type Course,
@@ -152,6 +153,7 @@ export function createCourseService(
           ...(existing?.completedLessons ?? []),
           { lessonId, completedAt: timestamp },
         ],
+        sync: pendingSyncMetadata(existing?.sync),
         updatedAt: timestamp,
       };
       await storage.put("courseProgress", progress);

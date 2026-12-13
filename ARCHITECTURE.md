@@ -24,7 +24,7 @@ It must operate in three environments:
 
 All three environments use the same application logic.
 
-Only the runtime bootstrap, asset loading strategy, and storage capabilities differ.
+Only the runtime bootstrap, asset loading strategy, storage capabilities, and availability of optional cloud synchronization differ.
 
 ## 1.1 High-Level Architecture
 
@@ -72,6 +72,7 @@ The application is divided into these layers:
 | Content system   | Load and validate learning material            |
 | Scheduler        | Calculate review dates                         |
 | Persistence      | Save and retrieve local data                   |
+| Synchronization  | Optional encrypted transfer between devices    |
 | Import/export    | Manage external learning materials and backups |
 | Offline manager  | Handle HTTP-hosted offline caching             |
 
@@ -395,20 +396,34 @@ They must not become independent applications.
 
 ## 5.1 Language Module Responsibilities
 
-A language module may provide:
+The shared core owns language-independent functionality:
+
+- Learning sessions.
+- Exercises and assessment infrastructure.
+- Spaced repetition.
+- Progress tracking and statistics.
+- Study sets.
+- Content import and export.
+- Persistence.
+- Synchronization.
+
+Language modules own language-specific functionality:
 
 - Language identification.
-- Writing-system information.
+- Writing systems and character handling.
 - Input normalization.
 - Answer checking.
 - Input conversion.
+- Transliteration where applicable.
 - Pronunciation support.
 - Language-specific content validation.
 - Language-specific exercise implementations.
-- Grammar, conjugation, number, and counter rules.
+- Grammar, conjugation, declension, number, and counter rules.
 - Furigana parsing and display support.
 
-A language module should not directly manage global application storage.
+A language module should not directly manage global application storage, scheduling, or session state.
+
+The core must not assume that all languages use Kanji, Kana, Romaji, Cyrillic, transliteration, or the same grammar and answer-normalization rules. Japanese and Russian are separate modules; neither defines the behavior of the other.
 
 ## 5.2 Interface
 
@@ -502,6 +517,30 @@ Keep Japanese-specific rules out of the core.
 
 Language modules are added only when their product behavior is in scope. The initial supported modules are Japanese and Russian; language-specific rules stay inside their respective modules, while application services and shared content systems remain language-neutral.
 
+## 5.4 Russian Module
+
+Suggested structure:
+
+```text
+languages/
+└── russian/
+    ├── index.ts
+    ├── text.ts
+    └── speech.ts
+```
+
+The Russian module implements Cyrillic normalization, answer checking, stress-mark stripping, display readings, and search folding. It reports only the capabilities it provides:
+
+- Cyrillic writing system.
+- Direct Cyrillic input, with no transliteration input conversion.
+- Answer checking.
+
+It does not implement romaji conversion, kana, kanji, furigana, counters, or Japanese conjugation. Those capabilities remain absent rather than stubbed, which keeps optional language features genuinely optional.
+
+Russian stress marks are display-only metadata. They are removed before speech synthesis and answer comparison, and `ё` and `е` are folded for comparison. Different words must still remain different after normalization.
+
+The Russian content collections and courses are registered through the same content, exercise, scheduling, and progress infrastructure as Japanese.
+
 ---
 
 # 6. Content Architecture
@@ -525,7 +564,7 @@ The application should distinguish between content packs, collections, and indiv
 
 Do not use `deck` as the primary application concept.
 
-The original TrueKana decks should become content collections.
+The original JLPT decks should become content collections.
 
 ## 6.2 Content Manifest
 
@@ -818,7 +857,7 @@ Answer evaluation and scheduling are separate operations.
 
 # 9. Study Set and Progress Model
 
-Study sets retain the useful behavior from TrueKana.
+Study sets retain the useful behavior of the original implementation.
 
 ## 9.1 Study Set
 
@@ -899,7 +938,12 @@ At minimum:
 - Study set ID.
 - Result.
 - Review timestamp.
+- Stable event ID.
+- Stable device ID.
+- Scheduling algorithm and version.
 - Scheduling information needed for meaningful historical analysis.
+
+Review events are immutable and append-oriented. Synchronization must not create duplicate events, discard events, or rewrite history during replay.
 
 Avoid duplicating entire learning item objects in review history.
 
@@ -926,7 +970,7 @@ It returns:
 
 ## 10.1 Initial Algorithms
 
-Port the existing TrueKana behavior.
+Port the existing scheduling behavior.
 
 Preserve:
 
@@ -1113,9 +1157,8 @@ Supports standalone datasets.
 
 The current format is a `truelingo-collection` envelope with
 `formatVersion: 1` and a `collection` object. A bare collection object is also
-accepted, and legacy TrueKana decks with `uniqueId`, `name`, and `cards` are
-adapted into vocabulary collections. Alternate readings and original meanings
-are preserved, and deterministic IDs let a reimport target the same collection.
+accepted. The legacy deck shape (`uniqueId`, `name`, `cards`) is rejected and
+must be converted to a native collection first.
 
 Single JSON files cannot reference external media. Media belongs to a ZIP pack.
 
@@ -1192,9 +1235,164 @@ Keep these formats separate.
 
 ---
 
-# 13. Offline Architecture
+# 13. Synchronization Architecture
 
-## 13.1 HTTP Environments
+Synchronization is optional and provider-independent.
+
+It must not change the local-first behavior of the application. Learning, progress, imports, and backups work without a provider, a network connection, or an account.
+
+## 13.1 Layer Boundaries
+
+```text
+Features and Settings
+          |
+          v
+  Synchronization Engine  <---->  Encryption Layer
+          |                              |
+          v                              v
+   Storage / Repositories          Provider Adapter
+                                         |
+                                         v
+                                    Provider API
+```
+
+The synchronization engine coordinates work and never calls a provider API directly.
+
+Provider API and authentication logic live only in provider adapters.
+
+The engine reads and writes through repository or storage interfaces, not raw IndexedDB calls.
+
+## 13.2 Synchronization Engine
+
+Responsibilities:
+
+- Coordinate synchronization runs.
+- Track local and remote synchronization state.
+- Determine what changed since the last successful synchronization.
+- Manage the offline synchronization queue.
+- Coordinate conflict resolution.
+- Preserve data integrity across retries and interruptions.
+- Report status and errors without blocking learning.
+
+Synchronization must be idempotent. Running it again after a partial upload, a lost response, or a repeated manual request must not duplicate data.
+
+## 13.3 Provider Adapters
+
+Required adapters:
+
+- Google Drive.
+- Dropbox.
+- WebDAV.
+
+A conceptual adapter interface:
+
+```typescript
+export interface SyncProviderAdapter {
+  readonly id: string;
+
+  connect(): Promise<void>;
+  disconnect(): Promise<void>;
+
+  getRemoteRevision(path: string): Promise<string | undefined>;
+
+  download(path: string): Promise<Uint8Array | undefined>;
+
+  upload(
+    path: string,
+    data: Uint8Array,
+    expectedRevision?: string,
+  ): Promise<string>;
+}
+```
+
+The exact interface may change. The boundary must not.
+
+Each adapter owns:
+
+- Provider endpoint details.
+- Provider-specific request and response formats.
+- Provider authentication and token refresh.
+- Provider error mapping.
+
+The synchronization engine must contain no Google Drive, Dropbox, or WebDAV API logic.
+
+## 13.4 Encryption Layer
+
+Encryption happens in the client before upload.
+
+- Use authenticated encryption.
+- Derive keys from a user-controlled secret or passphrase.
+- Keep plaintext keys and passphrases out of provider requests, URLs, logs, and error messages.
+- Encrypt before the provider adapter receives the payload, so provider-specific code never sees plaintext learning data.
+- Treat remote ciphertext as untrusted input and validate it after decryption.
+
+Encryption protects cloud-stored data from the provider and other storage users. It does not protect a compromised device or data after decryption in the application.
+
+## 13.5 Data Integrity
+
+Synchronization relies on:
+
+- Globally unique review event IDs.
+- Stable device IDs.
+- Event timestamps.
+- Monotonic local synchronization metadata.
+- Remote revision or version metadata.
+- Idempotent upload and merge operations.
+
+Rules:
+
+- Review events are immutable.
+- Repeated synchronization must not create duplicate review events.
+- Review history must never be discarded during merging or replay.
+- Concurrent reviews from different devices must both be preserved.
+- Progress must not be reconciled with a simplistic last-write-wins rule.
+- Conflict resolution must be deterministic, or it must stop and ask the user.
+
+## 13.6 Authentication
+
+Authentication is provider-specific.
+
+- Use OAuth Authorization Code with PKCE where the provider supports and the runtime permits it.
+- Do not embed provider client secrets in the application source.
+- Keep authentication tokens in memory or in the most restricted browser storage available.
+- Never log plaintext tokens, encryption keys, passphrases, or sensitive learning data.
+- Handle token expiry, revoked access, and provider disconnection with a visible recovery path.
+- Keep local data when authentication fails.
+
+WebDAV authentication depends on the server. Require HTTPS and document that the quality of WebDAV security depends on the server configuration.
+
+## 13.7 Runtime Limitations
+
+- Cloud synchronization requires a supported HTTP or HTTPS environment.
+- Do not assume `file://` supports OAuth redirects or cross-origin provider requests.
+- Do not assume the browser runs synchronization in the background or after the application closes.
+- Manual synchronization must always remain available.
+- Optional synchronization may run while the application is open.
+- `file://` standalone mode keeps local learning, import, export, and manual backup/restore even when cloud synchronization is unavailable.
+
+## 13.8 Storage Integration
+
+Synchronization-ready storage metadata belongs in the persistence layer, not in the learning engine.
+
+The data model should be able to record:
+
+- Device identity.
+- Review event identity.
+- Pending local changes.
+- Last successful synchronization time.
+- Remote revisions.
+- Provider connection state.
+- Unresolved conflicts.
+
+These records are synchronization metadata. They must not change scoring, scheduling, or the meaning of learning progress.
+
+Introducing this metadata must not implement cloud synchronization by itself.
+
+---
+
+# 14. Offline Architecture
+
+## 14.1 HTTP Environments
 
 Use a Service Worker.
 
@@ -1212,7 +1410,7 @@ The exact names should include an appropriate application version.
 
 Cache the built-in content needed for the offline experience.
 
-## 13.2 Initial Offline Setup
+## 14.2 Initial Offline Setup
 
 The application should communicate whether offline resources are ready.
 
@@ -1229,7 +1427,7 @@ A first-visit workflow should:
 5. Verify successful caching.
 6. Notify the user when offline mode is ready.
 
-## 13.3 Updates
+## 14.3 Updates
 
 On application updates:
 
@@ -1239,7 +1437,7 @@ On application updates:
 - Remove obsolete caches only when safe.
 - Handle incompatible data schemas through migrations.
 
-## 13.4 Standalone
+## 14.4 Standalone
 
 No Service Worker.
 
@@ -1247,7 +1445,7 @@ All required built-in assets are shipped in the distribution.
 
 ---
 
-# 14. UI Architecture
+# 15. UI Architecture
 
 Use native DOM APIs.
 
@@ -1328,7 +1526,7 @@ Do not introduce a global state management library.
 
 ---
 
-# 15. Application Navigation
+# 16. Application Navigation
 
 Use hash-based navigation.
 
@@ -1357,7 +1555,7 @@ There are no login or registration routes.
 
 ---
 
-# 16. Suggested Repository Layout
+# 17. Suggested Repository Layout
 
 ```text
 truelingo/
@@ -1387,6 +1585,7 @@ truelingo/
 │   ├── languages/
 │   ├── content/
 │   ├── storage/
+│   ├── sync/
 │   ├── import-export/
 │   ├── offline/
 │   ├── features/
@@ -1396,7 +1595,8 @@ truelingo/
 │
 ├── content/
 │   └── languages/
-│       └── japanese/
+│       ├── japanese/
+│       └── russian/
 │
 ├── scripts/
 │
@@ -1412,9 +1612,9 @@ Do not create empty placeholder modules for every future feature.
 
 ---
 
-# 17. Security and Privacy
+# 18. Security and Privacy
 
-The application must not send user data externally.
+The application must not send user data externally unless the user explicitly enables synchronization and authorizes a provider.
 
 Important rules:
 
@@ -1425,9 +1625,18 @@ Important rules:
 - Use stable IDs.
 - Prevent path traversal.
 - Avoid external dependency requirements at runtime.
-- Do not bundle API keys.
-- Do not automatically upload backups.
+- Do not bundle API keys or provider client secrets.
+- Do not automatically upload backups or learning data.
 - Do not collect personal information unnecessarily.
+- Encrypt synchronization payloads on the client before upload.
+- Use authenticated encryption and derive keys from a user-controlled secret.
+- Never upload plaintext learning data, encryption keys, or passphrases.
+- Never log tokens, keys, passphrases, or decrypted personal data.
+- Use OAuth Authorization Code with PKCE where supported and appropriate.
+- Require HTTPS for provider communication and document WebDAV server security expectations.
+- Handle expired authentication and provider disconnection without deleting local data.
+
+Encryption protects data stored in the cloud. It does not protect a compromised device, the running application after decryption, or a malicious browser extension. Do not claim otherwise.
 
 External links in imported materials should be treated as references, not automatically downloaded resources.
 
@@ -1435,25 +1644,28 @@ Document third-party content licensing.
 
 ---
 
-# 18. Testing Architecture
+# 19. Testing Architecture
 
 Keep business logic testable without a browser UI.
 
 Recommended test areas:
 
-| Module          | Tests                               |
-| --------------- | ----------------------------------- |
-| Scheduler       | Deterministic interval calculations |
-| Answer checker  | Exact and alternate answers         |
-| Language module | Language-specific normalization     |
-| Content loader  | Valid and invalid content           |
-| ZIP importer    | Validation and security             |
-| JSON importer   | Schema validation                   |
-| Storage         | Create, update, delete, reload      |
-| Backup          | Export and restoration              |
-| Study engine    | Queue and session progression       |
-| Offline         | Cache readiness and update behavior |
-| Runtime         | Standalone, localhost, GitHub Pages |
+| Module           | Tests                               |
+| ---------------- | ----------------------------------- |
+| Scheduler        | Deterministic interval calculations |
+| Answer checker   | Exact and alternate answers         |
+| Language module  | Language-specific normalization     |
+| Content loader   | Valid and invalid content           |
+| ZIP importer     | Validation and security             |
+| JSON importer    | Schema validation                   |
+| Storage          | Create, update, delete, reload      |
+| Backup           | Export and restoration              |
+| Synchronization  | Queue, idempotency, conflicts       |
+| Encryption       | Round-trip, wrong key, tampering    |
+| Provider adapter | Mocked auth, upload, and download   |
+| Study engine     | Queue and session progression       |
+| Offline          | Cache readiness and update behavior |
+| Runtime          | Standalone, localhost, GitHub Pages |
 
 For browser-specific behavior, perform real browser smoke tests.
 
@@ -1461,28 +1673,31 @@ Do not rely exclusively on unit tests for `file://` support or Service Worker be
 
 ---
 
-# 19. Architectural Decision Records
+# 20. Architectural Decision Records
 
 The following decisions are considered fixed unless the product specification is explicitly changed.
 
-| ID      | Decision                         | Reason                             |
-| ------- | -------------------------------- | ---------------------------------- |
-| ADR-001 | Framework-free frontend          | Avoid unnecessary UI framework     |
-| ADR-002 | TypeScript                       | Maintainable application logic     |
-| ADR-003 | Vite as build tooling            | Static build and local development |
-| ADR-004 | No backend                       | GitHub Pages compatibility         |
-| ADR-005 | No authentication                | Immediate access                   |
-| ADR-006 | IndexedDB                        | Local persistent data              |
-| ADR-007 | Memory fallback                  | Standalone browser compatibility   |
-| ADR-008 | Classic-script standalone bundle | Direct `file://` execution         |
-| ADR-009 | Hash-based routing               | Static hosting compatibility       |
-| ADR-010 | Service Worker                   | HTTP-hosted offline functionality  |
-| ADR-011 | Language modules                 | Multilingual extensibility         |
-| ADR-012 | Generic learning engine          | Reusable learning behavior         |
-| ADR-013 | JSON and ZIP imports             | Flexible user-provided content     |
-| ADR-014 | Separate application backups     | User data portability              |
-| ADR-015 | GPL-3.0-or-later license         | Bundled eSpeak NG is GPL-3.0       |
-| ADR-016 | On-device eSpeak NG engine       | 100+ languages without audio files |
+| ID      | Decision                         | Reason                                                                |
+| ------- | -------------------------------- | --------------------------------------------------------------------- |
+| ADR-001 | Framework-free frontend          | Avoid unnecessary UI framework                                        |
+| ADR-002 | TypeScript                       | Maintainable application logic                                        |
+| ADR-003 | Vite as build tooling            | Static build and local development                                    |
+| ADR-004 | No TrueLingo backend             | GitHub Pages compatibility                                            |
+| ADR-005 | No mandatory authentication      | Immediate access; provider OAuth is only for optional synchronization |
+| ADR-006 | IndexedDB                        | Local persistent data                                                 |
+| ADR-007 | Memory fallback                  | Standalone browser compatibility                                      |
+| ADR-008 | Classic-script standalone bundle | Direct `file://` execution                                            |
+| ADR-009 | Hash-based routing               | Static hosting compatibility                                          |
+| ADR-010 | Service Worker                   | HTTP-hosted offline functionality                                     |
+| ADR-011 | Language modules                 | Multilingual extensibility                                            |
+| ADR-012 | Generic learning engine          | Reusable learning behavior                                            |
+| ADR-013 | JSON and ZIP imports             | Flexible user-provided content                                        |
+| ADR-014 | Separate application backups     | User data portability                                                 |
+| ADR-015 | GPL-3.0-or-later license         | Bundled eSpeak NG is GPL-3.0                                          |
+| ADR-016 | On-device eSpeak NG engine       | 100+ languages without audio files                                    |
+| ADR-017 | Optional cross-device sync       | Multi-device use without a backend                                    |
+| ADR-018 | Provider-independent sync engine | Add providers without core changes                                    |
+| ADR-019 | Client-side encryption           | Provider cannot read learning data                                    |
 
 Any proposed change to these decisions must include:
 

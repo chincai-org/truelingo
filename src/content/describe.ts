@@ -61,7 +61,6 @@ export function contentSecondaryText(
 function exampleText(
   examples:
     | readonly {
-        readonly japanese?: string;
         readonly word?: string;
         readonly text?: string;
         readonly translation?: string;
@@ -73,7 +72,7 @@ function exampleText(
     return [];
   }
   return examples.flatMap((example) => [
-    example.text ?? example.japanese ?? example.word ?? "",
+    example.text ?? example.word ?? "",
     example.translation ?? example.meaning ?? "",
   ]);
 }

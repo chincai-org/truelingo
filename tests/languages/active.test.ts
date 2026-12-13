@@ -32,6 +32,7 @@ describe("active language store", () => {
     const record = await storage.get("settings", ACTIVE_LANGUAGE_KEY);
     expect(record?.value).toBe("ru");
     expect(record?.updatedAt).toBe(new Date(0).toISOString());
+    expect(record?.sync).toEqual({ status: "pending", revision: 0 });
   });
 
   it("ignores a non-string stored value", async () => {

@@ -1,3 +1,8 @@
+import {
+  LEGACY_DEVICE_ID,
+  LEGACY_SCHEDULING_ALGORITHM,
+  LEGACY_SCHEDULING_VERSION,
+} from "../../src/storage/sync";
 import type { StoreName, StoreRecordMap } from "../../src/storage/types";
 import { DEFAULT_STUDY_SETTINGS } from "../../src/study/types";
 
@@ -46,6 +51,9 @@ export function recordFor<K extends StoreName>(
         itemId: `item-${label}`,
         reviewedAt: TIMESTAMP,
         result: variant === 1 ? "correct" : "incorrect",
+        deviceId: LEGACY_DEVICE_ID,
+        schedulingAlgorithm: LEGACY_SCHEDULING_ALGORITHM,
+        schedulingVersion: LEGACY_SCHEDULING_VERSION,
         durationMs: variant * 100,
       } as StoreRecordMap[K];
     case "settings":
@@ -54,6 +62,13 @@ export function recordFor<K extends StoreName>(
         value: { variant },
         updatedAt: TIMESTAMP,
       } as unknown as StoreRecordMap[K];
+    case "syncState":
+      return {
+        id,
+        deviceId: `device-${label}`,
+        createdAt: TIMESTAMP,
+        updatedAt: TIMESTAMP,
+      } as StoreRecordMap[K];
     case "bookmarks":
       return {
         id,

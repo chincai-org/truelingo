@@ -42,10 +42,20 @@ data and media keep their own licenses.
 - Changes: only the dictionaries named by `SYNTH_LANGUAGES` are copied, and the
   data manifest is filtered to match. The engine binary is unmodified.
 
+## Material Icons
+
+- File: the speaker icon path in `src/features/dictionary/view.ts`.
+- Author: Google LLC and Material Design contributors.
+- Source: https://github.com/google/material-design-icons
+- License: Apache License 2.0,
+  https://www.apache.org/licenses/LICENSE-2.0
+- Use: the pronunciation button in the local dictionary. The icon is inlined so
+  the application needs no icon font or network request.
+
 ## TrueKana JLPT decks
 
 - Files: `src/content/builtin/jlpt/*.json`
 - Source: the original TrueKana repository
-- License: unresolved. See the open limitation in `README.md`. These decks are
-  migrated unchanged and are not covered by the GPL license. Do not redistribute
-  them publicly until permission or a compatible license is confirmed.
+- License: no license file was included with the source archive. The repository
+  owner confirmed that redistribution is permitted. The decks are migrated
+  unchanged and are not covered by the GPL license.

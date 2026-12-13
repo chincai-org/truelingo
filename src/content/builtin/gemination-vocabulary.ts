@@ -7,7 +7,7 @@ interface GeminationWord {
   readonly meanings: readonly string[];
   readonly partOfSpeech: readonly string[];
   readonly example?: {
-    readonly japanese: string;
+    readonly text: string;
     readonly reading: string;
     readonly translation: string;
   };
@@ -20,7 +20,7 @@ const words: readonly GeminationWord[] = [
     meanings: ["postage stamp"],
     partOfSpeech: ["noun"],
     example: {
-      japanese: "切手を三枚ください。",
+      text: "切手を三枚ください。",
       reading: "きってをさんまいください。",
       translation: "Three stamps, please.",
     },
@@ -31,7 +31,7 @@ const words: readonly GeminationWord[] = [
     meanings: ["school"],
     partOfSpeech: ["noun"],
     example: {
-      japanese: "毎日学校へ行きます。",
+      text: "毎日学校へ行きます。",
       reading: "まいにちがっこうへいきます。",
       translation: "I go to school every day.",
     },
@@ -54,7 +54,7 @@ const words: readonly GeminationWord[] = [
     meanings: ["together", "same"],
     partOfSpeech: ["noun", "na-adjective"],
     example: {
-      japanese: "一緒に行きましょう。",
+      text: "一緒に行きましょう。",
       reading: "いっしょにいきましょう。",
       translation: "Let's go together.",
     },
@@ -89,7 +89,7 @@ const words: readonly GeminationWord[] = [
     meanings: ["slowly", "at ease"],
     partOfSpeech: ["adverb"],
     example: {
-      japanese: "ゆっくり話してください。",
+      text: "ゆっくり話してください。",
       reading: "ゆっくりはなしてください。",
       translation: "Please speak slowly.",
     },
@@ -145,7 +145,7 @@ const items: readonly VocabularyLearningItem[] = words.map(
         : {
             examples: [
               {
-                japanese: example.japanese,
+                text: example.text,
                 reading: example.reading,
                 translation: example.translation,
               },

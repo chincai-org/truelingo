@@ -32,6 +32,7 @@ export function createLessonCards(
     cards.push({
       itemId: source.itemId,
       collectionId: source.collectionId,
+      languageId: source.languageId,
       prompt: prompt.prompt,
       answers: prompt.answers,
       meaning: prompt.meaning,

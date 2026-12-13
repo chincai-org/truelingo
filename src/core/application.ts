@@ -16,7 +16,10 @@ import { createMediaResolver } from "../media/resolve";
 import { createOfflineManager } from "../offline/offline-manager";
 import { createRoutes } from "../routes";
 import { initializeStorage } from "../storage";
+import { createObservableStorage } from "../storage/changes";
 import { createStudyService } from "../study/service";
+import { flushAutoSync, initializeAutoSync } from "../sync/auto-sync";
+import { completeOAuthRedirect } from "../sync/oauth-session";
 import { pauseAllAudio } from "../ui/audio-player";
 import { showLanguageChooser } from "../ui/language-chooser";
 import { createAppShell } from "../ui/layouts/app-shell";
@@ -75,9 +78,36 @@ async function bootstrap(runtime: "web" | "standalone"): Promise<void> {
   showLoading(container);
 
   const config = loadConfiguration(runtime);
+  // A provider redirect lands here with an authorization code. Exchange it
+  // before routing so the clean settings URL can replace the callback URL.
+  if (runtime === "web") {
+    try {
+      const redirect = await completeOAuthRedirect(window.location.href);
+      if (redirect !== undefined) {
+        window.history.replaceState(null, "", redirect.url);
+      }
+    } catch {
+      // Never log redirect details: the callback URL can contain an
+      // authorization code.
+      console.warn("TrueLingo OAuth redirect could not be completed.");
+    }
+  }
   const status = createStatusStore(initialStatus());
   const contentStore = createBuiltinContentStore();
-  const storage = await initializeStorage();
+  const initialized = await initializeStorage();
+  const adapter = createObservableStorage(initialized.adapter);
+  const storage = { ...initialized, adapter };
+  initializeAutoSync({ storage: adapter });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      void flushAutoSync();
+    }
+  });
+  // pagehide covers the bfcache and close paths; the browser may stop the
+  // request, so this is a best-effort flush, not a guarantee.
+  window.addEventListener("pagehide", () => {
+    void flushAutoSync();
+  });
   status.update({ storage: storage.capability });
 
   const contentFailures = contentStore.failures();

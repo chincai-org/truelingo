@@ -4,6 +4,7 @@ import {
   contentSecondaryText,
 } from "../../content/describe";
 import type { ContentCollection, ContentItem } from "../../content/types";
+import { findLanguage } from "../../languages";
 import { createAudioPlayer } from "../../ui/audio-player";
 import { el, link } from "../../ui/dom";
 import { furiganaFragment } from "../../ui/furigana";
@@ -59,7 +60,6 @@ function readingList(
 function exampleList(
   examples:
     | readonly {
-        readonly japanese?: string;
         readonly text?: string;
         readonly word?: string;
         readonly reading?: string;
@@ -74,7 +74,7 @@ function exampleList(
   }
   const list = el("ul", { className: "detail-examples" });
   for (const example of examples) {
-    const text = example.text ?? example.japanese ?? example.word ?? "";
+    const text = example.text ?? example.word ?? "";
     list.append(
       el("li", {}, [
         el("strong", { text, attributes: { lang } }),
@@ -126,11 +126,11 @@ function pitchAccentValue(
   );
 }
 
-function dataSection(
-  item: ContentItem,
-  context: AppContext,
-): HTMLElement | undefined {
-  const language = context.language;
+function dataSection(item: ContentItem): HTMLElement | undefined {
+  // Readings, pitch accent, and furigana belong to the item's language, not
+  // the language currently selected in the UI. Otherwise an item opened from
+  // a mixed-language study set would lose its annotations.
+  const language = findLanguage(item.languageId);
   switch (item.type) {
     case "kana": {
       const rows = definitionRows([
@@ -360,7 +360,7 @@ export function createItemDetailView(
   mediaSection.hidden = true;
   const extras = el("div", { className: "detail-extras" });
   const media = item.media ?? [];
-  const speechText = context.language.speechText?.(item);
+  const speechText = findLanguage(item.languageId).speechText?.(item);
   // Kanji always get the panel so recording practice survives imported items
   // whose reading the speech engine cannot speak.
   const hasShadowing = speechText !== undefined || item.type === "kanji";
@@ -472,12 +472,12 @@ export function createItemDetailView(
     renderGuidance([], []);
   }
 
-  const data = dataSection(item, context);
+  const data = dataSection(item);
   const related = relatedItems(context, item);
   const children: HTMLElement[] = [
     el("p", {
       className: "detail-summary",
-      text: contentSecondaryText(item, context.language),
+      text: contentSecondaryText(item, findLanguage(item.languageId)),
       attributes: { lang: item.languageId },
     }),
     el(

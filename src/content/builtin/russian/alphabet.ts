@@ -46,7 +46,7 @@ const letterItems: readonly VocabularyLearningItem[] = letters.map(
       type: "vocabulary",
       collectionId: russianAlphabetMetadata.id,
       tags: ["alphabet", "cyrillic", "foundation"],
-      level: "beginner",
+      level: "A1",
       data: {
         word: upper,
         meanings: [sound],

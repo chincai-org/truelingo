@@ -47,7 +47,7 @@ const grammar: GrammarLearningItem = {
   data: {
     pattern: "〜ている",
     meaning: "is doing",
-    examples: [{ japanese: "食べている", translation: "is eating" }],
+    examples: [{ text: "食べている", translation: "is eating" }],
   },
 };
 

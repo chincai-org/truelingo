@@ -133,6 +133,9 @@ describe("course service", () => {
     const first = await courses.completeLesson(course.id, "lesson-1");
     expect(first.completedLessons).toHaveLength(1);
     expect(await storage.count("courseProgress")).toBe(1);
+    expect(await storage.get("courseProgress", course.id)).toMatchObject({
+      sync: { status: "pending", revision: 0 },
+    });
 
     advance(1);
     const repeated = await courses.completeLesson(course.id, "lesson-1");

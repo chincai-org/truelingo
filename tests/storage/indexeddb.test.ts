@@ -117,11 +117,11 @@ describe("IndexedDB storage adapter", () => {
     }
   });
 
-  it("upgrades a version 1 database with course progression only", () => {
+  it("upgrades a version 1 database with course progression and sync state", () => {
     const createdStores = new Map<string, string[]>();
     const database = {
       createObjectStore(name: string) {
-        if (name !== "courseProgress") {
+        if (name !== "courseProgress" && name !== "syncState") {
           throw new Error(`Unexpected store recreation: ${name}`);
         }
         const indexes: string[] = [];
@@ -136,10 +136,11 @@ describe("IndexedDB storage adapter", () => {
 
     applyMigrations(database, 1);
 
-    expect([...createdStores.keys()]).toEqual(["courseProgress"]);
+    expect([...createdStores.keys()]).toEqual(["courseProgress", "syncState"]);
     expect(createdStores.get("courseProgress")).toEqual([
       "courseId",
       "updatedAt",
     ]);
+    expect(createdStores.get("syncState")).toEqual([]);
   });
 });

@@ -313,7 +313,8 @@ export function createStudySessionView(
   return createPage({
     eyebrow: "Study session",
     title: "One card at a time",
-    intro: `Answer in ${context.language.name}. Correct answers follow your review schedule.`,
+    intro:
+      "Correct answers follow your review schedule. Each card uses its own language rules.",
     children: [container],
   });
 }

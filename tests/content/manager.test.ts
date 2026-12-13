@@ -163,6 +163,12 @@ describe("collection installation", () => {
     );
     expect(await adapter.count("customCollections")).toBe(1);
     expect(await adapter.count("customItems")).toBe(1);
+    expect(
+      (await adapter.get("customCollections", "custom-words"))?.sync,
+    ).toEqual({ status: "pending", revision: 0 });
+    expect(
+      (await adapter.get("customItems", "custom-words:0001"))?.sync,
+    ).toEqual({ status: "pending", revision: 0 });
   });
 
   it("skips an existing collection without changing it", async () => {
@@ -318,6 +324,57 @@ describe("collection installation", () => {
     expect(registry.get("broken")).toBeUndefined();
   });
 
+  it("restores stored examples that used the removed japanese key", async () => {
+    const adapter = createMemoryAdapter();
+    const collectionRecord: CustomCollectionRecord = {
+      id: "legacy-examples",
+      name: "Legacy examples",
+      languageId: "ja",
+      category: "vocabulary",
+      version: "1.0.0",
+      source: "imported",
+      createdAt: NOW,
+      updatedAt: NOW,
+    };
+    const itemRecord: CustomItemRecord = {
+      id: "legacy-examples:0001",
+      collectionId: "legacy-examples",
+      languageId: "ja",
+      type: "vocabulary",
+      data: {
+        word: "学生",
+        readings: ["がくせい"],
+        meanings: ["student"],
+        examples: [
+          { japanese: "私は学生です。", translation: "I am a student." },
+          {
+            japanese: "学生です。",
+            text: "学生です。",
+            translation: "It is a student.",
+          },
+        ],
+      },
+      createdAt: NOW,
+      updatedAt: NOW,
+    };
+    await adapter.put("customCollections", collectionRecord);
+    await adapter.put("customItems", itemRecord);
+    const registry = createContentRegistry();
+
+    const failures = await loadStoredContent(adapter, registry);
+
+    expect(failures).toEqual([]);
+    const collection = registry.get("legacy-examples");
+    const item = collection?.items[0];
+    if (item === undefined || item.type !== "vocabulary") {
+      throw new Error("The stored vocabulary item was not restored.");
+    }
+    expect(item.data.examples).toEqual([
+      { text: "私は学生です。", translation: "I am a student." },
+      { text: "学生です。", translation: "It is a student." },
+    ]);
+  });
+
   it("keeps progress-bearing study sets when a collection is removed", async () => {
     const adapter = createMemoryAdapter();
     const { manager } = managerFor(adapter);
@@ -370,6 +427,7 @@ describe("pack installation and export", () => {
     const packs = await manager.listPacks();
     expect(packs[0]?.collectionIds).toEqual(["pack-words"]);
     expect(packs[0]?.license).toBe("CC-BY-SA-4.0");
+    expect(packs[0]?.sync).toEqual({ status: "pending", revision: 0 });
 
     const removed = await manager.removePack("example-pack");
     expect(removed.removedCollectionIds).toEqual(["pack-words"]);

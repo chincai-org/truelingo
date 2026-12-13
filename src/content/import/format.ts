@@ -1,5 +1,4 @@
-import { isJsonValue } from "../../core/json";
-import type { ContentCollection, VocabularyLearningItem } from "../types";
+import type { ContentCollection } from "../types";
 import {
   type ContentIssue,
   ContentValidationError,
@@ -36,18 +35,6 @@ function invalid(path: string, message: string): never {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function requiredText(
-  record: Record<string, unknown>,
-  key: string,
-  path: string,
-): string {
-  const value = record[key];
-  if (typeof value !== "string" || value.trim().length === 0) {
-    return invalid(`${path}.${key}`, "must be a non-empty string.");
-  }
-  return value;
 }
 
 function rethrowValidation(error: unknown): never {
@@ -106,138 +93,12 @@ function parseNativeCollection(
   }
 }
 
-function slug(value: string): string {
-  return value
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/gu, "-")
-    .replace(/^-+|-+$/gu, "")
-    .slice(0, 80);
-}
-
-function hashText(value: string): string {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
-}
-
-function legacyId(uniqueId: string): string {
-  const readable = slug(uniqueId);
-  const suffix = hashText(uniqueId);
-  return `truekana-${readable.length === 0 ? "deck" : readable}-${suffix}`;
-}
-
-function legacyLevel(uniqueId: string, name: string): string | undefined {
-  const match = /\bN([1-5])\b/u.exec(`${uniqueId} ${name}`);
-  return match === null ? undefined : `N${match[1] ?? ""}`;
-}
-
-/**
- * Converts the original TrueKana deck shape ({ uniqueId, name, cards }) into a
- * vocabulary collection. Every alternate reading and the original meaning is
- * retained. IDs are derived from the deck identity, so reimporting the same
- * deck targets the same collection instead of creating random duplicates.
- */
-function parseLegacyDeck(value: Record<string, unknown>): ContentCollection {
-  const uniqueId = requiredText(value, "uniqueId", "Deck");
-  const name = requiredText(value, "name", "Deck");
-  const cards = value.cards;
-  if (!Array.isArray(cards) || cards.length === 0) {
-    return invalid("Deck.cards", "must contain at least one card.");
-  }
-
-  const collectionId = legacyId(uniqueId);
-  const level = legacyLevel(uniqueId, name);
-  const items: VocabularyLearningItem[] = cards.map((card, index) => {
-    const path = `Deck.cards[${index}]`;
-    if (!isRecord(card)) {
-      return invalid(path, "must be an object.");
-    }
-    const question = requiredText(card, "question", path);
-    const meaning = requiredText(card, "meaning", path);
-    const rawAnswer = card.answer;
-    const answer =
-      typeof rawAnswer === "string"
-        ? [rawAnswer]
-        : Array.isArray(rawAnswer)
-          ? rawAnswer
-          : invalid(`${path}.answer`, "must be a string or an array.");
-    if (answer.length === 0) {
-      return invalid(`${path}.answer`, "must contain at least one reading.");
-    }
-    const readings = answer.map((reading, readingIndex) => {
-      if (typeof reading !== "string" || reading.trim().length === 0) {
-        return invalid(
-          `${path}.answer[${readingIndex}]`,
-          "must be a non-empty string.",
-        );
-      }
-      return reading;
-    });
-    const primary = readings[0];
-    if (primary === undefined) {
-      return invalid(`${path}.answer`, "must contain at least one reading.");
-    }
-
-    const itemId = `${collectionId}:item:${String(index + 1).padStart(4, "0")}`;
-    return {
-      id: itemId,
-      languageId: "ja",
-      type: "vocabulary",
-      collectionId,
-      tags: ["imported", "truekana", "reading"],
-      ...(level === undefined ? {} : { level }),
-      source: `truekana:${uniqueId}:${index + 1}`,
-      data: {
-        word: question,
-        reading: primary,
-        readings,
-        meanings: [meaning],
-      },
-    };
-  });
-
-  const metadata = Object.fromEntries(
-    Object.entries(value).filter(([key]) => key !== "cards"),
-  );
-  if (!isJsonValue(metadata)) {
-    return invalid("Deck", "must contain only JSON-compatible metadata.");
-  }
-
-  try {
-    return validateCollection({
-      id: collectionId,
-      languageId: "ja",
-      category: "vocabulary",
-      name,
-      description: "Converted from a TrueKana-format deck.",
-      source: "imported",
-      version: "1.0.0",
-      attribution: "Converted from a TrueKana-format deck.",
-      metadata,
-      items,
-    });
-  } catch (error) {
-    return rethrowValidation(error);
-  }
-}
-
 export function parseCollectionFile(
   input: unknown,
   options: { readonly knownMediaPaths?: ReadonlySet<string> } = {},
 ): ContentCollection {
   if (!isRecord(input)) {
     return invalid("File", "must be a JSON object.");
-  }
-  if (
-    input.format === undefined &&
-    Array.isArray(input.cards) &&
-    input.uniqueId !== undefined
-  ) {
-    return parseLegacyDeck(input);
   }
   return parseNativeCollection(
     input,

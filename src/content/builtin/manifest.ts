@@ -11,7 +11,11 @@ import { foundationKanjiMetadata } from "./kanji-foundation.meta";
 import { numbersCountersMetadata } from "./numbers.meta";
 import {
   russianAlphabetMetadata,
+  russianCefrMetadata,
+  russianGrammarMetadata,
   russianNumbersMetadata,
+  russianReadingMetadata,
+  russianSentencesMetadata,
   russianVocabularyMetadata,
 } from "./russian/meta";
 import {
@@ -51,5 +55,14 @@ export const builtinContentManifest: ContentManifest = {
     russianAlphabetMetadata,
     russianNumbersMetadata,
     russianVocabularyMetadata,
+    russianGrammarMetadata,
+    russianSentencesMetadata,
+    russianReadingMetadata,
+    russianCefrMetadata.A1,
+    russianCefrMetadata.A2,
+    russianCefrMetadata.B1,
+    russianCefrMetadata.B2,
+    russianCefrMetadata.C1,
+    russianCefrMetadata.C2,
   ],
 };

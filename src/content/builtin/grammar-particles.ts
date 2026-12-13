@@ -6,7 +6,7 @@ interface GrammarEntry {
   readonly meaning: string;
   readonly explanation: string;
   readonly examples: readonly {
-    readonly japanese: string;
+    readonly text: string;
     readonly reading: string;
     readonly translation: string;
   }[];
@@ -22,12 +22,12 @@ const entries: readonly GrammarEntry[] = [
       "は marks the topic of the sentence. It is written は but pronounced わ.",
     examples: [
       {
-        japanese: "私は学生です。",
+        text: "私は学生です。",
         reading: "わたしはがくせいです。",
         translation: "I am a student.",
       },
       {
-        japanese: "これは本です。",
+        text: "これは本です。",
         reading: "これはほんです。",
         translation: "This is a book.",
       },
@@ -43,12 +43,12 @@ const entries: readonly GrammarEntry[] = [
       "が marks the subject. Use います for people and animals, and あります for things.",
     examples: [
       {
-        japanese: "猫がいます。",
+        text: "猫がいます。",
         reading: "ねこがいます。",
         translation: "There is a cat.",
       },
       {
-        japanese: "机の上に本があります。",
+        text: "机の上に本があります。",
         reading: "つくえのうえにほんがあります。",
         translation: "There is a book on the desk.",
       },
@@ -64,12 +64,12 @@ const entries: readonly GrammarEntry[] = [
       "を marks the direct object of a verb. It is written を but pronounced お.",
     examples: [
       {
-        japanese: "水を飲みます。",
+        text: "水を飲みます。",
         reading: "みずをのみます。",
         translation: "I drink water.",
       },
       {
-        japanese: "本を読みます。",
+        text: "本を読みます。",
         reading: "ほんをよみます。",
         translation: "I read a book.",
       },
@@ -83,12 +83,12 @@ const entries: readonly GrammarEntry[] = [
       "に marks a destination, a point in time, or the place where something exists.",
     examples: [
       {
-        japanese: "学校に行きます。",
+        text: "学校に行きます。",
         reading: "がっこうにいきます。",
         translation: "I go to school.",
       },
       {
-        japanese: "七時に起きます。",
+        text: "七時に起きます。",
         reading: "しちじにおきます。",
         translation: "I get up at seven.",
       },
@@ -104,12 +104,12 @@ const entries: readonly GrammarEntry[] = [
       "で marks the place where an action happens or the means used to do it.",
     examples: [
       {
-        japanese: "図書館で勉強します。",
+        text: "図書館で勉強します。",
         reading: "としょかんでべんきょうします。",
         translation: "I study at the library.",
       },
       {
-        japanese: "電車で行きます。",
+        text: "電車で行きます。",
         reading: "でんしゃでいきます。",
         translation: "I go by train.",
       },
@@ -124,12 +124,12 @@ const entries: readonly GrammarEntry[] = [
     explanation: "へ marks direction. It is written へ but pronounced え.",
     examples: [
       {
-        japanese: "日本へ行きます。",
+        text: "日本へ行きます。",
         reading: "にほんへいきます。",
         translation: "I go to Japan.",
       },
       {
-        japanese: "家へ帰ります。",
+        text: "家へ帰ります。",
         reading: "いえへかえります。",
         translation: "I return home.",
       },
@@ -145,12 +145,12 @@ const entries: readonly GrammarEntry[] = [
       "と joins nouns or marks the person with whom an action is done.",
     examples: [
       {
-        japanese: "パンと卵を買いました。",
+        text: "パンと卵を買いました。",
         reading: "パンとたまごをかいました。",
         translation: "I bought bread and eggs.",
       },
       {
-        japanese: "友達と話します。",
+        text: "友達と話します。",
         reading: "ともだちとはなします。",
         translation: "I talk with a friend.",
       },
@@ -163,12 +163,12 @@ const entries: readonly GrammarEntry[] = [
     explanation: "も replaces は or が to add the meaning of 'also' or 'too'.",
     examples: [
       {
-        japanese: "私も学生です。",
+        text: "私も学生です。",
         reading: "わたしもがくせいです。",
         translation: "I am a student too.",
       },
       {
-        japanese: "これもください。",
+        text: "これもください。",
         reading: "これもください。",
         translation: "This too, please.",
       },
@@ -184,12 +184,12 @@ const entries: readonly GrammarEntry[] = [
     explanation: "の links nouns for possession, attribution, or description.",
     examples: [
       {
-        japanese: "私の本です。",
+        text: "私の本です。",
         reading: "わたしのほんです。",
         translation: "It is my book.",
       },
       {
-        japanese: "日本語の先生です。",
+        text: "日本語の先生です。",
         reading: "にほんごのせんせいです。",
         translation: "It is a Japanese teacher.",
       },
@@ -202,12 +202,12 @@ const entries: readonly GrammarEntry[] = [
     explanation: "から marks a starting point in time or space, or a reason.",
     examples: [
       {
-        japanese: "九時から始まります。",
+        text: "九時から始まります。",
         reading: "くじからはじまります。",
         translation: "It starts from nine.",
       },
       {
-        japanese: "雨ですから、行きません。",
+        text: "雨ですから、行きません。",
         reading: "あめですから、いきません。",
         translation: "Because it is raining, I will not go.",
       },
@@ -221,12 +221,12 @@ const entries: readonly GrammarEntry[] = [
     explanation: "まで marks an end point in time or space.",
     examples: [
       {
-        japanese: "五時まで働きます。",
+        text: "五時まで働きます。",
         reading: "ごじまではたらきます。",
         translation: "I work until five.",
       },
       {
-        japanese: "駅まで歩きます。",
+        text: "駅まで歩きます。",
         reading: "えきまであるきます。",
         translation: "I walk to the station.",
       },
@@ -240,12 +240,12 @@ const entries: readonly GrammarEntry[] = [
       "より marks the standard of comparison. The adjective describes A.",
     examples: [
       {
-        japanese: "電車はバスより速いです。",
+        text: "電車はバスより速いです。",
         reading: "でんしゃはバスよりはやいです。",
         translation: "Trains are faster than buses.",
       },
       {
-        japanese: "今日は昨日より暑いです。",
+        text: "今日は昨日より暑いです。",
         reading: "きょうはきのうよりあついです。",
         translation: "Today is hotter than yesterday.",
       },
@@ -259,12 +259,12 @@ const entries: readonly GrammarEntry[] = [
       "ている describes an ongoing action or the state that results from an action.",
     examples: [
       {
-        japanese: "今、本を読んでいます。",
+        text: "今、本を読んでいます。",
         reading: "いま、ほんをよんでいます。",
         translation: "I am reading a book now.",
       },
       {
-        japanese: "雨が降っています。",
+        text: "雨が降っています。",
         reading: "あめがふっています。",
         translation: "It is raining.",
       },
@@ -278,12 +278,12 @@ const entries: readonly GrammarEntry[] = [
       "たい expresses the speaker's desire and conjugates like an i-adjective.",
     examples: [
       {
-        japanese: "水が飲みたいです。",
+        text: "水が飲みたいです。",
         reading: "みずがのみたいです。",
         translation: "I want to drink water.",
       },
       {
-        japanese: "日本へ行きたいです。",
+        text: "日本へ行きたいです。",
         reading: "にほんへいきたいです。",
         translation: "I want to go to Japan.",
       },

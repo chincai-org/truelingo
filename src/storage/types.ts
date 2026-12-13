@@ -9,6 +9,7 @@ export const STORE_NAMES = [
   "progress",
   "reviewHistory",
   "settings",
+  "syncState",
   "bookmarks",
   "notes",
   "courseProgress",
@@ -20,8 +21,29 @@ export const STORE_NAMES = [
 
 export type StoreName = (typeof STORE_NAMES)[number];
 
+export type SyncStatus = "pending" | "synced";
+
+/**
+ * Synchronization bookkeeping for mutable records. A missing value is treated
+ * as pending, so records written before synchronization existed need no
+ * schedule changes. `revision` is a local monotonic counter used to detect
+ * conflicting writes; `remoteRevision` is the provider revision last observed.
+ */
+export interface SyncRecordMetadata {
+  readonly status: SyncStatus;
+  readonly revision: number;
+  readonly remoteRevision?: string;
+  readonly lastSyncedAt?: string;
+  /**
+   * Local-only conflict resolution intent. The record uploads even if the
+   * remote copy is newer; backups intentionally drop this flag.
+   */
+  readonly force?: boolean;
+}
+
 export interface StoredRecord {
   readonly id: string;
+  readonly sync?: SyncRecordMetadata;
 }
 
 export interface StudySetRecord extends StoredRecord {
@@ -43,19 +65,87 @@ export interface ProgressRecord extends StoredRecord {
   readonly lapses: number;
   readonly deferredNextSession: boolean;
   readonly lastReviewedAt: string | null;
+  /** Last session start that released a deferred card; replay evidence. */
+  readonly releasedAt?: string;
   readonly updatedAt: string;
 }
 
+/**
+ * Review events are immutable. The record ID is the globally unique event ID.
+ * Device and scheduling provenance make merging and historical analysis
+ * deterministic without replaying the scheduler.
+ */
 export interface ReviewHistoryRecord extends StoredRecord {
   readonly studySetId: string;
   readonly itemId: string;
   readonly reviewedAt: string;
   readonly result: "correct" | "incorrect";
+  readonly deviceId: string;
+  readonly schedulingAlgorithm: string;
+  readonly schedulingVersion: number;
+  /** Scheduling settings in effect at review time; required for replay. */
+  readonly settings?: StudySettings;
   readonly durationMs?: number;
 }
 
 export interface SettingRecord extends StoredRecord {
   readonly value: JsonValue;
+  readonly updatedAt: string;
+}
+
+/** Mutable stores that participate in record-level synchronization. */
+export type SyncMutableStoreName =
+  | "studySets"
+  | "progress"
+  | "settings"
+  | "bookmarks"
+  | "notes"
+  | "courseProgress";
+
+/**
+ * A same-ID record changed on two devices. Both versions are kept locally so a
+ * later review screen can show them; this data never leaves the device.
+ */
+export interface PersistedSyncConflict {
+  readonly store: SyncMutableStoreName;
+  readonly id: string;
+  readonly local: StoredRecord;
+  readonly remote: StoredRecord;
+  readonly detectedAt: string;
+}
+
+/** Locally stored synchronization preferences. Never uploaded or backed up. */
+export interface SyncPreferences {
+  readonly enabled: boolean;
+  readonly auto: boolean;
+}
+
+/**
+ * A propagated deletion or completion reset. Tombstones are stored in the
+ * install record and travel in the encrypted synchronization document so a
+ * peer cannot reintroduce data this device removed.
+ *
+ * `record` removes one record. `reset` clears all SRS progress for one study
+ * set while keeping its immutable review history.
+ */
+export interface SyncDeletionRecord {
+  readonly id: string;
+  readonly kind: "record" | "reset";
+  readonly store: SyncMutableStoreName | "reviewHistory";
+  readonly targetId: string;
+  readonly deletedAt: string;
+  readonly deviceId: string;
+}
+
+/** One record per install. It is intentionally excluded from user backups. */
+export interface SyncStateRecord extends StoredRecord {
+  readonly deviceId: string;
+  readonly lastRemoteRevision?: string;
+  readonly lastSyncedAt?: string;
+  readonly conflicts?: readonly PersistedSyncConflict[];
+  readonly preferences?: SyncPreferences;
+  readonly deletions?: readonly SyncDeletionRecord[];
+  readonly createdAt: string;
   readonly updatedAt: string;
 }
 
@@ -151,6 +241,7 @@ export interface StoreRecordMap {
   readonly progress: ProgressRecord;
   readonly reviewHistory: ReviewHistoryRecord;
   readonly settings: SettingRecord;
+  readonly syncState: SyncStateRecord;
   readonly bookmarks: BookmarkRecord;
   readonly notes: NoteRecord;
   readonly courseProgress: CourseProgressRecord;
@@ -178,6 +269,14 @@ export interface StorageInitialization {
 
 export interface StorageWriteOptions {
   readonly replace?: boolean;
+  /**
+   * Per-record optimistic concurrency guard keyed by `${store}:${id}`. A record
+   * is written only when the stored record's `sync.revision` still matches the
+   * expected value; an absent record is treated as revision -1. Records keyed
+   * here that changed since the caller read them are skipped rather than
+   * overwriting a concurrent edit.
+   */
+  readonly expectedRevisions?: Readonly<Record<string, number>>;
 }
 
 export type StorageWriteValues = {
